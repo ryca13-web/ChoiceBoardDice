@@ -275,6 +275,12 @@ main.wrap{padding-top:16px;padding-bottom:32px;display:grid;gap:20px}
 .sendbox label{display:grid;gap:3px;font-weight:700;font-size:.9rem}
 .sendbox input{border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
 .msg{padding:8px 12px;border-radius:10px;font-weight:700}
+.codebox{background:var(--ask-f);border:3px solid var(--ask);border-radius:14px;padding:10px 14px;display:grid;gap:6px;justify-items:start}
+.fcode{font-family:var(--display);font-size:1.6rem;letter-spacing:.12em;background:#fff;border:2px solid var(--line);border-radius:10px;padding:0 10px}
+.codein{border:2px solid var(--line);border-radius:10px;padding:8px 10px;font-size:1.1rem;letter-spacing:.1em;text-transform:uppercase;width:9em}
+.fbres{display:grid;gap:8px;margin-top:8px}
+.fbnote{background:#fff;border:3px solid var(--line);border-radius:14px;padding:10px 14px;white-space:pre-wrap;font-size:1.05rem}
+.fbchecks{display:flex;gap:6px;flex-wrap:wrap}
 .msg.ok{background:#e3f6d1;border:2px solid #3f7d12}
 .msg.bad{background:#ffe1e1;border:2px solid #b3261e}
 .msg.info{background:#eaf2ff;border:2px solid #245b8f}
@@ -387,6 +393,13 @@ dialog dd{margin:0}
       <button class="btn" id="nextset" hidden>Try a new set</button>
     </div>
     <div id="sendMsg" class="msg" hidden></div>
+    <div id="codeBox" class="codebox" hidden><div>Your feedback code: <span class="fcode" id="myCode"></span></div><div class="small">Write it down or copy it. Type it below later to see your teacher's feedback.</div><button class="btn" id="copyCode" type="button">Copy my code</button></div>
+  </section>
+
+  <section class="card" id="fbCard" aria-labelledby="fbh" hidden>
+    <h3 id="fbh">See my teacher's feedback</h3>
+    <div class="row"><label for="fbCode" class="small"><b>My feedback code</b></label><input id="fbCode" maxlength="9" autocomplete="off" placeholder="ABC-234" class="codein"><button class="btn primary" id="fbGo" type="button">Show my feedback</button></div>
+    <div id="fbOut" aria-live="polite"></div>
   </section>
 
   <details class="teacher" id="teacherBox">
@@ -470,7 +483,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-2",
+  version: "wodb-cer-3",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -826,7 +839,7 @@ function renderCER(){
   const st=['I reread','I used the word bank','I slowed down','I asked for help','I took a break','I made a plan'];
   $('#strats').innerHTML=st.map(t=>'<button class="word" type="button" aria-pressed="false">'+t+'</button>').join('');
   $$('#strats .word').forEach(b=>b.onclick=()=>{ const t=b.textContent, on=S.strats.includes(t); S.strats=on?S.strats.filter(x=>x!==t):[...S.strats,t]; b.setAttribute('aria-pressed',String(!on)); b.style.background=!on?'#ffd21f':''; });
-  $('#sendBtn').disabled=false; $('#again').hidden=true; $('#nextset').hidden=true; $('#sendMsg').hidden=true; $('#copyMsg').hidden=true;
+  $('#codeBox').hidden=true; $('#fbCard').hidden=!(SEND_URL||(window.google&&google.script&&google.script.run)); $('#sendBtn').disabled=false; $('#again').hidden=true; $('#nextset').hidden=true; $('#sendMsg').hidden=true; $('#copyMsg').hidden=true;
   $('#showSample').hidden=!(SAMPLE_OK && CUR.sample);
   const canSend=!!SEND_URL || (window.google&&google.script&&google.script.run);
   $('#sendBtn').hidden=!canSend;
@@ -903,11 +916,14 @@ $('#showSample').onclick=()=>{
   h+='<dt class="k-c">Tell (Claim)</dt><dd><span class="seg c">'+esc(sm.tell)+'</span></dd><dt class="k-e">Find (Evidence)</dt><dd><span class="seg e">'+esc(sm.find)+'</span></dd><dt class="k-r">Show (Reasoning)</dt><dd><span class="seg r">'+esc(sm.show)+'</span></dd></dl>';
   const d=$('#dlg'); d.classList.remove('wide'); $('#dlgBody').innerHTML=h; $('#dlgOk').textContent='Close'; $('#dlgNo').hidden=true; $('#dlgOk').onclick=()=>d.close(); d.showModal();
 };
+const CODE_ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function newCode(){ const a=new Uint32Array(6); crypto.getRandomValues(a); return [...a].map(n=>CODE_ABC[n%CODE_ABC.length]).join(''); }
+const showCode=c=>c?c.slice(0,3)+'-'+c.slice(3):'';
 function payload(){
   const lab=(CUR.kind==='scene'||CUR.kind==='free')?S.pickText:(S.pick?S.pick+' ('+setLabelFor(CUR,LET.indexOf(S.pick))+')':'');
   return {student:S.name.trim(),klass:S.klass.trim(),subject:SUBJ[CUR.subj]+(CUR.mkSubj?' / '+CUR.mkSubj:''),set:CUR.title+(CUR.kind==='scene'?' - '+CUR.question:'')+(CUR.kind==='mood'?' - '+S.topic.trim():'')+(CUR.kind==='free'?' - '+S.prompt.trim().slice(0,300):''),attempt:S.attempt,
     notice:S.notice,common:S.common,A:S.notes.A,B:S.notes.B,C:S.notes.C,D:S.notes.D,pick:lab,tell:S.tell,find:S.find,show:S.show,evaluate:S.evaluate,scratch:S.scratch,
-    paragraph:(S.final.trim()||[S.tell,S.find,S.show].map(x=>x.trim()).filter(Boolean).join(' ')),checks:S.checks.length,conf:S.conf,strats:S.strats.join('; '),next:S.next,version:CONFIG.version};
+    code:S.code||'',paragraph:(S.final.trim()||[S.tell,S.find,S.show].map(x=>x.trim()).filter(Boolean).join(' ')),checks:S.checks.length,conf:S.conf,strats:S.strats.join('; '),next:S.next,version:CONFIG.version};
 }
 function workText(){
   const p=payload(); const L=[];
@@ -916,7 +932,7 @@ function workText(){
   ['A','B','C','D'].forEach(l=>{ if(p[l])L.push('Corner '+l+': '+p[l]); });
   if(p.pick)L.push('My final choice: '+p.pick); L.push('');
   L.push('TELL (claim): '+p.tell); L.push('FIND (evidence): '+p.find); L.push('SHOW (reasoning): '+p.show); if(p.evaluate)L.push('TEST (evaluation): '+p.evaluate); L.push('');
-  L.push('Paragraph: '+p.paragraph); return L.join('\n');
+  L.push('Paragraph: '+p.paragraph); if(p.code)L.push('','Feedback code: '+showCode(p.code)); return L.join('\n');
 }
 $('#copyWork').onclick=async()=>{
   const t=workText(), m=$('#copyMsg'); m.hidden=false;
@@ -936,14 +952,35 @@ $('#sendBtn').onclick=()=>{
   const m=$('#sendMsg'); m.hidden=false;
   if(!S.name.trim()){ m.className='msg bad'; m.textContent='Type your name first, then press Send.'; $('#sname').focus(); return; }
   if(!(S.tell.trim()||S.find.trim()||S.show.trim())){ m.className='msg bad'; m.textContent='Write your Tell (Claim), Find (Evidence) and Show (Reasoning) first.'; return; }
-  const data=payload(); $('#sendBtn').disabled=true; m.className='msg info'; m.textContent='Sending...';
-  const done=(confirmed)=>{ S.sent=true; update(); m.className='msg ok'; m.textContent=confirmed?'Sent! Your teacher can read it.':'Sent. If your teacher says it did not arrive, press Copy my work and give it to them.'; $('#again').hidden=false; $('#nextset').hidden=false; $('#sendBtn').disabled=false; };
-  const fail=()=>{ m.className='msg bad'; m.textContent='It did not send. Press Copy my work and give it to your teacher.'; $('#sendBtn').disabled=false; };
+  S.code=newCode(); const data=payload(); $('#sendBtn').disabled=true; m.className='msg info'; m.textContent='Sending...';
+  const done=(confirmed)=>{ S.sent=true; update(); m.className='msg ok'; m.textContent=confirmed?'Sent! Your teacher can read it.':'Sent. If your teacher says it did not arrive, press Copy my work and give it to them.'; $('#again').hidden=false; $('#nextset').hidden=false; $('#sendBtn').disabled=false; $('#myCode').textContent=showCode(S.code); $('#codeBox').hidden=false; $('#fbCode').value=showCode(S.code); };
+  const fail=()=>{ S.code=''; m.className='msg bad'; m.textContent='It did not send. Press Copy my work and give it to your teacher.'; $('#sendBtn').disabled=false; };
   try{
     if(window.google&&google.script&&google.script.run){ google.script.run.withSuccessHandler(()=>done(true)).withFailureHandler(fail).submitWork(data); }
     else fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(()=>done(false),fail);
   }catch(err){ fail(); }
 };
+$('#copyCode').onclick=async()=>{ try{ await navigator.clipboard.writeText(showCode(S.code)); $('#copyCode').textContent='Copied!'; setTimeout(()=>$('#copyCode').textContent='Copy my code',1500); }catch(e){} };
+function fbShow(r){
+  const o=$('#fbOut');
+  if(!r||!r.ok){ o.innerHTML='<div class="msg bad">'+(r&&r.reason==='format'?'A code has 6 letters and numbers, like ABC-234. Check it and try again.':'No work found with that code. Check the code, or ask your teacher.')+'</div>'; return; }
+  const ck=(k,lab,cls)=>r[k]?'<span class="ctag '+cls+'">'+lab+': '+esc(r[k])+'</span>':'';
+  const mine='<details><summary class="small"><b>My work</b></summary><dl class="cer"><dt class="k-c">Tell (Claim)</dt><dd>'+esc(r.tell)+'</dd><dt class="k-e">Find (Evidence)</dt><dd>'+esc(r.find)+'</dd><dt class="k-r">Show (Reasoning)</dt><dd>'+esc(r.show)+'</dd>'+(r.evaluate?'<dt class="k-t">Test (Evaluation)</dt><dd>'+esc(r.evaluate)+'</dd>':'')+'</dl></details>';
+  o.innerHTML='<div class="fbres"><div class="small"><span class="qtag">Question</span> '+esc(r.set)+' <span class="small">(sent '+esc(r.received)+')</span></div>'+
+    (r.saved?'<div class="fbchecks">'+ck('claim','Claim is clear','c')+ck('evidence','Evidence fits','e')+ck('reasoning','Reasoning connects','r')+'</div>'+(r.feedback.trim()?'<div class="fbnote">'+esc(r.feedback)+'</div>':'')+'<div class="small">Feedback from '+esc(r.saved)+'</div>':'<div class="msg info">Your teacher has not left feedback on this yet. Check again later.</div>')+mine+'</div>';
+}
+$('#fbGo').onclick=()=>{
+  const code=$('#fbCode').value.toUpperCase().replace(/[^A-Z0-9]/g,''), o=$('#fbOut');
+  if(!/^[A-HJ-NP-Z2-9]{6}$/.test(code)){ fbShow({ok:false,reason:'format'}); return; }
+  o.innerHTML='<div class="msg info">Looking...</div>';
+  if(window.google&&google.script&&google.script.run){ google.script.run.withSuccessHandler(fbShow).withFailureHandler(()=>fbShow(null)).getFeedback(code); return; }
+  if(!SEND_URL){ o.innerHTML='<div class="msg bad">Open this page from your teacher\'s link to see feedback.</div>'; return; }
+  const cb='cerfb'+Date.now(), sc=document.createElement('script'); let done=false;
+  const end=r=>{ if(done)return; done=true; delete window[cb]; sc.remove(); r===undefined?(o.innerHTML='<div class="msg bad">Could not reach your teacher\'s Sheet. Try again in a minute.</div>'):fbShow(r); };
+  window[cb]=r=>end(r); sc.onerror=()=>end(undefined); setTimeout(()=>end(undefined),15000);
+  sc.src=SEND_URL+'?code='+code+'&callback='+cb; document.body.appendChild(sc);
+};
+$('#fbCode').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#fbGo').click(); });
 $('#again').onclick=()=>{ S=freshState(true); S.support=$('#support').value; renderStage(); renderCER(); syncDom(); update(); const mm=$('#sendMsg'); mm.hidden=false; mm.className='msg info'; mm.textContent='Try a different answer. Your notes about the options are still here.'; window.scrollTo({top:0,behavior:'smooth'}); };
 $('#nextset').onclick=()=>{ const pool=SETS.filter(s=>s.subj===CUR.subj&&s!==CUR); loadSet((pool.length?pool:SETS)[Math.floor(Math.random()*(pool.length||SETS.length))]); };
 function linkFor(noSample){

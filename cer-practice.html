@@ -388,7 +388,7 @@ dialog dd{margin:0}
 
   <section class="card" aria-labelledby="parah">
     <h3 id="parah">My CER paragraph (Claim, Evidence, Reasoning)</h3>
-    <div class="legend" aria-label="Color code"><span class="c">Claim (Tell)</span><span class="e">Evidence (Find)</span><span class="r">Reasoning (Show)</span></div>
+    <div class="legend" aria-label="Color code"><span class="c">Claim (Tell)</span><span class="e">Evidence (Find)</span><span class="r">Reasoning (Show)</span><span class="t" id="legT" hidden>Concluding sentence (Test)</span></div>
     <div class="para empty" id="para" aria-live="polite">Your Claim, Evidence and Reasoning will join here.</div>
     <div class="finalbox"><label for="final">Now rewrite your CER response as one amazing paragraph! <span class="ctag c">Claim</span><span class="ctag e">Evidence</span><span class="ctag r">Reasoning</span></label>
       <textarea id="final" data-bind="final" rows="5" placeholder="Rewrite your Claim, Evidence and Reasoning as one paragraph. Use connecting words like because and this shows."></textarea>
@@ -489,7 +489,7 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 <p><strong>Tip:</strong> for "Any question", type or pick a grade-level prompt first, then copy the link. The question is locked in.</p>
 <p><strong>Level (TK-2, 3-5, 6-8, 9-12):</strong> above "Check my work" there is a <strong>Level</strong> menu. It changes the wording of <strong>Check my work</strong> and <strong>Think about my thinking</strong> for early elementary, late elementary, middle school or high school. Pick it before you copy the link. The link keeps your level, and students cannot change it.</p>
 <p><strong>Hide the word bank:</strong> in <strong>For teachers</strong>, tick <strong>Hide the word bank in this student link</strong> before you copy it. Students can also fold the word bank away with its <strong>Hide word bank</strong> button.</p>
-<p><strong>Social Studies tab:</strong> <strong>Analyze the news</strong> is a current-events organizer. Students tap who, what, where, when, why and how it made them feel, then write a one-sentence summary (Claim), a detail (Evidence), what it means and why it matters (Reasoning), and how it supports their topic sentence (Evaluation). If you type the story headline before you copy the link, it goes in the link. Their picks go in the Sheet's "I notice" column.</p><h3>Your own reading and questions</h3>
+<p><strong>Social Studies tab:</strong> <strong>Analyze the news</strong> is a current-events organizer. Students tap who, what, where, when, why and how it made them feel, then write a one-sentence summary (Claim), a detail (Evidence), what it means and why it matters (Reasoning), and a concluding sentence on how it supports their topic sentence (Evaluation). If you type the story headline before you copy the link, it goes in the link. Their picks go in the Sheet's "I notice" column.</p><h3>Your own reading and questions</h3>
 <ol>
 <li>Click the <strong>Make your own</strong> tab, then open <strong>📖 Reading + questions</strong>.</li>
 <li>Type a title and paste your reading passage (up to about a page).</li>
@@ -565,7 +565,7 @@ label>.ctag,.mood-info label .ctag{justify-self:start;width:max-content}
 .note .gq b{font-style:normal}
 .qtag{background:var(--ask-f);border:2px solid var(--line);border-radius:8px;padding:0 8px;font-size:.8rem;font-family:var(--body);font-weight:700}
 .seg{border-radius:6px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.seg.c{background:var(--tell-f)}.seg.e{background:var(--find-f)}.seg.r{background:var(--show-f)}
+.seg.t{background:var(--test-f)}.seg.c{background:var(--tell-f)}.seg.e{background:var(--find-f)}.seg.r{background:var(--show-f)}
 .legend{display:flex;gap:6px;flex-wrap:wrap;font-size:.8rem;font-weight:700}
 .legend span{border-radius:999px;padding:0 10px;border:2px solid var(--line)}
 .legend .c,.k-c{background:var(--tell-f)}.legend .e,.k-e{background:var(--find-f)}.legend .r,.k-r{background:var(--show-f)}.legend .t,.k-t{background:var(--test-f)}.k-q{background:var(--ask-f)}
@@ -632,7 +632,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-19",
+  version: "wodb-cer-20",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -1033,8 +1033,8 @@ function renderCER(){
   const free=CUR.kind==='free';
   const news=CUR.kind==='news';
   const F=news?{
-    frames:{tell:'This news story is about ______ (who) and ______ (what).',find:'One detail from the story is ______.',show:'This detail means ______. It matters because ______.',test:'This supports my topic sentence because ______.'},
-    starters:{tell:'This story is about...',find:'One detail is...',show:'This detail means... It matters because...',test:'This supports my topic sentence because...'},
+    frames:{tell:'This news story is about ______ (who) and ______ (what).',find:'One detail from the story is ______.',show:'This detail means ______. It matters because ______.',test:'In conclusion, ______ (say your Claim in new words) because ______.'},
+    starters:{tell:'This story is about...',find:'One detail is...',show:'This detail means... It matters because...',test:'In conclusion,...'},
     none:{tell:'',find:'',show:'',test:''}
   }:free?{
     frames:{tell:'My answer is ______.',find:'The evidence I used is ______. It came from ______.',show:'This evidence supports my claim because ______.',test:'A different answer could be ______, but I chose mine because ______.'},
@@ -1054,7 +1054,7 @@ function renderCER(){
   $('#f-tell').hidden=!frames.tell; $('#f-find').hidden=!frames.find; $('#f-show').hidden=!frames.show; $('#f-test').hidden=!frames.test;
   if(news){ $('#g-tell').textContent='Write one sentence to summarize this news story or article.'; }
   else $('#g-tell').textContent=free?'State your answer to the question in a clear, complete sentence.':(mood?'Which letter best matches how you feel?':qText());
-  if(news){ $('#g-find').textContent='Add one detail (or more) about the news story or article.'; $('#g-show').textContent='What does that detail mean about the story or article? Why does that detail matter in the story or article?'; $('#g-test').textContent='How does this support your topic sentence?'; }
+  if(news){ $('#g-find').textContent='Add one detail (or more) about the news story or article.'; $('#g-show').textContent='What does that detail mean about the story or article? Why does that detail matter in the story or article?'; $('#g-test').textContent='Concluding sentence: How does this support your topic sentence? Wrap up your paragraph. Say your Claim again in new words and tell why your detail proves it. This is the last sentence of your paragraph.'; }
   else { $('#g-find').textContent=free?'What evidence will you use? What information did you use to solve it?':'What details from the picture or the words support your choice?';
   $('#g-show').textContent=free?'Why did you pick this evidence? Explain your thinking in your own words.':'Why do those details matter? How do they show your choice is different from the others?'; $('#g-test').textContent=mood?'Could you feel another way too? What facts might change how you feel?':'How strong is my proof? Could another answer work too?'; }
   const scene=CUR.kind==='scene'||CUR.kind==='free';
@@ -1085,7 +1085,7 @@ function render(){
   pickButtons($('#picks1')); update();
 }
 function update(){
-  const p=$('#para'); p.textContent=''; const segs=[['c',S.tell],['e',S.find],['r',S.show]].filter(x=>x[1].trim());
+  const p=$('#para'); p.textContent=''; const segs=[['c',S.tell],['e',S.find],['r',S.show],...(CUR.kind==='news'?[['t',S.evaluate]]:[])].filter(x=>x[1].trim()); const lt=$('#legT'); if(lt) lt.hidden=CUR.kind!=='news';
   if(!segs.length){ p.textContent='Your Claim, Evidence and Reasoning will join here.'; p.classList.add('empty'); }
   else { p.classList.remove('empty'); segs.forEach((s,i)=>{ const sp=document.createElement('span'); sp.className='seg '+s[0]; sp.textContent=s[1].trim(); p.appendChild(sp); if(i<segs.length-1)p.appendChild(document.createTextNode(' ')); }); }
   const scene=CUR.kind==='scene'||CUR.kind==='free', mood=CUR.kind==='mood', alt=scene||mood;
@@ -1130,7 +1130,7 @@ document.addEventListener('click',e=>{
 function say(t){
   try{ if(!('speechSynthesis' in window))return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.rate=.9; speechSynthesis.speak(u);}catch(err){}
 }
-$('#fillFinal').onclick=()=>{ const j=[S.tell,S.find,S.show].map(x=>x.trim()).filter(Boolean).join(' '); const go=()=>{ S.final=j; $('#final').value=j; S.sent=false; update(); }; if(S.final.trim()) confirmDlg('Replace the paragraph you wrote with your Claim, Evidence and Reasoning joined together?',go,false,'Yes, replace it'); else go(); };
+$('#fillFinal').onclick=()=>{ const j=[S.tell,S.find,S.show,...(CUR.kind==='news'?[S.evaluate]:[])].map(x=>x.trim()).filter(Boolean).join(' '); const go=()=>{ S.final=j; $('#final').value=j; S.sent=false; update(); }; if(S.final.trim()) confirmDlg('Replace the paragraph you wrote with your Claim, Evidence and Reasoning joined together?',go,false,'Yes, replace it'); else go(); };
 $('#readPara').onclick=()=>{ const t=$('#para').classList.contains('empty')?'':$('#para').textContent; if(t)say(t); };
 $('#maker').onsubmit=e=>{
   e.preventDefault();
@@ -1162,7 +1162,7 @@ function payload(){
   const lab=(CUR.kind==='scene'||CUR.kind==='free')?S.pickText:(S.pick?S.pick+' ('+setLabelFor(CUR,LET.indexOf(S.pick))+')':'');
   return {student:S.name.trim(),klass:S.klass.trim(),subject:SUBJ[CUR.subj]+(CUR.mkSubj?' / '+CUR.mkSubj:''),set:CUR.title+(CUR.kind==='scene'?' - '+CUR.question:'')+(CUR.kind==='mood'?' - '+S.topic.trim():'')+(CUR.kind==='free'?' - '+S.prompt.trim().slice(0,300):'')+(CUR.kind==='news'?' - Story '+S.story+(S.news.headline.trim()?': '+S.news.headline.trim():''):''),attempt:S.attempt,
     notice:CUR.kind==='news'?newsText():S.notice,common:CUR.kind==='news'?newsDetails():S.common,A:S.notes.A,B:S.notes.B,C:S.notes.C,D:S.notes.D,pick:lab,tell:S.tell,find:S.find,show:S.show,evaluate:S.evaluate,scratch:S.scratch,
-    code:S.code||'',paragraph:(S.final.trim()||[S.tell,S.find,S.show].map(x=>x.trim()).filter(Boolean).join(' ')),checks:S.checks.length,conf:S.conf,strats:S.strats.join('; '),next:S.next,version:CONFIG.version};
+    code:S.code||'',paragraph:(S.final.trim()||[S.tell,S.find,S.show,...(CUR.kind==='news'?[S.evaluate]:[])].map(x=>x.trim()).filter(Boolean).join(' ')),checks:S.checks.length,conf:S.conf,strats:S.strats.join('; '),next:S.next,version:CONFIG.version};
 }
 function workText(){
   const p=payload(); const L=[];
@@ -1408,7 +1408,7 @@ function renderNews(){
   v.innerHTML='<div class="nhead"><h2>\u{1F4F0} Comprehending current events: writing our analysis of the news <span id="storyNo" style="background:#ffd21f;color:#2b1a45;border-radius:999px;padding:0 10px;font-size:1rem">Story '+S.story+'</span></h2><div class="small">Today is '+esc(new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}))+'. Tap every picture that fits (you can pick more than one). Then write your Claim, Evidence, Reasoning and Evaluation below. Watched more than one story? Do one story at a time: send it, then press <b>Start the next story</b>.</div></div>'+
    '<section class="card"><label class="ndetail" for="nHead">Story headline or title (optional)</label><input id="nHead" data-bind="news.headline" maxlength="120" placeholder="What was the story called?"></section>'+
    NEWS.filter(g=>!g.inside).map(g=>'<section class="card"><h3>'+esc(g.h)+(g.tag?' '+tags(g.tag):'')+'<button class="say" data-say="nh-'+g.k+'" type="button">Read</button><span id="nh-'+g.k+'" hidden>'+esc(g.h)+'</span></h3>'+nGrid(g)+nSub(g.k)+(g.nod?'':'<label class="ndetail">Add any details, thoughts, questions or opinions <span class="ctag e">Evidence</span><textarea rows="2" maxlength="400" data-bind="news.d'+g.k+'"></textarea></label>')+'</section>').join('')+
-   '<section class="card"><div class="row"><button class="btn primary" type="button" id="newsStart">Start my summary (Claim) from my picks</button><button class="btn primary" type="button" id="newsEv">Use my details as Evidence</button><button class="btn" type="button" id="newsNext">Start the next story</button></div><p class="small">Then go down to Tell, Find, Show and Test: <span class="ctag c">Claim</span> one sentence to summarize the story, <span class="ctag e">Evidence</span> one detail (or more; your detail boxes can start it), <span class="ctag r">Reasoning</span> what that detail means and why it matters, <span class="ctag t">Evaluation</span> how this supports your topic sentence.</p><div id="newsMsg" class="msg info small" hidden></div></section>';
+   '<section class="card"><div class="row"><button class="btn primary" type="button" id="newsStart">Start my summary (Claim) from my picks</button><button class="btn primary" type="button" id="newsEv">Use my details as Evidence</button><button class="btn" type="button" id="newsNext">Start the next story</button></div><p class="small">Then go down to Tell, Find, Show and Test: <span class="ctag c">Claim</span> one sentence to summarize the story, <span class="ctag e">Evidence</span> one detail (or more; your detail boxes can start it), <span class="ctag r">Reasoning</span> what that detail means and why it matters, <span class="ctag t">Evaluation</span> your concluding sentence: how this supports your topic sentence.</p><div id="newsMsg" class="msg info small" hidden></div></section>';
   $$('#newsView .nbtn').forEach(b=>b.onclick=()=>{ const g=b.dataset.g, val=b.dataset.v, a=S.news[g]; const on=a.includes(val); S.news[g]=on?a.filter(x=>x!==val):[...a,val]; b.setAttribute('aria-pressed',String(!on)); S.sent=false; update(); });
   $$('#newsView .say').forEach(b=>b.onclick=()=>say($('#'+b.dataset.say).textContent));
   $('#newsNext').onclick=newsNext;

@@ -588,8 +588,8 @@ dl.cer dd{margin:0 0 6px}
 .sortview{padding-top:16px;padding-bottom:8px;display:grid;gap:14px}
 .newsview{padding-top:16px;padding-bottom:8px;display:grid;gap:12px}
 .newsview .card h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.ngrid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 8px}
-.nbtn{flex:0 0 118px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #b69ae0;background:#fff;border-radius:12px;padding:6px 4px;text-align:center;font-weight:700;font-size:.86rem;line-height:1.15}
+.ngrid{display:grid;grid-template-columns:repeat(var(--c),minmax(0,118px));grid-auto-rows:1fr;justify-content:center;gap:8px;margin:6px 0 8px}
+.nbtn{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #b69ae0;background:#fff;border-radius:12px;padding:6px 4px;text-align:center;font-weight:700;font-size:.86rem;line-height:1.15}
 .nbtn .em{display:block;font-size:1.8rem;line-height:1.2}
 .nbtn small{display:block;font-weight:400;font-size:.72rem;color:#4a3a63;margin-top:2px}
 .nbtn[aria-pressed="true"]{background:#ffd21f;border-color:#2b1a45}
@@ -1384,7 +1384,7 @@ function renderNews(){
   const v=$('#newsView'), n=S.news;
   v.innerHTML='<div class="nhead"><h2>\u{1F4F0} Comprehending current events: writing our analysis of the news <span id="storyNo" style="background:#ffd21f;color:#2b1a45;border-radius:999px;padding:0 10px;font-size:1rem">Story '+S.story+'</span></h2><div class="small">Today is '+esc(new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}))+'. Tap every picture that fits (you can pick more than one). Then write your Claim, Evidence, Reasoning and Evaluation below. Watched more than one story? Do one story at a time: send it, then press <b>Start the next story</b>.</div></div>'+
    '<section class="card"><label class="ndetail" for="nHead">Story headline or title (optional)</label><input id="nHead" data-bind="news.headline" maxlength="120" placeholder="What was the story called?"></section>'+
-   NEWS.map(g=>'<section class="card"><h3>'+esc(g.h)+(g.tag?' '+tags(g.tag):'')+'<button class="say" data-say="nh-'+g.k+'" type="button">Read</button><span id="nh-'+g.k+'" hidden>'+esc(g.h)+'</span></h3><div class="ngrid">'+
+   NEWS.map(g=>'<section class="card"><h3>'+esc(g.h)+(g.tag?' '+tags(g.tag):'')+'<button class="say" data-say="nh-'+g.k+'" type="button">Read</button><span id="nh-'+g.k+'" hidden>'+esc(g.h)+'</span></h3><div class="ngrid" style="--c:'+(g.items.length>8?Math.ceil(g.items.length/2):g.items.length)+'">'+
      g.items.map(it=>'<button type="button" class="nbtn" data-g="'+g.k+'" data-v="'+esc(it[1])+'" aria-pressed="'+n[g.k].includes(it[1])+'"><span class="em" aria-hidden="true">'+it[0]+'</span>'+esc(it[1])+(it[2]?'<small>'+esc(it[2])+'</small>':'')+'</button>').join('')+
      '</div><label class="ndetail">Add any details, thoughts, questions or opinions<textarea rows="2" maxlength="400" data-bind="news.d'+g.k+'"></textarea></label></section>').join('')+
    '<section class="card"><div class="row"><button class="btn primary" type="button" id="newsStart">Start my summary (Claim) from my picks</button><button class="btn" type="button" id="newsNext">Start the next story</button></div><p class="small">Then go down to Tell, Find, Show and Test: <span class="ctag c">Claim</span> one sentence to summarize the story, <span class="ctag e">Evidence</span> one detail (or more), <span class="ctag r">Reasoning</span> what that detail means and why it matters, <span class="ctag t">Evaluation</span> how this supports your topic sentence.</p><div id="newsMsg" class="msg info small" hidden></div></section>';

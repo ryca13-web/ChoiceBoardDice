@@ -34,6 +34,20 @@ textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:8px 
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+#scen{font-size:1.12rem;line-height:2.1;background:#fff;border:1px solid #d9d2ea;border-radius:12px;padding:10px 16px;margin:8px 0}
+#scen p{margin:.2em 0}.lw{cursor:pointer;padding:1px 3px;border-radius:4px}.lw:hover{background:#f1ecfb}
+.lw.mc,.cm.mc{outline:3px solid #e2338f;border-radius:999px;outline-offset:1px}.lw.mu,.cm.mu{text-decoration:underline 3px #e0a800;text-underline-offset:4px}
+.lw.mb,.cm.mb{outline:3px solid #2e8b23;border-radius:2px;outline-offset:1px}.lw.me,.cm.me{text-decoration:line-through 3px #6b6b6b;color:#6b6b6b}
+.cubesbar{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.cubebtn{display:flex;flex-direction:column;align-items:center;min-width:130px;padding:6px 10px;border:2px solid #d9d2ea;border-radius:12px;background:#fff;cursor:pointer;font:inherit}
+.cubebtn small{font-size:.8em;color:#555}.cubebtn[aria-pressed="true"]{border-color:#2b1a45;background:#fff6d1;box-shadow:0 0 0 2px #2b1a45}
+.cubebtn.cbc b{color:#c2187a}.cubebtn.cbu b{color:#a07800}.cubebtn.cbb b{color:#2e8b23}.cubebtn.cbe b{color:#555}
+.cubetag{font-size:.75rem;background:#2b1a45;color:#fff;border-radius:6px;padding:1px 7px;vertical-align:middle;margin-left:6px}
+.labtable{display:grid;grid-template-columns:1fr 1.3fr 1.3fr 1fr;gap:6px}.labtable b{font-size:.9rem}.labtable input{width:100%;box-sizing:border-box}
+.labchecks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}.labchecks label{display:flex;align-items:center;gap:6px;font-weight:600}.labchecks input{width:auto;margin:0}.starters{margin-top:8px}.starters p{margin:.3em 0}
+
+.carpref{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.carpc{border:2px solid #d9d2ea;border-radius:12px;padding:6px 10px;background:#faf8ff}.carpc p{margin:.3em 0;font-size:.92rem}
+.carpq{display:grid;grid-template-columns:1fr 110px;gap:10px}.carpst{margin:4px 0;color:#4a3a6a;font-style:italic}
+@media (max-width:900px){.carpref{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -336,12 +350,20 @@ dialog dd{margin:0}
 #printView{display:none}
 @media print{
   body{background:#fff}
-  header.top,.picker,main,.cer,footer,details.teacher,dialog{display:none!important}
+  header.top,.picker,main,.cer,footer,details.teacher,dialog,#newsView,.wrap{display:none!important}
   #printView{display:block;font-size:12pt;color:#000}
   #printView h1{font-size:18pt}
   #printView p{margin:4pt 0}
   #printView .pv-h{font-weight:bold;margin-top:10pt}
+  #printView.poster{font-size:15pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.poster .pcer{display:grid;grid-template-columns:1fr 1fr;gap:0 10pt}.poster .pcer .pc,.poster .pcer .pt{grid-column:1/-1}
+#printView.poster h1,.poster h1{font-size:30pt;margin:0 0 4pt;text-align:center}.poster .pq{font-size:17pt;text-align:center;margin:0 0 6pt;padding:6pt 10pt;border:3pt solid #5ecbf8;border-radius:10pt;background:#e7f7fe}
+.poster .pby{text-align:center;font-size:13pt;margin-bottom:8pt}.poster .pb{border:3pt solid;border-radius:12pt;padding:4pt 10pt;margin:5pt 0;break-inside:avoid}@page{margin:.4in}#printView.poster{zoom:var(--pz,1)}#printView.plab{zoom:calc(.88*var(--pz,1))}
+.poster .pb b{display:block;font-size:13pt;letter-spacing:.06em}.poster .pb p{margin:2pt 0;font-size:15pt;line-height:1.3}
+.poster .pc{border-color:#ef4b43;background:#fde4e3}.poster .pe{border-color:#4caf3a;background:#e3f4df}.poster .pr{border-color:#e0b400;background:#fff6c9}.poster .pt{border-color:#b9a6ff;background:#efeaff}.poster .pn{border-color:#999;background:#fafafa}
+.poster .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10pt}.poster table{border-collapse:collapse;width:100%;font-size:12pt}.poster td,.poster th{border:1pt solid #888;padding:3pt 5pt;text-align:left}
+.poster .lw{padding:0 2pt}.poster .phint{font-size:11pt;color:#555;font-style:italic}.poster .pcubes{text-align:center;font-size:12pt;margin:2pt 0 4pt}.poster .pcubes b{margin-left:8pt}.poster img{max-width:100%;max-height:3.2in;display:block;margin:4pt auto}
 </style>
 <main class="wrap cer" id="cer" aria-label="Prove it with Tell, Find, Show">
   <div class="askbar"><span class="qm" aria-hidden="true">?</span><span class="qtag">Question</span><h2 id="askq">Which one does not belong?</h2><button class="say" data-say="askq">Read</button></div>
@@ -398,6 +420,11 @@ dialog dd{margin:0}
       <button class="btn" id="copyWork">Copy my work</button>
       <button class="btn" id="dlWork">Download my work</button>
       <button class="btn" id="printWork">Print or save as PDF</button>
+    </div>
+    <div class="row posterbar"><b>🖼️ Poster</b>
+      <label>Paper <select id="paper"><option value="letter">8.5 x 11 (Letter)</option><option value="tabloid">11 x 17 (Tabloid)</option><option value="a4">A4</option><option value="a3">A3</option></select></label>
+      <button class="btn" id="printPoster">Print completed</button>
+      <button class="btn" id="printBlank">Print blank</button>
       <button class="btn" id="showSample">See a sample answer</button>
     </div>
     <div id="copyMsg" class="msg info small" hidden></div>
@@ -489,7 +516,7 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 <p><strong>Tip:</strong> for "Any question", type or pick a grade-level prompt first, then copy the link. The question is locked in.</p>
 <p><strong>Level (TK-2, 3-5, 6-8, 9-12):</strong> above "Check my work" there is a <strong>Level</strong> menu. It changes the wording of <strong>Check my work</strong> and <strong>Think about my thinking</strong> for early elementary, late elementary, middle school or high school. Pick it before you copy the link. The link keeps your level, and students cannot change it.</p>
 <p><strong>Hide the word bank:</strong> in <strong>For teachers</strong>, tick <strong>Hide the word bank in this student link</strong> before you copy it. Students can also fold the word bank away with its <strong>Hide word bank</strong> button.</p>
-<p><strong>Social Studies tab:</strong> <strong>Analyze the news</strong> is a current-events organizer. Students tap who, what, where, when, why and how it made them feel, then write a one-sentence summary (Claim), a detail (Evidence), what it means and why it matters (Reasoning), and a concluding sentence on how it supports their topic sentence (Evaluation). If you type the story headline before you copy the link, it goes in the link. Their picks go in the Sheet's "I notice" column.</p><p><strong>Go deeper (advanced):</strong> at the bottom of <strong>Analyze the news</strong> is a folded <strong>Go deeper</strong> section: Core Democratic Values (CDV), map it out, what kind of evidence, 5 facts, vocabulary, SOAPSTONE, ethos/pathos/logos, another perspective (and whose was missing), finding connections, agree or disagree, quiz and discussion questions, make a headline, takeaway with a star rating, trivia and puns, week in review, and illustrate it (a drawing space; drawings are printed or saved by the student, not sent). Tick <strong>in student link</strong> on the parts you want, then copy the student link. Students see only the parts you ticked (none if you tick none). Their answers go in the Sheet's "Scratch work" column.</p><p><strong>Share an article or text:</strong> not showing a video? In <strong>Analyze the news</strong>, open <strong>Share an article or text</strong> and add the article link, paste the text, or both. It rides in the student link (nothing is stored), and students see a <strong>Read this first</strong> box with an Open the article button and the text. Kid-friendly sources: Newsela, TIME for Kids, Scholastic News, News-O-Matic, Science News Explores, National Geographic Kids, PBS NewsHour Classroom, BrainPOP, and primary sources from the Library of Congress or National Archives.</p><p><strong>ELA tab: Analyze a text</strong> works the same way for reading. Students tap what they read (story, poem, article and more), the main character's traits, the setting, the conflict, the theme, the author's purpose, point of view and how it made them feel, then write a topic sentence (Claim), a quote or detail with the page (Evidence), how it proves the claim (Reasoning) and a concluding sentence (Evaluation). Open <strong>Share the text and question</strong> to add a link, paste the text, and type your own question (it shows at the top of their CER). Its <strong>Go deeper</strong> parts are for reading: vocabulary, figurative language, best quote, Somebody Wanted But So Then, plot mountain, text structure, prediction, text connections, another perspective, quiz questions, takeaway and illustrate it.</p><h3>Your own reading and questions</h3>
+<p><strong>Social Studies tab:</strong> <strong>Analyze the news</strong> is a current-events organizer. Students tap who, what, where, when, why and how it made them feel, then write a one-sentence summary (Claim), a detail (Evidence), what it means and why it matters (Reasoning), and a concluding sentence on how it supports their topic sentence (Evaluation). If you type the story headline before you copy the link, it goes in the link. Their picks go in the Sheet's "I notice" column.</p><p><strong>Go deeper (advanced):</strong> at the bottom of <strong>Analyze the news</strong> is a folded <strong>Go deeper</strong> section: Core Democratic Values (CDV), map it out, what kind of evidence, 5 facts, vocabulary, SOAPSTONE, ethos/pathos/logos, another perspective (and whose was missing), finding connections, agree or disagree, quiz and discussion questions, make a headline, takeaway with a star rating, trivia and puns, week in review, and illustrate it (a drawing space; drawings are printed or saved by the student, not sent). Tick <strong>in student link</strong> on the parts you want, then copy the student link. Students see only the parts you ticked (none if you tick none). Their answers go in the Sheet's "Scratch work" column.</p><p><strong>Share an article or text:</strong> not showing a video? In <strong>Analyze the news</strong>, open <strong>Share an article or text</strong> and add the article link, paste the text, or both. It rides in the student link (nothing is stored), and students see a <strong>Read this first</strong> box with an Open the article button and the text. Kid-friendly sources: Newsela, TIME for Kids, Scholastic News, News-O-Matic, Science News Explores, National Geographic Kids, PBS NewsHour Classroom, BrainPOP, and primary sources from the Library of Congress or National Archives.</p><p><strong>ELA tab: Analyze a text</strong> works the same way for reading. Students tap what they read (story, poem, article and more), the main character's traits, the setting, the conflict, the theme, the author's purpose, point of view and how it made them feel, then write a topic sentence (Claim), a quote or detail with the page (Evidence), how it proves the claim (Reasoning) and a concluding sentence (Evaluation). Open <strong>Share the text and question</strong> to add a link, paste the text, and type your own question (it shows at the top of their CER). Its <strong>Go deeper</strong> parts are for reading: vocabulary, figurative language, best quote, Somebody Wanted But So Then, plot mountain, text structure, prediction, text connections, another perspective, quiz questions, takeaway and illustrate it.</p><p><strong>ELA tab: Reading log (CARP)</strong> turns the Reading Interactions sheet into a page. Students type the title and author, then fill up to four CARP entries: a passage summary, a quote (1 to 4 full sentences) with the page, one CARP type (Critique, Analyze, React and relate, Predict; sentence starters appear for the one they pick), and 2 to 4 sentences from them. They tap whether the book was a mirror, a window or a sliding glass door, and tick the log checklist. <strong>Use my quotes as Evidence</strong> puts their quotes and pages in Find. Their Claim is the author's purpose or message.</p><p><strong>Science tab: Lab write-up (CUBES)</strong> follows the lab write-up sheet. Students pick a CUBES tool and tap words in the scenario to circle numbers, underline the question, box key words and cross out extra facts. Then they write the testable question, background, hypothesis (If, then, because), variables, materials, safety, procedure, a data table, and results with a check. Part 7 is the Evidence setup and Reasoning setup, which join the paragraph after the Claim. To use your own scenario, open <strong>Share the scenario and question</strong> and paste it; with nothing shared, students see the puddle example.</p><p><strong>Posters:</strong> under the CER buttons, pick the paper (8.5 x 11, 11 x 17, A4 or A3) and press <strong>Print completed</strong> for a color-coded poster of the student's work, or <strong>Print blank</strong> for an empty version with the same color-coded boxes to fill in by hand. In the print box, choose the same paper size, and turn on Background graphics if the colors are missing.</p><h3>Your own reading and questions</h3>
 <ol>
 <li>Click the <strong>Make your own</strong> tab, then open <strong>📖 Reading + questions</strong>.</li>
 <li>Type a title and paste your reading passage (up to about a page).</li>
@@ -550,7 +577,7 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 </section>
 
 <dialog id="dlg"><div id="dlgBody"></div><div class="row" style="margin-top:12px"><button class="btn primary" id="dlgOk">Close</button><button class="btn" id="dlgNo" hidden>Keep working</button></div></dialog>
-<div id="printView" aria-hidden="true"></div>
+<div id="printView" aria-hidden="true"></div><style id="pageSize"></style>
 
 
 <style>
@@ -644,7 +671,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-24",
+  version: "wodb-cer-28",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -666,7 +693,7 @@ const SVG = {
   tri:'<svg viewBox="0 0 100 100"><polygon points="50,14 90,86 10,86" fill="#ff6b8b" stroke="#7a1a35" stroke-width="4"/></svg>'
 };
 const T=(text,cls)=>({text,cls:cls||'sm'});
-const SUBJ={math:'Math',ela:'ELA',sel:'SEL and study skills',ss:'Social Studies',any:'Any question',pics:'Pictures',sort:'Sort the parts',mine:'Make your own'};
+const SUBJ={math:'Math',ela:'ELA',sel:'SEL and study skills',ss:'Social Studies',sci:'Science',any:'Any question',pics:'Pictures',sort:'Sort the parts',mine:'Make your own'};
 const HINTS={
   math:'Think about digits, odd or even, multiples, factors, sides, size, or what each one equals.',
   ela:'Think about meaning, part of speech, spelling, sounds, punctuation, or tone.',
@@ -685,6 +712,7 @@ const BANKS={
   ela:['means','shows','the text says','word','sentence','noun','verb','prefix','synonym','opposite','tone','spelled','punctuation','question mark'],
   sel:['helps me','hurts','plan','focus','calm','safe','respectful','next step','goal','distraction','strategy','feeling','responsible'],
   ss:['headline','source','reporter','fact','opinion','event','cause','effect','impact','community','government','leader','culture','history','because','this matters'],
+  sci:['data','measure','observe','variable','hypothesis','evidence','because','increase','decrease','energy','change','pattern','units','total','cause','effect'],
   pics:['lives','looks like','shape','color','alive','food','tool','vehicle','on land','in water','in the sky','animal','pet','wild']
 };
 /* Check my work + Think about my thinking, worded for 4 grade bands */
@@ -726,7 +754,7 @@ function levelChanged(){
   const mood=CUR.kind==='mood', subj=CUR.subj==='mine'?(CUR.mkSubj||'pics'):CUR.subj;
   renderReflect(mood,subj); update();
 }
-const CHECK_EXTRA={ss:'I used a who, what, where, when or why detail from the story.',any:'I used words from the question in my answer.',math:'I used at least one math word.',ela:'I used a word from the set or the word bank.',sel:'I said how my choice helps or hurts.',pics:'I used a describing word (color, shape, where, what it does).',mine:'I used a word from the set or the word bank.'};
+const CHECK_EXTRA={sci:'I used the numbers I circled, with units.',ss:'I used a who, what, where, when or why detail from the story.',any:'I used words from the question in my answer.',math:'I used at least one math word.',ela:'I used a word from the set or the word bank.',sel:'I said how my choice helps or hurts.',pics:'I used a describing word (color, shape, where, what it does).',mine:'I used a word from the set or the word bank.'};
 
 const SETS=[
  /* MATH */
@@ -858,8 +886,9 @@ const FREE_EXAMPLES=[SORT_DATA[0].question,SORT_DATA[1].question,'Do plants grow
 SORT_DATA.forEach(d=>SETS.push({id:'sort-'+d.id,subj:'sort',kind:'sort',group:'Sort the parts',title:d.tab+': '+d.title,question:d.question,passage:d.passage||'',
   parts:[{p:'c',text:d.c},{p:'e',text:d.e[0]},{p:'e',text:d.e[1]},{p:'r',text:d.r}]}));
 QUIZ_DATA.forEach(d=>SETS.push(Object.assign({subj:'sort',kind:'quiz',group:'Quick checks'},d)));
-SETS.push({id:'text',subj:'ela',kind:'news',org:'text',group:'Read and respond',title:'Analyze a text'},{id:'news',subj:'ss',kind:'news',group:'Current events',title:'Analyze the news'},
-  {id:'free-ss',subj:'ss',kind:'free',group:'Any social studies question',title:'4-Square CER (social studies)'});
+SETS.push({id:'text',subj:'ela',kind:'news',org:'text',group:'Read and respond',title:'Analyze a text'},{id:'carp',subj:'ela',kind:'news',org:'carp',group:'Read and respond',title:'Reading log (CARP)'},{id:'news',subj:'ss',kind:'news',group:'Current events',title:'Analyze the news'},
+  {id:'free-ss',subj:'ss',kind:'free',group:'Any social studies question',title:'4-Square CER (social studies)'},
+  {id:'lab',subj:'sci',kind:'news',org:'lab',group:'Lab write-up',title:'Lab write-up (CUBES)'},{id:'free-sci',subj:'sci',kind:'free',group:'Any science question',title:'4-Square CER (science)'});
 const LET=['A','B','C','D'];
 const Q_DEFAULT='Which one does not belong?';
 
@@ -902,7 +931,7 @@ function renderChips(){
     const b=document.createElement('button'); b.className='chip'; b.textContent=s.title; b.setAttribute('aria-pressed',String(CUR&&CUR.id===s.id));
     b.onclick=()=>requestSet(s); box.appendChild(b);
   });
-  if(TAB==='any'||TAB==='ss')return;
+  if(TAB==='any'||TAB==='ss'||TAB==='sci')return;
   const r=document.createElement('button'); r.className='chip surprise'; r.textContent='Surprise me'; r.onclick=()=>{
     const pool=SETS.filter(s=>(TAB==='pics'||s.subj===TAB)&&s!==CUR); requestSet(pool[Math.floor(Math.random()*pool.length)]);
   }; box.appendChild(r);
@@ -1093,7 +1122,7 @@ function render(){
   pickButtons($('#picks1')); update();
 }
 function update(){
-  const p=$('#para'); p.textContent=''; const segs=[['c',S.tell],['e',S.find],['r',S.show],...(CUR.kind==='news'?[['t',S.evaluate]]:[])].filter(x=>x[1].trim()); const lt=$('#legT'); if(lt) lt.hidden=CUR.kind!=='news';
+  const p=$('#para'); p.textContent=''; const segs=paraSegs().filter(x=>x[1].trim()); const lt=$('#legT'); if(lt) lt.hidden=CUR.kind!=='news';
   if(!segs.length){ p.textContent='Your Claim, Evidence and Reasoning will join here.'; p.classList.add('empty'); }
   else { p.classList.remove('empty'); segs.forEach((s,i)=>{ const sp=document.createElement('span'); sp.className='seg '+s[0]; sp.textContent=s[1].trim(); p.appendChild(sp); if(i<segs.length-1)p.appendChild(document.createTextNode(' ')); }); }
   const scene=CUR.kind==='scene'||CUR.kind==='free', mood=CUR.kind==='mood', alt=scene||mood;
@@ -1136,7 +1165,7 @@ document.addEventListener('click',e=>{
 function say(t){
   try{ if(!('speechSynthesis' in window))return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.rate=.9; speechSynthesis.speak(u);}catch(err){}
 }
-$('#fillFinal').onclick=()=>{ const j=[S.tell,S.find,S.show,...(CUR.kind==='news'?[S.evaluate]:[])].map(x=>x.trim()).filter(Boolean).join(' '); const go=()=>{ S.final=j; $('#final').value=j; S.sent=false; update(); }; if(S.final.trim()) confirmDlg('Replace the paragraph you wrote with your Claim, Evidence and Reasoning joined together?',go,false,'Yes, replace it'); else go(); };
+$('#fillFinal').onclick=()=>{ const j=paraSegs().map(x=>x[1]).map(x=>x.trim()).filter(Boolean).join(' '); const go=()=>{ S.final=j; $('#final').value=j; S.sent=false; update(); }; if(S.final.trim()) confirmDlg('Replace the paragraph you wrote with your Claim, Evidence and Reasoning joined together?',go,false,'Yes, replace it'); else go(); };
 $('#readPara').onclick=()=>{ const t=$('#para').classList.contains('empty')?'':$('#para').textContent; if(t)say(t); };
 $('#maker').onsubmit=e=>{
   e.preventDefault();
@@ -1168,7 +1197,7 @@ function payload(){
   const lab=(CUR.kind==='scene'||CUR.kind==='free')?S.pickText:(S.pick?S.pick+' ('+setLabelFor(CUR,LET.indexOf(S.pick))+')':'');
   return {student:S.name.trim(),klass:S.klass.trim(),subject:SUBJ[CUR.subj]+(CUR.mkSubj?' / '+CUR.mkSubj:''),set:CUR.title+(CUR.kind==='scene'?' - '+CUR.question:'')+(CUR.kind==='mood'?' - '+S.topic.trim():'')+(CUR.kind==='free'?' - '+S.prompt.trim().slice(0,300):'')+(CUR.kind==='news'?' - '+O().Noun+' '+S.story+(S.news.headline.trim()?': '+S.news.headline.trim():''):''),attempt:S.attempt,
     notice:CUR.kind==='news'?newsText():S.notice,common:CUR.kind==='news'?newsDetails():S.common,A:S.notes.A,B:S.notes.B,C:S.notes.C,D:S.notes.D,pick:lab,tell:S.tell,find:S.find,show:S.show,evaluate:S.evaluate,scratch:CUR.kind==='news'?advText():S.scratch,
-    code:S.code||'',paragraph:(S.final.trim()||[S.tell,S.find,S.show,...(CUR.kind==='news'?[S.evaluate]:[])].map(x=>x.trim()).filter(Boolean).join(' ')),checks:S.checks.length,conf:S.conf,strats:S.strats.join('; '),next:S.next,version:CONFIG.version};
+    code:S.code||'',paragraph:(S.final.trim()||paraSegs().map(x=>x[1]).map(x=>x.trim()).filter(Boolean).join(' ')),checks:S.checks.length,conf:S.conf,strats:S.strats.join('; '),next:S.next,version:CONFIG.version};
 }
 function workText(){
   const p=payload(); const L=[];
@@ -1185,9 +1214,38 @@ $('#copyWork').onclick=async()=>{
   catch(err){ m.innerHTML='Your browser did not allow copying. Select the text below and copy it.<br><textarea readonly rows="8" id="fallbackTxt"></textarea>'; $('#fallbackTxt').value=t; $('#fallbackTxt').select(); }
 };
 $('#dlWork').onclick=()=>{ try{ const blob=new Blob([workText()],{type:'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); const nm=(S.name.trim()||'my-work').replace(/[^\w\-]+/g,'-'); a.download='cer-'+nm+'.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); const m=$('#copyMsg'); m.hidden=false; m.textContent='Saved as a file. Find it in your Downloads folder.'; }catch(e){} };
-$('#printWork').onclick=()=>{ try{window.print();}catch(e){} };
+let POSTER=false;
+$('#printWork').onclick=()=>{ POSTER=false; try{window.print();}catch(e){} };
+const PAPER={letter:['8.5in 11in',1],tabloid:['11in 17in',1.29],a4:['210mm 297mm',.97],a3:['297mm 420mm',1.37]};
+function posterPrint(blank){ POSTER=blank?'blank':'done'; const k=$('#paper').value, ps=$('#pageSize'); ps.textContent='@page{size:'+PAPER[k][0]+';margin:.4in}'; $('#printView').style.setProperty('--pz',PAPER[k][1]); try{window.print();}catch(e){} POSTER=false; ps.textContent=''; }
+$('#printBlank').onclick=()=>posterPrint(true);
+$('#printPoster').onclick=()=>{ if(!(S.tell.trim()||S.find.trim()||S.show.trim())){ const m=$('#sendMsg'); m.hidden=false; m.className='msg bad'; m.textContent='Write your Claim, Evidence and Reasoning first, then print your poster.'; return; } posterPrint(false); };
+window.addEventListener('afterprint',()=>{ POSTER=false; });
+function posterHTML(blank){
+  const p=payload(), n=CUR.kind==='news'?S.news:null, lab=CUR.org==='lab', v=x=>blank?'':String(x||'').trim();
+  const blk=(c,h,t,hint,tall)=>blank?'<div class="pb p'+c+' pblank" style="min-height:'+(tall||1.1)+'in"><b>'+h+'</b>'+(hint?'<div class="phint">'+esc(hint)+'</div>':'')+'</div>':(v(t)?'<div class="pb p'+c+'"><b>'+h+'</b><p>'+esc(v(t))+'</p></div>':'');
+  const title=n&&v(n.headline)?v(n.headline):CUR.title, gq=n?O().gq:null;
+  let h='<h1>'+esc(title)+'</h1><div class="pby">'+(blank?'Name: ______________________ &nbsp; Class: __________ &nbsp; Date: __________':esc(v(S.name)||'My name')+(v(S.klass)?' · '+esc(v(S.klass)):'')+' · '+esc(new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})))+'</div><div class="pq">'+esc(qText())+'</div>';
+  if(lab){ const L=n.lab; let i=0;
+    if(blank) h+='<div class="pcubes"><b>C</b> Circle the numbers <b>U</b> Underline the question <b>B</b> Box the key words <b>E</b> Cross out extra facts <b>S</b> Solve and check</div>';
+    h+='<div class="pgrid"><div>'+((blank||v(L.purpose))?blk('n','PURPOSE',L.purpose,'What are you trying to figure out?',.6):'')+'<div class="pb pn"><b>CUBES: THE SCENARIO</b><p style="font-size:12pt">'+labWords().map(line=>line.map(w=>{ const m=blank?'':L.mk[i]; i++; return '<span class="lw'+(m?' m'+m:'')+'">'+esc(w)+'</span>'; }).join(' ')).join('<br>')+'</p></div></div><div>'+
+     blk('r','HYPOTHESIS',[['If ',L.hif],['then ',L.hthen],['because ',L.hbec]].filter(x=>v(x[1])).map(x=>x[0]+v(x[1])).join(', '),'If ______, then ______, because ______.',1)+
+     blk('n','VARIABLES',[['Change: ',L.iv],['Measure: ',L.dv],['Same: ',L.cv]].filter(x=>v(x[1])).map(x=>x[0]+v(x[1])).join('. '),'Change (independent): ______  Measure (dependent): ______  Same (controlled): ______',1)+
+     blk('e','RESULTS: SOLVE AND CHECK',[L.ns,L.chk?'Check: '+v(L.chk):'',L.pat].map(v).filter(Boolean).join('   '),'Number sentence or formula, then check it a second way.',1)+'</div></div>';
+    const rows=blank?[0,1,2,3,4].map(()=>({t:'',m:'',o:'',n:''})):L.data.filter(r=>v(r.t)||v(r.m)||v(r.o));
+    if(rows.length) h+='<table><tr><th>Trial or time</th><th>Measurement (units)</th><th>Observation</th><th>Notes</th></tr>'+rows.map(r=>'<tr>'+['t','m','o','n'].map(c=>'<td'+(blank?' style="height:.32in"':'')+'>'+esc(v(r[c]))+'</td>').join('')+'</tr>').join('')+'</table>';
+    h+='<div class="pcer">'+blk('c','CLAIM',S.tell,'Restate the question you underlined and answer it in one sentence.',.8)+blk('e','EVIDENCE: SCIENCE IDEA AND PLAN',L.es,'The science idea and the plan you chose.')+blk('r','REASONING: WHY IT FITS',L.rs,'Why that idea fits here.')+blk('e','EVIDENCE: DATA',S.find,'Your numbers, with units, and your check.')+blk('r','REASONING: WHAT THE DATA MEANS',S.show,'How the data supports your claim. What did you ignore, and why?')+blk('t','CONCLUSION',S.evaluate,'Your claim in new words, and a next test.',.8)+'</div>';
+  } else {
+    if(CUR.org==='carp'){ const C=n.carp, ents=blank?C.ent:C.ent.filter(e=>v(e.quote)||v(e.resp));
+      h+='<div class="pcer">'+ents.map((e,k)=>{ const t=CARP.find(x=>x[0]===e.type); return blank?'<div class="pb pn pblank" style="min-height:1.25in"><b>CARP ENTRY '+(k+1)+' · C A R P (circle one) · PAGE ____</b><div class="phint">From the text (quote), then from me (2 to 4 sentences).</div></div>':'<div class="pb pn"><b>'+(t?t[2]+' '+t[1].toUpperCase():'CARP')+(v(e.page)?' · PAGE '+esc(v(e.page)):'')+'</b>'+(v(e.quote)?'<p><i>'+esc(v(e.quote))+'</i></p>':'')+(v(e.resp)?'<p>'+esc(v(e.resp))+'</p>':'')+'</div>'; }).join('')+'</div>'+((blank||C.books.length)?blk('n','THIS BOOK IS A...',C.books.join(', '),'Mirror · Window · Sliding glass door · Stepping stone · Escape hatch · Warm blanket (circle)',.5):''); }
+    h+=blk('c','CLAIM',S.tell,gq?gq.tell:'Answer the question in one sentence.',.8)+blk('e','EVIDENCE',S.find,gq?gq.find:'What you see, read or count.',1.1)+blk('r','REASONING',S.show,gq?gq.show:'How your evidence proves your claim.',1.1)+(n?blk('t','CONCLUSION',S.evaluate,gq.test,.8):'');
+    if(CUR.org!=='carp'&&!blank&&n&&v(p.notice)) h+=blk('n','MY PICKS',p.notice.replace(/ \| /g,'   '));
+  }
+  if(n&&SKETCH&&!blank) h+='<img alt="My drawing" src="'+SKETCH+'">';
+  return h;
+}
 window.addEventListener('beforeprint',()=>{
-  const p=payload(), pv=$('#printView');
+  const p=payload(), pv=$('#printView'); pv.classList.toggle('poster',!!POSTER); pv.classList.toggle('plab',!!POSTER&&CUR.org==='lab'); if(POSTER){ pv.innerHTML=posterHTML(POSTER==='blank'); return; }
   const row=(h,t)=>t?'<p class="pv-h">'+h+'</p><p>'+esc(t)+'</p>':'';
   pv.innerHTML='<h1>CER Practice</h1><p>'+esc(p.student)+(p.klass?' ('+esc(p.klass)+')':'')+'   '+new Date().toLocaleDateString()+'</p><p>'+esc(p.set)+'</p>'+
     row(CUR.kind==='news'?'My news picks':'I notice',p.notice)+row(CUR.kind==='news'?'My details':'In common',p.common)+row('Corner A',p.A)+row('Corner B',p.B)+row('Corner C',p.C)+row('Corner D',p.D)+row('My final choice',p.pick)+
@@ -1198,7 +1256,7 @@ $('#sendBtn').onclick=()=>{
   if(!S.name.trim()){ m.className='msg bad'; m.textContent='Type your name at the top of the page first, then press TURN IN / SUBMIT.'; $('#sname').focus(); return; }
   if(!(S.tell.trim()||S.find.trim()||S.show.trim())){ m.className='msg bad'; m.textContent='Write your Tell (Claim), Find (Evidence) and Show (Reasoning) first.'; return; }
   S.code=newCode(); const data=payload(); $('#sendBtn').disabled=true; m.className='msg info'; m.textContent='Sending...';
-  const done=(confirmed)=>{ S.sent=true; update(); m.className='msg ok'; m.textContent=confirmed?'Sent! Your teacher can read it.':'Sent. If your teacher says it did not arrive, press Copy my work and give it to them.'; $('#again').hidden=false; $('#nextset').hidden=CUR.kind==='news'; $('#again').textContent=CUR.kind==='news'?'Start the next story':'Prove it a different way'; $('#sendBtn').disabled=false; $('#myCode').textContent=showCode(S.code); $('#codeBox').hidden=false; $('#fbCode').value=showCode(S.code); };
+  const done=(confirmed)=>{ S.sent=true; update(); m.className='msg ok'; m.textContent=confirmed?'Sent! Your teacher can read it.':'Sent. If your teacher says it did not arrive, press Copy my work and give it to them.'; $('#again').hidden=false; $('#nextset').hidden=CUR.kind==='news'; $('#again').textContent=CUR.kind==='news'?'Start the next '+O().noun:'Prove it a different way'; $('#sendBtn').disabled=false; $('#myCode').textContent=showCode(S.code); $('#codeBox').hidden=false; $('#fbCode').value=showCode(S.code); };
   const fail=()=>{ S.code=''; m.className='msg bad'; m.textContent='It did not send. Press Copy my work and give it to your teacher.'; $('#sendBtn').disabled=false; };
   try{
     if(window.google&&google.script&&google.script.run){ google.script.run.withSuccessHandler(()=>done(true)).withFailureHandler(fail).submitWork(data); }
@@ -1430,14 +1488,114 @@ const ORG={
   adv:['words','figlang','quote','swbst','plot','structure','predict','tconn','persp','qs','takeaway','sketch'],
   steps:N=>[['Read',!!(N.src.length||N.dsrc.trim())],['Characters and setting '+tags('e'),!!(N.traits.length||N.setting.length||N.time.length)],['Problem and theme '+tags('er'),!!(N.conflict.length||N.theme.length)]]}
 };
-const O=()=>ORG[CUR&&CUR.org==='text'?'text':'news'];
+ORG.lab={g:()=>[],noun:'lab',Noun:'Lab',head:'\u{1F52C} Lab write-up: read it like a scientist (CUBES), then write your CER',
+  intro:'Go in order: CUBES, question, hypothesis, plan, data, results. Then write your CER below.',
+  titleLabel:'Lab title',titlePh:'Example: The Puddle That Vanished',share:'Share the scenario and question',lbl:{},
+  q:'How much water is left the next morning, and what process made the rest disappear?',
+  frames:{frames:{tell:'______ (restate the question): ______ (your answer) because ______.',find:'The data shows ______ (use the numbers you circled, with units). I checked it by ______.',show:'This supports my claim because ______. I ignored ______ because ______.',test:'So ______ (your claim in new words). Next I could test ______.'},starters:{tell:'My claim is that...',find:'The data shows...',show:'This proves that... I ignored...',test:'I conclude that... Next I could test...'},none:{tell:'',find:'',show:'',test:''}},
+  gq:{tell:'CLAIM (topic sentence): Restate the question you underlined and answer it in one clear sentence.',find:'EVIDENCE (data): Give the data, measurements or observations from your results. Use the numbers you circled, with units, and your check.',show:'REASONING (data): Explain how that evidence supports your claim. Connect the data back to the science idea. Is it reasonable? Why did you ignore any extra information?',test:'CONCLUDING SENTENCE: Restate your claim in different words, and connect it to what you learned before or to a next test.'},
+  startBtn:'',evBtn:'Use my data as Evidence',
+  hint:'<span class="ctag c">Claim</span> restate the question and answer it, <span class="ctag e">Evidence</span> your data with units (your data table can start it), <span class="ctag r">Reasoning</span> how the data supports your claim, <span class="ctag t">Evaluation</span> your concluding sentence. Your Evidence setup and Reasoning setup (part 7) join the paragraph too.',
+  adv:['words','qs','sketch'],
+  steps:N=>{ const L=N.lab; return [['CUBES: mark the scenario',Object.keys(L.mk).length>0],['Question and hypothesis '+tags('r'),!!(L.q.trim()||L.hif.trim())],['Plan and data '+tags('e'),!!(L.iv.trim()||L.proc.trim()||L.data.some(r=>r.m.trim()))],['Results and setup '+tags('er'),!!(L.ns.trim()||L.es.trim()||L.rs.trim())]]; }};
+const CARPG=[{k:'csrc',h:'What did you read?',tag:'',nod:true,items:[['\u{1F4D5}','My IRB','independent reading book'],['\u{1F4DA}','Class novel',''],['\u{1F465}','Book club','or lit circle'],['\u{1F4D6}','Short story',''],['\u{1F4F0}','Article',''],['\u{1F4DD}','Poem','']]}];
+const CARP=[['c','Critique','\u{1F9D0}','Out of the story: what is the author trying to do? Are they succeeding? Language, mood, tone, literary devices, plot structure.'],['a','Analyze','\u{1F50D}','Inside the story: what is the deeper meaning? Why did the character do that? Theme, conflict, symbols, questions.'],['r','React and relate','\u{1F497}','How do you feel about it? Is it a mirror (like your life), a window (someone else\'s life) or a sliding glass door (you step into the world)?'],['p','Predict','\u{1F52E}','Clues, hints or foreshadowing? What will happen next, and WHY? What do you hope or fear will happen?']];
+const CARP_START={c:['I think the author is trying to say...','The language makes me feel the author is...','When the author does ___, it creates a ___ tone that...','I really like / dislike this idea because...'],a:['This seems to be important because...','The ___ symbolizes ___ and it...','The details show...','Why did ___? Now I understand...'],r:['This passage reminds me of a time in my life when...','If I were ___ at this point, I would...','I can relate to this character\'s feelings because once...','This part made me happy / sad because...'],p:['I predict ___ because the text says...','What would happen if...','I hope ___ will happen because...','The clue ___ makes me think...']};
+const BOOKS_ARE=[['\u{1FA9E}','Mirror','like my life'],['\u{1FA9F}','Window','a view into another life'],['\u{1F6AA}','Sliding glass door','I stepped into its world'],['\u{1FAA8}','Stepping stone','helps me grow'],['\u{1F3C3}','Escape hatch','a break from real life'],['\u{1F6CB}\u{FE0F}','Warm blanket','comforting']];
+ORG.carp={g:()=>CARPG,noun:'reading log',Noun:'Log',head:'\u{1F41F} Reading interactions: CARP reading log',
+  intro:'Good readers don\'t just read a lot, they THINK about what they read. Copy parts that are interesting, confusing, funny, strange or important, and practice CARP each time.',
+  titleLabel:'Title and author of the book, story or article',titlePh:'Example: Hatchet by Gary Paulsen',share:'Share the text and question',lbl:{csrc:'Read'},
+  q:'What do you think the author\'s purpose or message was in writing this text? Why?',
+  frames:{frames:{tell:'I think the author\'s message in ______ is ______.',find:'The text says, "______" (page ___).',show:'This shows the message because ______. It made me think ______.',test:'In conclusion, ______ (say your Claim in new words) because ______.'},starters:{tell:'I think the author\'s message is...',find:'The text says, "..." (page ...)',show:'This shows... It made me think...',test:'In conclusion,...'},none:{tell:'',find:'',show:'',test:''}},
+  gq:{tell:'What was the author\'s purpose or message? Why would this author bother to write it? Answer in one sentence.',find:'Give your best quote (or two) from your log, in quotation marks, with the page number.',show:'Explain how your quote shows the message. Use your CARP thinking: what you noticed, felt or predicted.',test:'Concluding sentence: say your Claim in new words. How does what we read relate to our essential question?'},
+  startBtn:'',evBtn:'Use my quotes as Evidence',
+  hint:'<span class="ctag c">Claim</span> the author\'s purpose or message, <span class="ctag e">Evidence</span> your best quote with the page, <span class="ctag r">Reasoning</span> how it shows the message, <span class="ctag t">Evaluation</span> your concluding sentence.',
+  adv:['words','figlang','plot','predict','qs','sketch'],
+  steps:N=>{ const C=N.carp, k=C.ent.filter(e=>e.quote.trim()&&e.resp.trim()).length; return [['What I read',!!(N.headline.trim()||N.csrc.length)],['CARP entries ('+k+' of 4) '+tags('er'),k>0],['Books are... '+tags('r'),C.books.length>0]]; }};
+function carpText(){ const n=S.news, C=n.carp, v=x=>x.trim();
+  return [v(n.headline)?'Read: '+v(n.headline):'', n.csrc.length?'Type: '+n.csrc.join(', '):'', ...C.ent.map((e,i)=>{ const t=CARP.find(x=>x[0]===e.type); const b=[v(e.sum)?'Summary: '+v(e.sum):'', v(e.quote)?'Quote: '+v(e.quote)+(v(e.page)?' ('+(/^p/i.test(v(e.page))?'':'p. ')+v(e.page)+')':''):'', v(e.resp)?'Me'+(t?' ('+t[1]+')':'')+': '+v(e.resp):''].filter(Boolean); return b.length?'Entry '+(i+1)+': '+b.join('; '):''; })].filter(Boolean).join(' | '); }
+function carpDetails(){ const C=S.news.carp; return [C.books.length?'Books are: '+C.books.join(', '):'', C.qc.length?'Quality checks: '+C.qc.length+' of 6':'', S.news.dcsrc.trim()?'Notes: '+S.news.dcsrc.trim():''].filter(Boolean).join(' | '); }
+function carpHTML(){
+  const C=S.news.carp, b=k=>'news.carp.'+k;
+  let h='<section class="card"><h3>CARP: four ways to respond (use a different one each time)</h3><div class="carpref">'+CARP.map(c=>'<div class="carpc cp'+c[0]+'"><b>'+c[2]+' '+c[1]+'</b><p>'+esc(c[3])+'</p></div>').join('')+'</div></section>';
+  h+=C.ent.map((e,i)=>'<section class="card carpent"><h3>CARP entry '+(i+1)+(i===0?' <span class="small">(do at least one; up to four)</span>':'')+'</h3>'+
+    '<label class="ndetail">Passage summary: give context for the quote '+tags('e')+'<textarea rows="2" maxlength="500" data-bind="'+b('ent.'+i+'.sum')+'" placeholder="In Hatchet, Brian is..."></textarea></label>'+
+    '<div class="carpq"><label class="ndetail">From the text: copy 1 to 4 full sentences '+tags('e')+'<textarea rows="3" maxlength="800" data-bind="'+b('ent.'+i+'.quote')+'" placeholder="&quot;Copy it exactly, in quotation marks.&quot;"></textarea></label><label class="ndetail">Page<input maxlength="12" data-bind="'+b('ent.'+i+'.page')+'" placeholder="p. 8"></label></div>'+
+    '<p class="small">Pick one: which CARP is your response?</p><div class="ngrid" style="--c:4">'+CARP.map(c=>'<button type="button" class="nbtn" data-ct="'+i+'" data-v="'+c[0]+'" aria-pressed="'+(e.type===c[0])+'"><span class="em" aria-hidden="true">'+c[2]+'</span><span class="nl">'+c[1]+'</span></button>').join('')+'</div>'+
+    '<div class="small carpst" id="carpst'+i+'">'+(e.type?'Try: '+CARP_START[e.type].map(esc).join(' \u00B7 '):'')+'</div>'+
+    '<label class="ndetail">From me: write 2 to 4 good complete sentences '+tags('r')+'<textarea rows="3" maxlength="900" data-bind="'+b('ent.'+i+'.resp')+'"></textarea></label></section>').join('');
+  h+='<section class="card"><h3>Books are... was this text a mirror, a window or a sliding glass door? '+tags('r')+'</h3><div class="ngrid" style="--c:6">'+BOOKS_ARE.map(it=>'<button type="button" class="nbtn" data-ba="'+esc(it[1])+'" aria-pressed="'+C.books.includes(it[1])+'"><span class="em" aria-hidden="true">'+it[0]+'</span><span class="nl">'+esc(it[1])+'</span><small>'+esc(it[2])+'</small></button>').join('')+'</div></section>';
+  h+='<section class="card"><h3>Check my log</h3><div class="labchecks">'+['Each quote is 1 or more full sentences.','Each quote has a page number.','I copied the quotes with no spelling errors.','Each "From me" has 2 or more complete sentences.','I used a different CARP each time.','My quotes come from the beginning, middle and end.'].map(t=>'<label><input type="checkbox" data-cq="'+esc(t)+'"'+(C.qc.includes(t)?' checked':'')+'> '+esc(t)+'</label>').join('')+'</div></section>';
+  return h;
+}
+function bindCarp(){
+  const C=S.news.carp;
+  $$('#newsView [data-ct]').forEach(x=>x.onclick=()=>{ const i=+x.dataset.ct, e=C.ent[i]; e.type=e.type===x.dataset.v?'':x.dataset.v; $$('#newsView [data-ct="'+i+'"]').forEach(y=>y.setAttribute('aria-pressed',String(e.type===y.dataset.v))); $('#carpst'+i).textContent=e.type?'Try: '+CARP_START[e.type].join(' \u00B7 '):''; S.sent=false; update(); });
+  $$('#newsView [data-ba]').forEach(x=>x.onclick=()=>{ const v=x.dataset.ba; C.books=C.books.includes(v)?C.books.filter(y=>y!==v):[...C.books,v]; x.setAttribute('aria-pressed',String(C.books.includes(v))); S.sent=false; update(); });
+  $$('#newsView [data-cq]').forEach(c=>c.onchange=()=>{ const t=c.dataset.cq; C.qc=c.checked?[...C.qc.filter(y=>y!==t),t]:C.qc.filter(y=>y!==t); update(); });
+}
+const O=()=>ORG[CUR&&ORG[CUR.org]?CUR.org:'news'];
+const LAB_SAMPLE='After rain, a puddle forms on the playground. The next day, it is smaller.\nOn Monday morning, the puddle is 12 cups of water.\nBy afternoon, 4 cups are gone.\nThe air temperature is 70\u00B0F.\nAt night, another 3 cups disappear.\nThe playground is 10 meters long.\nHow much water is left the next morning? What process caused the water to disappear? Explain how energy from the Sun helps this happen.';
+const CUBES=[['c','C','Circle','the numbers (and units)'],['u','U','Underline','the question'],['b','B','Box','the key words'],['e','E','Evaluate','cross out extra facts']];
+const CUBES_NAME={c:'Circled',u:'Underlined',b:'Boxed',e:'Eliminated'};
+let LABMODE='c';
+function labWords(){ return (STORY.t||LAB_SAMPLE).split('\n').map(l=>l.split(/\s+/).filter(Boolean)); }
+function labMarked(m){ const L=S.news.lab, out=[]; let i=0, run=[]; labWords().forEach(line=>{ line.forEach(w=>{ if(L.mk[i]===m) run.push(w); else if(run.length){ out.push(run.join(' ')); run=[]; } i++; }); if(run.length){ out.push(run.join(' ')); run=[]; } }); return out; }
+function labText(){ const L=S.news.lab, n=S.news, v=x=>x.trim();
+  return [n.headline.trim()?'Lab: '+n.headline.trim():'', v(L.purpose)?'Purpose: '+v(L.purpose):'', ...CUBES.map(c=>{ const a=labMarked(c[0]); return a.length?CUBES_NAME[c[0]]+': '+a.join(', '):''; }), v(L.elim)?'Eliminated because: '+v(L.elim):'',
+   v(L.q)?'Question: '+v(L.q):'', v(L.bg)?'Background: '+v(L.bg):'', (v(L.hif)||v(L.hthen)||v(L.hbec))?'Hypothesis: '+[['If ',L.hif],['then ',L.hthen],['because ',L.hbec]].filter(x=>v(x[1])).map(x=>x[0]+v(x[1])).join(', '):'',
+   v(L.iv)?'Independent: '+v(L.iv):'', v(L.dv)?'Dependent: '+v(L.dv):'', v(L.cv)?'Controlled: '+v(L.cv):'', v(L.mat)?'Materials: '+v(L.mat):'', v(L.safe)?'Safety: '+v(L.safe):'', v(L.proc)?'Procedure: '+v(L.proc).replace(/\n+/g,' / '):''].filter(Boolean).join(' | '); }
+function labDetails(){ const L=S.news.lab, v=x=>x.trim();
+  const rows=L.data.filter(r=>v(r.t)||v(r.m)||v(r.o)||v(r.n)).map(r=>[r.t,r.m,r.o,r.n].map(v).filter(Boolean).join(', '));
+  return [rows.length?'Data: '+rows.join(' / '):'', v(L.ns)?'Solved: '+v(L.ns):'', v(L.chk)?'Check: '+v(L.chk):'', v(L.pat)?'Pattern: '+v(L.pat):'', v(L.ign)?'Ignored: '+v(L.ign):'', L.sc.length?'Solve-and-check boxes: '+L.sc.length+' of 4':'', v(L.ext)?'Reflection: '+v(L.ext):'', L.stars?'Understanding: '+L.stars:''].filter(Boolean).join(' | '); }
+function labHTML(){
+  const L=S.news.lab, b=k=>'news.lab.'+k;
+  const ta=(k,ph,r)=>'<textarea rows="'+(r||2)+'" maxlength="800" data-bind="'+b(k)+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'></textarea>';
+  const inp=(k,ph)=>'<input maxlength="200" data-bind="'+b(k)+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'>';
+  const card=(h,inner,tg,cub)=>'<section class="card"><h3>'+h+(tg?' '+tags(tg):'')+(cub?' <span class="cubetag">'+cub+'</span>':'')+'</h3>'+inner+'</section>';
+  let i=0; const scen=labWords().map(line=>'<p>'+line.map(w=>{ const k=i++, m=L.mk[k]; return '<span class="lw'+(m?' m'+m:'')+'" data-w="'+k+'">'+esc(w)+'</span>'; }).join(' ')+'</p>').join('');
+  return '<section class="card"><label class="ndetail">Purpose: what are you trying to figure out?'+inp('purpose','To figure out...')+'</label></section>'+
+   card('\u{1F9CA} CUBES: read the scenario like a scientist','<p class="small">Pick a tool, then tap words in the scenario. Tap again to take the mark off.'+(STORY.t?'':' <b>This is an example scenario.</b> Your teacher can share a different one.')+'</p>'+
+    '<div class="cubesbar">'+CUBES.map(c=>'<button type="button" class="cubebtn cb'+c[0]+'" data-mode="'+c[0]+'" aria-pressed="'+(LABMODE===c[0])+'"><b>'+c[1]+'</b> '+c[2]+'<small>'+c[3]+'</small></button>').join('')+'<button type="button" class="btn" id="cubeClear">Clear marks</button></div>'+
+    '<div class="scen" id="scen">'+scen+'</div><div class="small" id="labMarks"></div>'+
+    '<label class="ndetail"><b>E</b> Information I eliminated, and why '+tags('r')+ta('elim','The ___ does not matter because...')+'</label>'+
+    '<p class="small"><b>S</b> Solve and check is part 6.</p>')+
+   card('1. Ask a testable question','<p class="small">Write the question your investigation answers. Use the words you underlined.</p>'+ta('q','How much... and why...?'),'q','U')+
+   card('2. Background research','<p class="small">What do you already know? What would a new reader need to know? Use 1 or 2 sources if you have them.</p>'+ta('bg','','3'),'e','B')+
+   card('3. Hypothesis','<div class="advpairs"><b>If</b>'+inp('hif','what you change (independent variable)')+'<b>then</b>'+inp('hthen','what you measure (dependent variable)')+'<b>because</b>'+inp('hbec','the science idea')+'</div>','r','B')+
+   card('4. Design the experiment','<div class="advpairs"><b>Independent variable (what you change)</b>'+inp('iv')+'<b>Dependent variable (what you measure)</b>'+inp('dv')+'<b>Controlled variables (what stays the same)</b>'+inp('cv')+'<b>Materials</b>'+inp('mat','List every item')+'<b>Safety</b>'+inp('safe','Goggles? Gloves? Wet floor?')+'</div>'+
+    '<label class="ndetail">Procedure: numbered steps another student could follow '+tags('e')+ta('proc','1. Circle the numbers and units.\n2. ...\n3. ...',5)+'</label>','e','C E')+
+   card('5. Data and observations','<p class="small">Record measurements and observations. Include units. Use the numbers you circled.</p><div class="labtable" role="table"><b>Trial or time</b><b>Measurement (with units)</b><b>Observation</b><b>Notes</b>'+
+    L.data.map((r,j)=>['t','m','o','n'].map(c=>'<input maxlength="120" aria-label="Row '+(j+1)+' '+c+'" data-bind="'+b('data.'+j+'.'+c)+'">').join('')).join('')+'</div>','e','C')+
+   card('6. Results: solve and check','<div class="advpairs"><b>Number sentence or formula</b>'+inp('ns','Example: 12 - 4 - 3 = 5 cups')+'<b>Check it a second way</b>'+inp('chk','Example: 5 + 3 + 4 = 12')+'<b>Pattern I see</b>'+inp('pat')+'<b>What I ignored, and why</b>'+inp('ign')+'</div>'+
+    '<div class="labchecks">'+['Did I answer the underlined question?','Are my units labeled?','Is my answer reasonable?','Did I check it a second way?'].map(t=>'<label><input type="checkbox" data-lc="'+esc(t)+'"'+(L.sc.includes(t)?' checked':'')+'> '+esc(t)+'</label>').join('')+'</div>','e','S')+
+   card('7. Set up your CER','<p class="small">These two join your paragraph after your Claim. Then write your Claim, data Evidence, data Reasoning and concluding sentence below.</p>'+
+    '<label class="ndetail">Evidence setup: the science idea and the plan you chose '+tags('e')+ta('es','Evaporation happens when... I planned to...',3)+'</label>'+
+    '<label class="ndetail">Reasoning setup: why that idea fits here, and how you got started '+tags('r')+ta('rs','This idea fits because... I started by...',3)+'</label>'+
+    '<details class="starters"><summary><b>Sentence starters (pick your level)</b></summary><p><b>Starting:</b> I think ___ because ___. The data shows ___. This means ___.</p><p><b>Building:</b> My claim is that ___. Based on ___ (science idea or formula), the evidence shows ___. This proves that ___.</p><p><b>Advanced:</b> I conclude that ___. Although the scenario mentions ___, it is not needed because ___. The data specifically shows ___, which supports my claim.</p></details>','cer')+
+   card('Reflect','<label class="ndetail">What did you learn? What science or math did you use? Which CUBES step helped you most?'+ta('ext','',3)+'</label><p class="small">Rate your understanding</p><div class="ngrid" style="--c:5">'+[1,2,3,4,5].map(k=>{ const t=k+(k>1?' stars':' star'); return '<button type="button" class="nbtn" data-lstar="'+t+'" aria-pressed="'+(L.stars===t)+'"><span class="em" aria-hidden="true">\u2B50</span><span class="nl">'+t+'</span></button>'; }).join('')+'</div>','t');
+}
+function labShowMarks(){ const el=$('#labMarks'); if(!el) return; const t=CUBES.map(c=>{ const a=labMarked(c[0]); return a.length?'<span class="cm m'+c[0]+'">'+CUBES_NAME[c[0]]+':</span> '+esc(a.join(', ')):''; }).filter(Boolean); el.innerHTML=t.length?t.join(' &nbsp; '):'No marks yet.'; }
+function bindLab(){
+  const L=S.news.lab;
+  $$('#newsView .cubebtn').forEach(x=>x.onclick=()=>{ LABMODE=x.dataset.mode; $$('#newsView .cubebtn').forEach(y=>y.setAttribute('aria-pressed',String(y===x))); });
+  $$('#scen .lw').forEach(w=>w.onclick=()=>{ const k=w.dataset.w; if(L.mk[k]===LABMODE) delete L.mk[k]; else L.mk[k]=LABMODE; w.className='lw'+(L.mk[k]?' m'+L.mk[k]:''); labShowMarks(); S.sent=false; update(); });
+  $('#cubeClear').onclick=()=>{ L.mk={}; $$('#scen .lw').forEach(w=>w.className='lw'); labShowMarks(); update(); };
+  $$('#newsView [data-lc]').forEach(c=>c.onchange=()=>{ const t=c.dataset.lc; L.sc=c.checked?[...L.sc.filter(x=>x!==t),t]:L.sc.filter(x=>x!==t); S.sent=false; update(); });
+  $$('#newsView [data-lstar]').forEach(x=>x.onclick=()=>{ L.stars=L.stars===x.dataset.lstar?'':x.dataset.lstar; $$('#newsView [data-lstar]').forEach(y=>y.setAttribute('aria-pressed',String(L.stars===y.dataset.lstar))); S.sent=false; update(); });
+  labShowMarks();
+}
+function paraSegs(){ if(CUR.kind!=='news') return [['c',S.tell],['e',S.find],['r',S.show]]; const L=CUR.org==='lab'?S.news.lab:null;
+  return L?[['c',S.tell],['e',L.es],['r',L.rs],['e',S.find],['r',S.show],['t',S.evaluate]]:[['c',S.tell],['e',S.find],['r',S.show],['t',S.evaluate]]; }
 const NEWS_PHRASE={where:{'My community':'in my community',Local:'in California',National:'in the United States',International:'in another part of the world',Online:'online',Extraterrestrial:'in space'},when:{Past:'in the past',Present:'recently',Ongoing:'and is still going on',Future:'in the future'}};
-function newsFresh(){ const n={headline:''}; [...NEWS,...TEXTG].forEach(g=>{ n[g.k]=[]; n['d'+g.k]=''; });
+function newsFresh(){ const n={headline:''}; [...NEWS,...TEXTG,...CARPG].forEach(g=>{ n[g.k]=[]; n['d'+g.k]=''; });
   n.adv={cdv:[],cdvWhy:'',facts:['','','','',''],words:[{w:'',m:''},{w:'',m:''},{w:'',m:''}],soap:{s:'',o:'',a:'',p:'',s2:'',t:''},epl:[],eplWhere:'',persp:'',side:[],sideWhy:'',qs:[{q:'',a:''},{q:'',a:''},{q:'',a:''}],still:'',takeaway:'',adj:'',stars:[],highlight:'',place:'',placeFact:'',info:[],infoWhat:'',missing:'',conn:[],connWhy:'',headline2:'',trivia:'',pun:'',people:['','',''],health:'',steam:'',feelgood:'',best:'',sketched:false,fig:[],figEx:'',quote:'',quotePage:'',quoteWhy:'',sw:{s:'',w:'',b:'',so:'',t:''},plot:{e:'',r:'',c:'',f:'',res:''},predict:'',tc:[],tcWhy:'',struct:[],structWhy:''};
+  n.carp={ent:[0,1,2,3].map(()=>({sum:'',quote:'',page:'',type:'',resp:''})),books:[],qc:[]};
+  n.lab={purpose:'',mk:{},elim:'',q:'',bg:'',hif:'',hthen:'',hbec:'',iv:'',dv:'',cv:'',mat:'',safe:'',proc:'',data:[0,1,2,3,4].map(()=>({t:'',m:'',o:'',n:''})),ns:'',chk:'',pat:'',ign:'',sc:[],es:'',rs:'',ext:'',stars:''};
   return n; }
 function newsJoin(a){ return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
-function newsText(){ const n=S.news, o=O(); return [n.headline.trim()?o.Noun+': '+n.headline.trim():'',...o.g().map(g=>n[g.k].length?o.lbl[g.k]+': '+n[g.k].join(', '):'')].filter(Boolean).join(' | '); }
-function newsDetails(){ const n=S.news, o=O(); return o.g().map(g=>n['d'+g.k].trim()?o.lbl[g.k]+': '+n['d'+g.k].trim():'').filter(Boolean).join(' | '); }
+function newsText(){ if(CUR.org==='lab') return labText(); if(CUR.org==='carp') return carpText(); const n=S.news, o=O(); return [n.headline.trim()?o.Noun+': '+n.headline.trim():'',...o.g().map(g=>n[g.k].length?o.lbl[g.k]+': '+n[g.k].join(', '):'')].filter(Boolean).join(' | '); }
+function newsDetails(){ if(CUR.org==='lab') return labDetails(); if(CUR.org==='carp') return carpDetails(); const n=S.news, o=O(); return o.g().map(g=>n['d'+g.k].trim()?o.lbl[g.k]+': '+n['d'+g.k].trim():'').filter(Boolean).join(' | '); }
 function newsNext(){
   const go=()=>{ const n=S.story+1, src=S.news.src.slice(), dsrc=S.news.dsrc; S=freshState(false); SKETCH=''; S.support=$('#support').value; S.story=n; S.news.src=src; S.news.dsrc=dsrc; render(); const m=$('#newsMsg'); m.hidden=false; m.className='msg ok small'; m.textContent=O().Noun+' '+n+'. Your first pick is still there. Fill in the rest for this '+O().noun+'.'; window.scrollTo({top:0,behavior:'smooth'}); };
   const has=S.tell.trim()||S.find.trim()||S.show.trim()||S.evaluate.trim()||O().g().some(g=>g.k!=='src'&&S.news[g.k].length);
@@ -1456,11 +1614,11 @@ let ADV=new Set(), SKETCH='', STORY={u:'',t:'',q:''};
 const URL_RE=/^https:\/\/[^\s"<>]{3,480}$/;
 function storyHTML(){
   if(LOCK){ if(!STORY.u&&!STORY.t) return '';
-    return '<section class="card readfirst"><h3>\u{1F4D6} Read this first <span class="ctag e">Evidence</span></h3>'+(STORY.u?'<p><a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+esc(STORY.u)+'">Open the article (new tab)</a></p>':'')+(STORY.t?'<div class="qzread">'+esc(STORY.t).replace(/\n/g,'<br>')+'</div>':'')+'</section>'; }
+    if(CUR.org==='lab'&&!STORY.u) return ''; return '<section class="card readfirst"><h3>\u{1F4D6} Read this first <span class="ctag e">Evidence</span></h3>'+(STORY.u?'<p><a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+esc(STORY.u)+'">Open the article (new tab)</a></p>':'')+(STORY.t&&CUR.org!=='lab'?'<div class="qzread">'+esc(STORY.t).replace(/\n/g,'<br>')+'</div>':'')+'</section>'; }
   return '<details class="card"'+(STORY.u||STORY.t||STORY.q?' open':'')+'><summary><b>\u{1F4CE} '+O().share+' (teachers, optional)</b> <span class="small">Add a link, paste the text, or both, and your question. It all goes in the student link.</span></summary>'+
     '<label class="ndetail">Question for students (optional; shows at the top of their CER) <span class="ctag q">Question</span><input id="stQ" maxlength="300" placeholder="'+esc(O().q)+'" value="'+esc(STORY.q)+'"></label>'+
     '<label class="ndetail">Article link (starts with https://)<input id="stUrl" maxlength="480" placeholder="https://..." value="'+esc(STORY.u)+'"></label>'+
-    '<label class="ndetail">Or paste the article text (up to about 2 pages)<textarea id="stText" rows="6" maxlength="6000">'+esc(STORY.t)+'</textarea></label><div id="stMsg" class="msg small" hidden></div></details>';
+    '<label class="ndetail">'+(CUR.org==='lab'?'Paste the scenario (students mark it with CUBES)':'Or paste the article text (up to about 2 pages)')+'<textarea id="stText" rows="6" maxlength="6000">'+esc(STORY.t)+'</textarea></label><div id="stMsg" class="msg small" hidden></div></details>';
 }
 function advHTML(){
   const A=S.news.adv, on=k=>!LOCK||ADV.has(k);
@@ -1538,14 +1696,14 @@ function renderNews(){
   v.innerHTML='<div class="nhead"><h2>'+o.head+' <span id="storyNo" style="background:#ffd21f;color:#2b1a45;border-radius:999px;padding:0 10px;font-size:1rem">'+o.Noun+' '+S.story+'</span></h2><div class="small">Today is '+esc(new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}))+'. Tap every picture that fits (you can pick more than one). Then write your Claim, Evidence, Reasoning and Evaluation below. '+o.intro+'</div></div>'+
    storyHTML()+
    '<section class="card"><label class="ndetail" for="nHead">'+o.titleLabel+'</label><input id="nHead" data-bind="news.headline" maxlength="120" placeholder="'+esc(o.titlePh)+'"></section>'+
-   o.g().filter(g=>!g.inside).map(g=>'<section class="card"><h3>'+esc(g.h)+(g.tag?' '+tags(g.tag):'')+'<button class="say" data-say="nh-'+g.k+'" type="button">Read</button><span id="nh-'+g.k+'" hidden>'+esc(g.h)+'</span></h3>'+nGrid(g)+nSub(g.k)+(g.nod?'':'<label class="ndetail">Add any details, thoughts, questions or opinions <span class="ctag e">Evidence</span><textarea rows="2" maxlength="400" data-bind="news.d'+g.k+'"></textarea></label>')+'</section>').join('')+
+   (CUR.org==='lab'?labHTML():'')+o.g().filter(g=>!g.inside).map(g=>'<section class="card"><h3>'+esc(g.h)+(g.tag?' '+tags(g.tag):'')+'<button class="say" data-say="nh-'+g.k+'" type="button">Read</button><span id="nh-'+g.k+'" hidden>'+esc(g.h)+'</span></h3>'+nGrid(g)+nSub(g.k)+(g.k==='csrc'&&CUR.org==='carp'?'</section>'+carpHTML()+'<section hidden>':'')+(g.nod?'':'<label class="ndetail">Add any details, thoughts, questions or opinions <span class="ctag e">Evidence</span><textarea rows="2" maxlength="400" data-bind="news.d'+g.k+'"></textarea></label>')+'</section>').join('')+
    advHTML()+
-   '<section class="card"><div class="row"><button class="btn primary" type="button" id="newsStart">'+o.startBtn+'</button><button class="btn primary" type="button" id="newsEv">Use my details as Evidence</button><button class="btn" type="button" id="newsNext">Start the next '+o.noun+'</button></div><p class="small">Then go down to Tell, Find, Show and Test: '+o.hint+'</p><div id="newsMsg" class="msg info small" hidden></div></section>';
+   '<section class="card"><div class="row">'+(o.startBtn?'<button class="btn primary" type="button" id="newsStart">'+o.startBtn+'</button>':'')+'<button class="btn primary" type="button" id="newsEv">'+(o.evBtn||'Use my details as Evidence')+'</button><button class="btn" type="button" id="newsNext">Start the next '+o.noun+'</button></div><p class="small">Then go down to Tell, Find, Show and Test: '+o.hint+'</p><div id="newsMsg" class="msg info small" hidden></div></section>';
   $$('#newsView .nbtn').forEach(b=>b.onclick=()=>{ const g=b.dataset.g, val=b.dataset.v, a=S.news[g]; const on=a.includes(val); S.news[g]=on?a.filter(x=>x!==val):[...a,val]; b.setAttribute('aria-pressed',String(!on)); S.sent=false; update(); });
   $$('#newsView .say').forEach(b=>b.onclick=()=>say($('#'+b.dataset.say).textContent));
-  $('#newsNext').onclick=newsNext;
+  $('#newsNext').onclick=newsNext; if(CUR.org==='lab') bindLab(); if(CUR.org==='carp') bindCarp();
   const su=$('#stUrl'), stt=$('#stText');
-  if(su){ su.oninput=()=>{ const v=su.value.trim(); STORY.u=URL_RE.test(v)?v:''; CUR.artPacked=''; const m=$('#stMsg'); m.hidden=!v||!!STORY.u; m.className='msg bad small'; m.textContent='The link must start with https://'; }; stt.oninput=()=>{ STORY.t=stt.value.slice(0,6000); CUR.artPacked=''; }; $('#stQ').oninput=e=>{ STORY.q=e.target.value.slice(0,300); CUR.artPacked=''; $('#askq').innerHTML=cerMark(qText()); }; }
+  if(su){ su.oninput=()=>{ const v=su.value.trim(); STORY.u=URL_RE.test(v)?v:''; CUR.artPacked=''; const m=$('#stMsg'); m.hidden=!v||!!STORY.u; m.className='msg bad small'; m.textContent='The link must start with https://'; }; stt.oninput=()=>{ STORY.t=stt.value.slice(0,6000); CUR.artPacked=''; if(CUR.org==='lab'){ S.news.lab.mk={}; const sc=$('#scen'); if(sc){ const y=window.scrollY; renderNews(); syncDom(); window.scrollTo(0,y); const t=$('#stText'); t.focus(); t.setSelectionRange(t.value.length,t.value.length); } } }; $('#stQ').oninput=e=>{ STORY.q=e.target.value.slice(0,300); CUR.artPacked=''; $('#askq').innerHTML=cerMark(qText()); }; }
   $$('#newsView [data-a]').forEach(b=>b.onclick=()=>{ const g=b.dataset.a, v=b.dataset.v, A=S.news.adv, single=g==='side'||g==='stars';
     const on=A[g].includes(v); A[g]=on?A[g].filter(x=>x!==v):(single?[v]:[...A[g],v]);
     $$('#newsView [data-a="'+g+'"]').forEach(x=>x.setAttribute('aria-pressed',String(A[g].includes(x.dataset.v)))); S.sent=false; update(); });
@@ -1562,14 +1720,14 @@ function renderNews(){
   $$('#newsView [data-adv]').forEach(c=>c.onchange=()=>{ c.checked?ADV.add(c.dataset.adv):ADV.delete(c.dataset.adv); });
   $('#newsEv').onclick=()=>{
     const m=$('#newsMsg'); m.hidden=false;
-    const parts=o.g().filter(g=>!g.inside).map(g=>n['d'+g.k].trim()).filter(Boolean).map(t=>/[.!?]$/.test(t)?t:t+'.');
-    if(!parts.length){ m.className='msg bad small'; m.textContent='Type something in a details box first.'; return; }
+    const L=n.lab, parts=(CUR.org==='carp'?n.carp.ent.filter(e=>e.quote.trim()).map(e=>{ const q=e.quote.trim(); return (/^["\u201C]/.test(q)?q:'"'+q+'"')+(e.page.trim()?' ('+(/^p/i.test(e.page.trim())?'':'page ')+e.page.trim()+')':''); }):CUR.org==='lab'?[...L.data.filter(r=>r.m.trim()).map(r=>(r.t.trim()?r.t.trim()+': ':'')+r.m.trim()+(r.o.trim()?' ('+r.o.trim()+')':'')),L.ns.trim(),L.chk.trim()?'I checked it: '+L.chk.trim():'']:o.g().filter(g=>!g.inside).map(g=>n['d'+g.k].trim())).filter(Boolean).map(t=>/[.!?]$/.test(t)?t:t+'.');
+    if(!parts.length){ m.className='msg bad small'; m.textContent=CUR.org==='carp'?'Copy a quote into a CARP entry first.':CUR.org==='lab'?'Fill in your data table or number sentence first.':'Type something in a details box first.'; return; }
     const t=parts.join(' ');
     const go=()=>{ S.find=t; $('#find').value=t; S.sent=false; update(); m.className='msg ok small'; m.textContent='Added to Find (Evidence). Keep the details that best support your Claim.'; $('#find').scrollIntoView({behavior:'smooth',block:'center'}); };
     if(S.find.trim()&&S.find!==t) confirmDlg('Replace what you wrote in Find (Evidence)?',go,false,'Replace it'); else go();
   };
   requestAnimationFrame(fitNews); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitNews);
-  $('#newsStart').onclick=()=>{
+  if($('#newsStart')) $('#newsStart').onclick=()=>{
     const m=$('#newsMsg'); m.hidden=false;
     let t;
     if(CUR.org==='text'){

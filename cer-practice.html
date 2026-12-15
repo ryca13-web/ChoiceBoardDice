@@ -629,7 +629,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-15",
+  version: "wodb-cer-16",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -1469,7 +1469,7 @@ function renderQuiz(){
   if(h.get('lock')==='1' && h.get('set') && start.id===h.get('set')){ LOCK=true; $('#picker').querySelector('.tabs').hidden=true; $('#chips').hidden=true; $('#maker').hidden=true; }
   TAB=start.subj; CUR=start; S=freshState(false); S.support=$('#support').value; if(start.kind==='mood'&&h.get('topic')) S.topic=h.get('topic').slice(0,80); if(start.kind==='news'&&h.get('topic')) S.news.headline=h.get('topic').slice(0,120); if(start.kind==='free'&&h.get('q')){ S.prompt=h.get('q').slice(0,1500); S.promptLocked=true; } render();
   if(LOCK&&LEVELS[lv]) $('#lvlRow').hidden=true;
-  if(LOCK){ $('#tabs').hidden=true; $('#chips').hidden=true; $('#maker').hidden=true; }
+  if(LOCK){ $('#teacherBox').hidden=true; $('#tabs').hidden=true; $('#chips').hidden=true; $('#maker').hidden=true; }
 })();
 </script>
 </body>

@@ -100,9 +100,14 @@ header.top p{margin:2px 0 0;opacity:.9}
 .steps li .ctag{font-size:.72rem}
 .steps li.done b::before{content:"\2713"}
 .steps li.done b span{display:none}
+.whobox{margin:0 0 10px}
 </style>
 <section class="picker" id="picker" aria-label="Choose a set">
   <div class="wrap">
+    <div class="sendbox whobox" id="whoBox">
+      <label>My name<input id="sname" data-bind="name" autocomplete="off" maxlength="60"></label>
+      <label>Class or period<input id="sclass" data-bind="klass" autocomplete="off" maxlength="30"></label>
+    </div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="chips" id="chips"></div>
     <details class="qmaker" id="qmaker" hidden open><summary>&#128214; Reading + questions <span class="small">(type your own reading and questions, then try it and copy a student link)</span></summary>
@@ -416,14 +421,11 @@ dialog dd{margin:0}
   </div>
 
   <section class="card" aria-labelledby="sendh">
-    <h3 id="sendh">Send to my teacher</h3>
+    <h3 id="sendh">Turn in my work</h3>
     <p class="small" style="margin:0">Your teacher can read what you send. Do not write private things like your address, phone number or passwords.</p>
-    <div class="sendbox">
-      <label>My name<input id="sname" data-bind="name" autocomplete="off" maxlength="60"></label>
-      <label>Class or period<input id="sclass" data-bind="klass" autocomplete="off" maxlength="30"></label>
-    </div>
+    <p class="small" style="margin:6px 0 0">Your name and class are at the top of the page.</p>
     <div class="row">
-      <button class="btn primary" id="sendBtn">Send my work</button>
+      <button class="btn primary" id="sendBtn">TURN IN / SUBMIT (send to my teacher)</button>
       <button class="btn" id="again" hidden>Prove it a different way</button>
       <button class="btn" id="nextset" hidden>Try a new set</button>
     </div>
@@ -477,7 +479,7 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 <li>Paste your link in the box and click <strong>Use this link</strong>.</li>
 <li>Click <strong>Send a test row</strong>. Go back to your Sheet: a tab called <strong>Student Work</strong> shows a row that says <strong>TEST (teacher)</strong>. You can delete that row.</li>
 </ol>
-<h3>Part 4. Give students a link (each assignment)</h3>
+<p><strong>Save your teacher page link:</strong> after <strong>Use this link</strong>, press <strong>Copy my teacher page link</strong> and keep it in a doc (or bookmark the page). Opening it brings back CER Practice with your Sheet already connected, so you never paste the Sheet link again. Keep this one for yourself. Students get the student links.</p><h3>Part 4. Give students a link (each assignment)</h3>
 <ol>
 <li>On the CER Practice page, pick the tab and set you want (Math, ELA, SEL, Any question, Pictures).</li>
 <li>Pick the <strong>Writing help</strong> level at the top: full sentence frames, starter words, or 4-square.</li>
@@ -507,7 +509,7 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 <p>Everything also lands in the <strong>Student Work</strong> tab, one row per send, with your feedback in the last columns.</p>
 <h3>How students see your feedback</h3>
 <ul>
-<li>When a student presses <strong>Send my work</strong>, the page shows a <strong>feedback code</strong> like <strong>K7Q-42M</strong>. Students write it down or click <strong>Copy my code</strong>. The code is also in Download, Copy and Print.</li>
+<li>When a student presses <strong>TURN IN / SUBMIT</strong>, the page shows a <strong>feedback code</strong> like <strong>K7Q-42M</strong>. Students write it down or click <strong>Copy my code</strong>. The code is also in Download, Copy and Print.</li>
 <li>Later, the student opens the same student link, scrolls to <strong>See my teacher's feedback</strong>, types the code and clicks <strong>Show my feedback</strong>.</li>
 <li>They see only that one piece of work and your feedback. No names are shown. Nobody signs in.</li>
 <li>Only people who can edit your Sheet can open the <strong>Give feedback</strong> screen.</li>
@@ -528,7 +530,8 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 </ul></div>
         </details>
         <div class="row" style="margin-top:6px"><label class="sr" for="tSend">My Google Sheet link</label><input id="tSend" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:260px;border:2px solid var(--line);border-radius:10px;padding:7px 10px">
-        <button class="btn" id="tSendSave" type="button">Use this link</button><button class="btn" id="tTest" type="button">Send a test row</button></div>
+        <button class="btn" id="tSendSave" type="button">Use this link</button><button class="btn" id="tTest" type="button">Send a test row</button><button class="btn" id="tKeep" type="button">Copy my teacher page link</button></div>
+        <div class="small" style="margin-top:4px">To skip pasting next time, bookmark this page after "Use this link" (Ctrl+D), or press <b>Copy my teacher page link</b> and save it in a doc. That link opens CER Practice with your Sheet already connected. Keep it for yourself; give students the student links below.</div>
         <div id="tSendMsg" class="msg info small" style="margin-top:6px" hidden></div></li>
       <li><b>Pick the set</b> you want students to do (tabs and buttons at the top of the page).</li>
       <li><b>Copy the student link</b> and paste it into your class page or assignment. The link opens only that set, and sends work to your Sheet.
@@ -626,7 +629,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-13",
+  version: "wodb-cer-16",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -1066,7 +1069,7 @@ function renderCER(){
   $('#showSample').hidden=!(SAMPLE_OK && CUR.sample);
   const canSend=!!SEND_URL || (window.google&&google.script&&google.script.run);
   $('#sendBtn').hidden=!canSend;
-  if(canSend){ const m=$('#sendMsg'); m.hidden=false; m.className='msg info small'; m.textContent='Send my work puts your writing in your teacher\'s Google Sheet. You do not need to sign in.'; }
+  if(canSend){ const m=$('#sendMsg'); m.hidden=false; m.className='msg info small'; m.textContent='TURN IN / SUBMIT puts your writing in your teacher\'s Google Sheet. You do not need to sign in.'; }
   if(!canSend){ const m=$('#sendMsg'); m.hidden=false; m.className='msg info small'; m.textContent='Sending is not turned on for this page. Use Download my work, Copy my work or Print, then give it to your teacher.'; }
 }
 function render(){
@@ -1183,7 +1186,7 @@ window.addEventListener('beforeprint',()=>{
 });
 $('#sendBtn').onclick=()=>{
   const m=$('#sendMsg'); m.hidden=false;
-  if(!S.name.trim()){ m.className='msg bad'; m.textContent='Type your name first, then press Send.'; $('#sname').focus(); return; }
+  if(!S.name.trim()){ m.className='msg bad'; m.textContent='Type your name at the top of the page first, then press TURN IN / SUBMIT.'; $('#sname').focus(); return; }
   if(!(S.tell.trim()||S.find.trim()||S.show.trim())){ m.className='msg bad'; m.textContent='Write your Tell (Claim), Find (Evidence) and Show (Reasoning) first.'; return; }
   S.code=newCode(); const data=payload(); $('#sendBtn').disabled=true; m.className='msg info'; m.textContent='Sending...';
   const done=(confirmed)=>{ S.sent=true; update(); m.className='msg ok'; m.textContent=confirmed?'Sent! Your teacher can read it.':'Sent. If your teacher says it did not arrive, press Copy my work and give it to them.'; $('#again').hidden=false; $('#nextset').hidden=CUR.kind==='news'; $('#again').textContent=CUR.kind==='news'?'Start the next story':'Prove it a different way'; $('#sendBtn').disabled=false; $('#myCode').textContent=showCode(S.code); $('#codeBox').hidden=false; $('#fbCode').value=showCode(S.code); };
@@ -1237,7 +1240,13 @@ function tMsg(cls,t){ const m=$('#tSendMsg'); m.hidden=false; m.className='msg s
 $('#tSendSave').onclick=()=>{
   const v=$('#tSend').value.trim();
   if(!SEND_RE.test(v)){ tMsg('bad','That does not look like the right link. It must start with https://script.google.com/ and end with /exec. In Apps Script, use Deploy, then Manage deployments, and copy the Web app URL.'); return; }
-  SEND_URL=v; renderCER(); tMsg('ok','Sending is on for this page. Press "Send a test row", then look in your Sheet for a tab called Student Work. Then copy the student link below.');
+  SEND_URL=v; try{ history.replaceState(null,'','#send='+encodeURIComponent(v)); }catch(e){} renderCER(); tMsg('ok','Sending is on for this page. Press "Send a test row", then look in your Sheet for a tab called Student Work. Then copy the student link below.');
+};
+$('#tKeep').onclick=async()=>{
+  if(!SEND_URL){ tMsg('bad','Paste your link and press "Use this link" first.'); return; }
+  const u=location.href.split('#')[0]+'#send='+encodeURIComponent(SEND_URL);
+  try{ await navigator.clipboard.writeText(u); tMsg('ok','Copied your teacher page link. Paste it in a doc or bookmark it. Opening it brings back this page with your Sheet connected.'); }
+  catch(e){ tMsg('info','Copy this link and save it: '+u); }
 };
 $('#tTest').onclick=()=>{
   if(!SEND_URL){ tMsg('bad','Paste your link and press "Use this link" first.'); return; }
@@ -1381,7 +1390,7 @@ function newsDetails(){ const n=S.news; return NEWS.map(g=>n['d'+g.k].trim()?NEW
 function newsNext(){
   const go=()=>{ const n=S.story+1, src=S.news.src.slice(), dsrc=S.news.dsrc; S=freshState(false); S.support=$('#support').value; S.story=n; S.news.src=src; S.news.dsrc=dsrc; render(); const m=$('#newsMsg'); m.hidden=false; m.className='msg ok small'; m.textContent='Story '+n+'. What you watched is still picked. Fill in the rest for this story.'; window.scrollTo({top:0,behavior:'smooth'}); };
   const has=S.tell.trim()||S.find.trim()||S.show.trim()||S.evaluate.trim()||NEWS.some(g=>g.k!=='src'&&S.news[g.k].length);
-  if(has&&!S.sent) confirmDlg('Start story '+(S.story+1)+'? This story is not sent yet. Press Keep working, then Send my work (or Copy my work) first, or it will be cleared.',go,false,'Yes, start the next story'); else go();
+  if(has&&!S.sent) confirmDlg('Start story '+(S.story+1)+'? This story is not sent yet. Press Keep working, then TURN IN / SUBMIT (or Copy my work) first, or it will be cleared.',go,false,'Yes, start the next story'); else go();
 }
 function renderNews(){
   const v=$('#newsView'), n=S.news;
@@ -1454,13 +1463,13 @@ function renderQuiz(){
   $('#level').onchange=levelChanged;
   const lv=h.get('level'); if(LEVELS[lv]){ LEVEL=lv; $('#level').value=lv; }
   BANK_OFF=h.get('bank')==='0'; if(BANK_OFF){ $('#bankBox').hidden=true; $('#tNoBank').checked=true; }
-  const su=(h.get('send')||'').trim(); if(SEND_RE.test(su)) SEND_URL=su;
+  const su=(h.get('send')||'').trim(); if(SEND_RE.test(su)){ SEND_URL=su; if(h.get('lock')!=='1'){ $('#tSend').value=su; tMsg('ok','Your Google Sheet is connected (from your saved teacher page link). Pick a set, then copy the student link.'); } }
   const sup=h.get('support'); if(['frames','starters','none'].includes(sup)) $('#support').value=sup;
   let start=SETS.find(s=>s.id===h.get('set'))||SETS[0];
   if(h.get('lock')==='1' && h.get('set') && start.id===h.get('set')){ LOCK=true; $('#picker').querySelector('.tabs').hidden=true; $('#chips').hidden=true; $('#maker').hidden=true; }
   TAB=start.subj; CUR=start; S=freshState(false); S.support=$('#support').value; if(start.kind==='mood'&&h.get('topic')) S.topic=h.get('topic').slice(0,80); if(start.kind==='news'&&h.get('topic')) S.news.headline=h.get('topic').slice(0,120); if(start.kind==='free'&&h.get('q')){ S.prompt=h.get('q').slice(0,1500); S.promptLocked=true; } render();
   if(LOCK&&LEVELS[lv]) $('#lvlRow').hidden=true;
-  if(LOCK){ $('#tabs').hidden=true; $('#chips').hidden=true; $('#maker').hidden=true; }
+  if(LOCK){ $('#teacherBox').hidden=true; $('#tabs').hidden=true; $('#chips').hidden=true; $('#maker').hidden=true; }
 })();
 </script>
 </body>

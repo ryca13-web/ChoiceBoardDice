@@ -487,7 +487,7 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 <p><strong>Tip:</strong> for "Any question", type or pick a grade-level prompt first, then copy the link. The question is locked in.</p>
 <p><strong>Level (TK-2, 3-5, 6-8, 9-12):</strong> above "Check my work" there is a <strong>Level</strong> menu. It changes the wording of <strong>Check my work</strong> and <strong>Think about my thinking</strong> for early elementary, late elementary, middle school or high school. Pick it before you copy the link. The link keeps your level, and students cannot change it.</p>
 <p><strong>Hide the word bank:</strong> in <strong>For teachers</strong>, tick <strong>Hide the word bank in this student link</strong> before you copy it. Students can also fold the word bank away with its <strong>Hide word bank</strong> button.</p>
-<p><strong>Social Studies tab:</strong> <strong>Analyze the news</strong> is a current-events organizer. Students tap who, what, where, when, why and how it made them feel, then write a one-sentence summary (Claim), a detail (Evidence), what it means (Reasoning) and why it matters (Evaluation). If you type the story headline before you copy the link, it goes in the link. Their picks go in the Sheet's "I notice" column.</p><h3>Your own reading and questions</h3>
+<p><strong>Social Studies tab:</strong> <strong>Analyze the news</strong> is a current-events organizer. Students tap who, what, where, when, why and how it made them feel, then write a one-sentence summary (Claim), a detail (Evidence), what it means and why it matters (Reasoning), and how it supports their topic sentence (Evaluation). If you type the story headline before you copy the link, it goes in the link. Their picks go in the Sheet's "I notice" column.</p><h3>Your own reading and questions</h3>
 <ol>
 <li>Click the <strong>Make your own</strong> tab, then open <strong>📖 Reading + questions</strong>.</li>
 <li>Type a title and paste your reading passage (up to about a page).</li>
@@ -1025,8 +1025,8 @@ function renderCER(){
   const free=CUR.kind==='free';
   const news=CUR.kind==='news';
   const F=news?{
-    frames:{tell:'This news story is about ______ (who) and ______ (what).',find:'One detail from the story is ______.',show:'This detail means ______.',test:'This detail matters because ______.'},
-    starters:{tell:'This story is about...',find:'One detail is...',show:'This detail means...',test:'This matters because...'},
+    frames:{tell:'This news story is about ______ (who) and ______ (what).',find:'One detail from the story is ______.',show:'This detail means ______. It matters because ______.',test:'This supports my topic sentence because ______.'},
+    starters:{tell:'This story is about...',find:'One detail is...',show:'This detail means... It matters because...',test:'This supports my topic sentence because...'},
     none:{tell:'',find:'',show:'',test:''}
   }:free?{
     frames:{tell:'My answer is ______.',find:'The evidence I used is ______. It came from ______.',show:'This evidence supports my claim because ______.',test:'A different answer could be ______, but I chose mine because ______.'},
@@ -1046,7 +1046,7 @@ function renderCER(){
   $('#f-tell').hidden=!frames.tell; $('#f-find').hidden=!frames.find; $('#f-show').hidden=!frames.show; $('#f-test').hidden=!frames.test;
   if(news){ $('#g-tell').textContent='Write one sentence to summarize this news story or article.'; }
   else $('#g-tell').textContent=free?'State your answer to the question in a clear, complete sentence.':(mood?'Which letter best matches how you feel?':qText());
-  if(news){ $('#g-find').textContent='Add one detail (or more) about the news story or article.'; $('#g-show').textContent='What does that detail mean about the story or article?'; $('#g-test').textContent='Why does that detail matter in the story or article?'; }
+  if(news){ $('#g-find').textContent='Add one detail (or more) about the news story or article.'; $('#g-show').textContent='What does that detail mean about the story or article? Why does that detail matter in the story or article?'; $('#g-test').textContent='How does this support your topic sentence?'; }
   else { $('#g-find').textContent=free?'What evidence will you use? What information did you use to solve it?':'What details from the picture or the words support your choice?';
   $('#g-show').textContent=free?'Why did you pick this evidence? Explain your thinking in your own words.':'Why do those details matter? How do they show your choice is different from the others?'; $('#g-test').textContent=mood?'Could you feel another way too? What facts might change how you feel?':'How strong is my proof? Could another answer work too?'; }
   const scene=CUR.kind==='scene'||CUR.kind==='free';
@@ -1382,7 +1382,7 @@ function renderNews(){
    NEWS.map(g=>'<section class="card"><h3>'+esc(g.h)+(g.tag?' '+tags(g.tag):'')+'<button class="say" data-say="nh-'+g.k+'" type="button">Read</button><span id="nh-'+g.k+'" hidden>'+esc(g.h)+'</span></h3><div class="ngrid">'+
      g.items.map(it=>'<button type="button" class="nbtn" data-g="'+g.k+'" data-v="'+esc(it[1])+'" aria-pressed="'+n[g.k].includes(it[1])+'"><span class="em" aria-hidden="true">'+it[0]+'</span>'+esc(it[1])+(it[2]?'<small>'+esc(it[2])+'</small>':'')+'</button>').join('')+
      '</div><label class="ndetail">Add any details, thoughts, questions or opinions<textarea rows="2" maxlength="400" data-bind="news.d'+g.k+'"></textarea></label></section>').join('')+
-   '<section class="card"><div class="row"><button class="btn primary" type="button" id="newsStart">Start my summary (Claim) from my picks</button></div><p class="small">Then go down to Tell, Find, Show and Test: <span class="ctag c">Claim</span> one sentence to summarize the story, <span class="ctag e">Evidence</span> one detail (or more), <span class="ctag r">Reasoning</span> what that detail means, <span class="ctag t">Evaluation</span> why that detail matters.</p><div id="newsMsg" class="msg info small" hidden></div></section>';
+   '<section class="card"><div class="row"><button class="btn primary" type="button" id="newsStart">Start my summary (Claim) from my picks</button></div><p class="small">Then go down to Tell, Find, Show and Test: <span class="ctag c">Claim</span> one sentence to summarize the story, <span class="ctag e">Evidence</span> one detail (or more), <span class="ctag r">Reasoning</span> what that detail means and why it matters, <span class="ctag t">Evaluation</span> how this supports your topic sentence.</p><div id="newsMsg" class="msg info small" hidden></div></section>';
   $$('#newsView .nbtn').forEach(b=>b.onclick=()=>{ const g=b.dataset.g, val=b.dataset.v, a=S.news[g]; const on=a.includes(val); S.news[g]=on?a.filter(x=>x!==val):[...a,val]; b.setAttribute('aria-pressed',String(!on)); S.sent=false; update(); });
   $$('#newsView .say').forEach(b=>b.onclick=()=>say($('#'+b.dataset.say).textContent));
   $('#newsStart').onclick=()=>{

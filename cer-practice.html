@@ -477,7 +477,7 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 <li>Paste your link in the box and click <strong>Use this link</strong>.</li>
 <li>Click <strong>Send a test row</strong>. Go back to your Sheet: a tab called <strong>Student Work</strong> shows a row that says <strong>TEST (teacher)</strong>. You can delete that row.</li>
 </ol>
-<h3>Part 4. Give students a link (each assignment)</h3>
+<p><strong>Save your teacher page link:</strong> after <strong>Use this link</strong>, press <strong>Copy my teacher page link</strong> and keep it in a doc (or bookmark the page). Opening it brings back CER Practice with your Sheet already connected, so you never paste the Sheet link again. Keep this one for yourself. Students get the student links.</p><h3>Part 4. Give students a link (each assignment)</h3>
 <ol>
 <li>On the CER Practice page, pick the tab and set you want (Math, ELA, SEL, Any question, Pictures).</li>
 <li>Pick the <strong>Writing help</strong> level at the top: full sentence frames, starter words, or 4-square.</li>
@@ -528,7 +528,8 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 </ul></div>
         </details>
         <div class="row" style="margin-top:6px"><label class="sr" for="tSend">My Google Sheet link</label><input id="tSend" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:260px;border:2px solid var(--line);border-radius:10px;padding:7px 10px">
-        <button class="btn" id="tSendSave" type="button">Use this link</button><button class="btn" id="tTest" type="button">Send a test row</button></div>
+        <button class="btn" id="tSendSave" type="button">Use this link</button><button class="btn" id="tTest" type="button">Send a test row</button><button class="btn" id="tKeep" type="button">Copy my teacher page link</button></div>
+        <div class="small" style="margin-top:4px">To skip pasting next time, bookmark this page after "Use this link" (Ctrl+D), or press <b>Copy my teacher page link</b> and save it in a doc. That link opens CER Practice with your Sheet already connected. Keep it for yourself; give students the student links below.</div>
         <div id="tSendMsg" class="msg info small" style="margin-top:6px" hidden></div></li>
       <li><b>Pick the set</b> you want students to do (tabs and buttons at the top of the page).</li>
       <li><b>Copy the student link</b> and paste it into your class page or assignment. The link opens only that set, and sends work to your Sheet.
@@ -626,7 +627,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-13",
+  version: "wodb-cer-14",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -1237,7 +1238,13 @@ function tMsg(cls,t){ const m=$('#tSendMsg'); m.hidden=false; m.className='msg s
 $('#tSendSave').onclick=()=>{
   const v=$('#tSend').value.trim();
   if(!SEND_RE.test(v)){ tMsg('bad','That does not look like the right link. It must start with https://script.google.com/ and end with /exec. In Apps Script, use Deploy, then Manage deployments, and copy the Web app URL.'); return; }
-  SEND_URL=v; renderCER(); tMsg('ok','Sending is on for this page. Press "Send a test row", then look in your Sheet for a tab called Student Work. Then copy the student link below.');
+  SEND_URL=v; try{ history.replaceState(null,'','#send='+encodeURIComponent(v)); }catch(e){} renderCER(); tMsg('ok','Sending is on for this page. Press "Send a test row", then look in your Sheet for a tab called Student Work. Then copy the student link below.');
+};
+$('#tKeep').onclick=async()=>{
+  if(!SEND_URL){ tMsg('bad','Paste your link and press "Use this link" first.'); return; }
+  const u=location.href.split('#')[0]+'#send='+encodeURIComponent(SEND_URL);
+  try{ await navigator.clipboard.writeText(u); tMsg('ok','Copied your teacher page link. Paste it in a doc or bookmark it. Opening it brings back this page with your Sheet connected.'); }
+  catch(e){ tMsg('info','Copy this link and save it: '+u); }
 };
 $('#tTest').onclick=()=>{
   if(!SEND_URL){ tMsg('bad','Paste your link and press "Use this link" first.'); return; }
@@ -1454,7 +1461,7 @@ function renderQuiz(){
   $('#level').onchange=levelChanged;
   const lv=h.get('level'); if(LEVELS[lv]){ LEVEL=lv; $('#level').value=lv; }
   BANK_OFF=h.get('bank')==='0'; if(BANK_OFF){ $('#bankBox').hidden=true; $('#tNoBank').checked=true; }
-  const su=(h.get('send')||'').trim(); if(SEND_RE.test(su)) SEND_URL=su;
+  const su=(h.get('send')||'').trim(); if(SEND_RE.test(su)){ SEND_URL=su; if(h.get('lock')!=='1'){ $('#tSend').value=su; tMsg('ok','Your Google Sheet is connected (from your saved teacher page link). Pick a set, then copy the student link.'); } }
   const sup=h.get('support'); if(['frames','starters','none'].includes(sup)) $('#support').value=sup;
   let start=SETS.find(s=>s.id===h.get('set'))||SETS[0];
   if(h.get('lock')==='1' && h.get('set') && start.id===h.get('set')){ LOCK=true; $('#picker').querySelector('.tabs').hidden=true; $('#chips').hidden=true; $('#maker').hidden=true; }

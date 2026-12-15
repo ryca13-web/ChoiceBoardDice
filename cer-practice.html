@@ -489,7 +489,7 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 <p><strong>Tip:</strong> for "Any question", type or pick a grade-level prompt first, then copy the link. The question is locked in.</p>
 <p><strong>Level (TK-2, 3-5, 6-8, 9-12):</strong> above "Check my work" there is a <strong>Level</strong> menu. It changes the wording of <strong>Check my work</strong> and <strong>Think about my thinking</strong> for early elementary, late elementary, middle school or high school. Pick it before you copy the link. The link keeps your level, and students cannot change it.</p>
 <p><strong>Hide the word bank:</strong> in <strong>For teachers</strong>, tick <strong>Hide the word bank in this student link</strong> before you copy it. Students can also fold the word bank away with its <strong>Hide word bank</strong> button.</p>
-<p><strong>Social Studies tab:</strong> <strong>Analyze the news</strong> is a current-events organizer. Students tap who, what, where, when, why and how it made them feel, then write a one-sentence summary (Claim), a detail (Evidence), what it means and why it matters (Reasoning), and a concluding sentence on how it supports their topic sentence (Evaluation). If you type the story headline before you copy the link, it goes in the link. Their picks go in the Sheet's "I notice" column.</p><p><strong>Go deeper (advanced):</strong> at the bottom of <strong>Analyze the news</strong> is a folded <strong>Go deeper</strong> section: Core Democratic Values (CDV), map it out, what kind of evidence, 5 facts, vocabulary, SOAPSTONE, ethos/pathos/logos, another perspective (and whose was missing), finding connections, agree or disagree, quiz and discussion questions, make a headline, takeaway with a star rating, trivia and puns, week in review, and illustrate it (a drawing space; drawings are printed or saved by the student, not sent). Tick <strong>in student link</strong> on the parts you want, then copy the student link. Students see only the parts you ticked (none if you tick none). Their answers go in the Sheet's "Scratch work" column.</p><h3>Your own reading and questions</h3>
+<p><strong>Social Studies tab:</strong> <strong>Analyze the news</strong> is a current-events organizer. Students tap who, what, where, when, why and how it made them feel, then write a one-sentence summary (Claim), a detail (Evidence), what it means and why it matters (Reasoning), and a concluding sentence on how it supports their topic sentence (Evaluation). If you type the story headline before you copy the link, it goes in the link. Their picks go in the Sheet's "I notice" column.</p><p><strong>Go deeper (advanced):</strong> at the bottom of <strong>Analyze the news</strong> is a folded <strong>Go deeper</strong> section: Core Democratic Values (CDV), map it out, what kind of evidence, 5 facts, vocabulary, SOAPSTONE, ethos/pathos/logos, another perspective (and whose was missing), finding connections, agree or disagree, quiz and discussion questions, make a headline, takeaway with a star rating, trivia and puns, week in review, and illustrate it (a drawing space; drawings are printed or saved by the student, not sent). Tick <strong>in student link</strong> on the parts you want, then copy the student link. Students see only the parts you ticked (none if you tick none). Their answers go in the Sheet's "Scratch work" column.</p><p><strong>Share an article or text:</strong> not showing a video? In <strong>Analyze the news</strong>, open <strong>Share an article or text</strong> and add the article link, paste the text, or both. It rides in the student link (nothing is stored), and students see a <strong>Read this first</strong> box with an Open the article button and the text. Kid-friendly sources: Newsela, TIME for Kids, Scholastic News, News-O-Matic, Science News Explores, National Geographic Kids, PBS NewsHour Classroom, BrainPOP, and primary sources from the Library of Congress or National Archives.</p><h3>Your own reading and questions</h3>
 <ol>
 <li>Click the <strong>Make your own</strong> tab, then open <strong>📖 Reading + questions</strong>.</li>
 <li>Type a title and paste your reading passage (up to about a page).</li>
@@ -603,7 +603,8 @@ dl.cer dd{margin:0 0 6px}
 .nbtn[aria-pressed="true"]{background:#ffd21f;border-color:#2b1a45}
 .newsview textarea,.newsview input{width:100%;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit}
 .newsview .ndetail{font-size:.85rem;font-weight:700}
-.advbox summary{cursor:pointer;font-size:1.05rem}
+.advbox summary,.newsview details>summary{cursor:pointer;font-size:1.05rem}
+.readfirst .qzread{max-height:420px;overflow:auto;background:#fffdf3;border:2px solid var(--line);border-radius:10px;padding:10px 14px;line-height:1.6}
 .advpart{border-top:2px dashed #b69ae0;padding-top:8px;margin-top:10px}
 .advpart h4{margin:0 0 4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .advpick input{width:auto;margin:0 4px 0 0;vertical-align:middle}
@@ -643,7 +644,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-22",
+  version: "wodb-cer-23",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -1234,12 +1235,13 @@ $('#fbCode').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#fbGo').clic
 $('#again').onclick=()=>{ if(CUR.kind==='news') return newsNext(); S=freshState(true); S.support=$('#support').value; renderStage(); renderCER(); syncDom(); update(); const mm=$('#sendMsg'); mm.hidden=false; mm.className='msg info'; mm.textContent='Try a different answer. Your notes about the options are still here.'; window.scrollTo({top:0,behavior:'smooth'}); };
 $('#nextset').onclick=()=>{ const pool=SETS.filter(s=>s.subj===CUR.subj&&s!==CUR); loadSet((pool.length?pool:SETS)[Math.floor(Math.random()*(pool.length||SETS.length))]); };
 function linkFor(noSample){
-  const base=location.href.split('#')[0]; let h='#set='+CUR.id+'&lock=1&support='+S.support; if(CUR.id==='myquiz'&&CUR.packed)h+='&quiz='+CUR.packed; if(SEND_URL)h+='&send='+encodeURIComponent(SEND_URL); if(CUR.kind==='free'&&S.prompt.trim())h+='&q='+encodeURIComponent(S.prompt.trim().slice(0,1500)); if(CUR.kind==='mood'&&S.topic.trim())h+='&topic='+encodeURIComponent(S.topic.trim().slice(0,80)); if(CUR.kind==='news'&&ADV.size)h+='&adv='+[...ADV].join(','); if(CUR.kind==='news'&&S.news.headline.trim())h+='&topic='+encodeURIComponent(S.news.headline.trim().slice(0,120)); if(noSample)h+='&sample=0'; h+='&level='+LEVEL; if($('#tNoBank').checked)h+='&bank=0'; return base+h;
+  const base=location.href.split('#')[0]; let h='#set='+CUR.id+'&lock=1&support='+S.support; if(CUR.id==='myquiz'&&CUR.packed)h+='&quiz='+CUR.packed; if(SEND_URL)h+='&send='+encodeURIComponent(SEND_URL); if(CUR.kind==='free'&&S.prompt.trim())h+='&q='+encodeURIComponent(S.prompt.trim().slice(0,1500)); if(CUR.kind==='mood'&&S.topic.trim())h+='&topic='+encodeURIComponent(S.topic.trim().slice(0,80)); if(CUR.kind==='news'&&CUR.artPacked)h+='&art='+CUR.artPacked; if(CUR.kind==='news'&&ADV.size)h+='&adv='+[...ADV].join(','); if(CUR.kind==='news'&&S.news.headline.trim())h+='&topic='+encodeURIComponent(S.news.headline.trim().slice(0,120)); if(noSample)h+='&sample=0'; h+='&level='+LEVEL; if($('#tNoBank').checked)h+='&bank=0'; return base+h;
 }
 async function copyLink(noSample){
   const m=$('#linkMsg'); m.hidden=false;
   if(CUR.id==='custom'){ m.textContent='Four-option sets you type cannot be locked. Use Reading + questions, or choose a built-in set.'; return; }
   if(CUR.id==='myquiz'&&!CUR.packed) CUR.packed=await packQuiz(CUR.mine);
+  if(CUR.kind==='news') CUR.artPacked=(STORY.u||STORY.t)?await packQuiz({u:STORY.u,t:STORY.t}):'';
   if(!SEND_URL){ m.className='msg bad small'; m.textContent='Heads up: sending is not turned on, so students will need to Download, Copy or Print. Paste your Sheet link in step 1 first if you want work to come to your Sheet.'; } else m.className='msg info small';
   const url=linkFor(noSample);
   const pre=m.textContent&&!SEND_URL?m.textContent+' ':''; try{ await navigator.clipboard.writeText(url); m.textContent=pre+'Copied! Paste it into your assignment.'; }catch(e){ m.textContent=pre+'Copy this link: '+url; }
@@ -1368,6 +1370,10 @@ async function packQuiz(d){
   if(window.CompressionStream){ const buf=await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'z'+b64u.enc(new Uint8Array(buf)); }
   return 'j'+b64u.enc(raw);
 }
+async function unpackRaw(t){
+  try{ const kind=t[0], bytes=b64u.dec(t.slice(1));
+    return JSON.parse(kind==='z'?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():new TextDecoder().decode(bytes)); }catch(e){ return null; }
+}
 async function unpackQuiz(t){
   try{
     const kind=t[0], bytes=b64u.dec(t.slice(1));
@@ -1386,7 +1392,7 @@ $('#qm-try').onclick=()=>{
 /* ---------- Quick checks ---------- */
 /* ---------- Social Studies: news organizer (teacher's own current-events sheet, rebuilt with emoji) ---------- */
 const NEWS=[
- {k:'src',h:'What did we watch or read?',tag:'',items:[['\u{1F4FA}','CNN 10','Student News'],['\u{1F4F0}','KidNuz',''],['\u{1F4E1}','PBS NewsHour',''],['\u{1F319}','Nightly News','Kids Edition'],['\u{1F30E}','The World from A to Z',''],['\u{1F5DE}\u{FE0F}','In the News',''],['\u{1F4C4}','An article','name it below'],['\u{270F}\u{FE0F}','Something else','type it below']]},
+ {k:'src',h:'What did we watch or read?',tag:'',items:[['\u{1F4FA}','CNN 10','Student News'],['\u{1F4F0}','KidNuz',''],['\u{1F4E1}','PBS NewsHour',''],['\u{1F319}','Nightly News','Kids Edition'],['\u{1F30E}','The World from A to Z',''],['\u{1F5DE}\u{FE0F}','In the News',''],['\u{1F4D8}','Newsela','article'],['\u{1F4D7}','TIME for Kids','article'],['\u{1F4D9}','Scholastic News','article'],['\u{1F4F1}','News-O-Matic','article'],['\u{1F4C4}','Another article','name it below'],['\u{270F}\u{FE0F}','Something else','type it below']]},
  {k:'who',h:'Who was the news about?',tag:'e',items:[['\u{1F3DB}\u{FE0F}','Politicians',''],['\u{2B50}','Celebrities',''],['\u{1F3C3}','Athletes',''],['\u{1F477}','Workers',''],['\u{1F392}','Students',''],['\u{1F46A}','Families',''],['\u{1F43E}','Animals',''],['\u{1F396}\u{FE0F}','Military',''],['\u{1F3A8}','Creators',''],['\u{1F52C}','Scientists',''],['\u{1FA7A}','Health workers','doctors, nurses'],['\u{1F9D1}\u{200D}\u{1F3EB}','Teachers',''],['\u{1F4BC}','Business owners',''],['\u{1F4E3}','Activists','people working for a cause'],['\u{1F3D8}\u{FE0F}','Communities','towns, cities, groups'],['\u{1F9D1}\u{200D}\u{1F680}','Explorers','astronauts, adventurers'],['\u{1F310}','All','everyone'],['\u{270F}\u{FE0F}','Other','explain below']]},
  {k:'what',h:'What was the news about?',tag:'e',items:[['\u{1F30B}','Geography','land, plants, animals, environment, natural disasters, climate'],['\u{1F5F3}\u{FE0F}','Politics','leaders, laws, courts, government, rights, wars, conflicts'],['\u{1F4B0}','Economics','jobs, money, business, trade, farming, industry'],['\u{1F54A}\u{FE0F}','Religion','groups, beliefs, places of worship, rituals'],['\u{1F465}','Society','family, communities, groups, education, customs, celebrations'],['\u{1F4A1}','Innovation','science, inventions, ideas, technology'],['\u{1F3AD}','Arts','music, books, painting, film, dance, fashion, buildings']]},
  {k:'where',h:'Where did this news happen?',tag:'e',items:[['\u{1F3EB}','My community','my town or school'],['\u{1F3E0}','Local','California'],['\u{1F1FA}\u{1F1F8}','National','United States'],['\u{1F30D}','International','the world'],['\u{1F4BB}','Online','apps, games, internet'],['\u{1FA90}','Extraterrestrial','space']]},
@@ -1417,7 +1423,15 @@ addEventListener('resize',()=>{ if(!$('#newsView').hidden) fitNews(); });
 const CDV=[['\u{2764}\u{FE0F}','Life','safety, health'],['\u{1F5FD}','Liberty','free speech, beliefs'],['\u{1F308}','Pursuit of Happiness','goals, chances'],['\u{1F91D}','Common Good','helping everyone'],['\u{2696}\u{FE0F}','Justice','fair under the law'],['\u{1F7F0}','Equality','same rights for all'],
  ['\u{1F30E}','Diversity','differences are a strength'],['\u{1F50E}','Truth','honest government'],['\u{1F5F3}\u{FE0F}','Popular Sovereignty','power from the people'],['\u{1F4DC}','Rule of Law','no one is above it'],['\u{1F1FA}\u{1F1F8}','Patriotism','love of country'],['\u{270F}\u{FE0F}','Other','explain below']];
 const ADV_PARTS=[['cdv','\u{1F5FD} Core Democratic Values (CDV)'],['map','\u{1F5FA}\u{FE0F} Map it out'],['info','\u{1F4CA} What kind of evidence?'],['facts','\u{1F4DD} 5 facts I learned'],['words','\u{1F4A1} Vocabulary'],['soap','\u{1F9FC} SOAPSTONE'],['epl','\u{1F3A4} Ethos, Pathos, Logos'],['persp','\u{1F465} Another perspective'],['connect','\u{1F517} Finding connections'],['side','\u{1F44D} Agree or disagree?'],['qs','\u{2753} Quiz and discussion questions'],['headline','\u{1F4F0} Make a headline'],['takeaway','\u{2B50} Takeaway and rating'],['trivia','\u{23F1}\u{FE0F} Trivia and puns'],['week','\u{1F4C5} Week in review'],['sketch','\u{1F3A8} Illustrate it']];
-let ADV=new Set(), SKETCH='';
+let ADV=new Set(), SKETCH='', STORY={u:'',t:''};
+const URL_RE=/^https:\/\/[^\s"<>]{3,480}$/;
+function storyHTML(){
+  if(LOCK){ if(!STORY.u&&!STORY.t) return '';
+    return '<section class="card readfirst"><h3>\u{1F4D6} Read this first <span class="ctag e">Evidence</span></h3>'+(STORY.u?'<p><a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+esc(STORY.u)+'">Open the article (new tab)</a></p>':'')+(STORY.t?'<div class="qzread">'+esc(STORY.t).replace(/\n/g,'<br>')+'</div>':'')+'</section>'; }
+  return '<details class="card"'+(STORY.u||STORY.t?' open':'')+'><summary><b>\u{1F4CE} Share an article or text (teachers, optional)</b> <span class="small">Not showing a video? Add a link, paste the text, or both. It goes in the student link.</span></summary>'+
+    '<label class="ndetail">Article link (starts with https://)<input id="stUrl" maxlength="480" placeholder="https://..." value="'+esc(STORY.u)+'"></label>'+
+    '<label class="ndetail">Or paste the article text (up to about 2 pages)<textarea id="stText" rows="6" maxlength="6000">'+esc(STORY.t)+'</textarea></label><div id="stMsg" class="msg small" hidden></div></details>';
+}
 function advHTML(){
   const A=S.news.adv, on=k=>!LOCK||ADV.has(k);
   const ta=(b,ph,r)=>'<textarea rows="'+(r||2)+'" maxlength="500" data-bind="news.adv.'+b+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'></textarea>';
@@ -1478,6 +1492,7 @@ function renderNews(){
      g.items.map(it=>'<button type="button" class="nbtn" data-g="'+g.k+'" data-v="'+esc(it[1])+'" aria-pressed="'+n[g.k].includes(it[1])+'"><span class="em" aria-hidden="true">'+it[0]+'</span><span class="nl">'+esc(it[1])+'</span>'+(it[2]?'<small>'+esc(it[2])+'</small>':'')+'</button>').join('')+'</div>';
   const nSub=k=>NEWS.filter(x=>x.inside===k).map(x=>'<div class="nsub">'+esc(x.h)+'</div>'+nGrid(x)).join('');
   v.innerHTML='<div class="nhead"><h2>\u{1F4F0} Comprehending current events: writing our analysis of the news <span id="storyNo" style="background:#ffd21f;color:#2b1a45;border-radius:999px;padding:0 10px;font-size:1rem">Story '+S.story+'</span></h2><div class="small">Today is '+esc(new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}))+'. Tap every picture that fits (you can pick more than one). Then write your Claim, Evidence, Reasoning and Evaluation below. Watched more than one story? Do one story at a time: send it, then press <b>Start the next story</b>.</div></div>'+
+   storyHTML()+
    '<section class="card"><label class="ndetail" for="nHead">Story headline or title (optional)</label><input id="nHead" data-bind="news.headline" maxlength="120" placeholder="What was the story called?"></section>'+
    NEWS.filter(g=>!g.inside).map(g=>'<section class="card"><h3>'+esc(g.h)+(g.tag?' '+tags(g.tag):'')+'<button class="say" data-say="nh-'+g.k+'" type="button">Read</button><span id="nh-'+g.k+'" hidden>'+esc(g.h)+'</span></h3>'+nGrid(g)+nSub(g.k)+(g.nod?'':'<label class="ndetail">Add any details, thoughts, questions or opinions <span class="ctag e">Evidence</span><textarea rows="2" maxlength="400" data-bind="news.d'+g.k+'"></textarea></label>')+'</section>').join('')+
    advHTML()+
@@ -1485,6 +1500,8 @@ function renderNews(){
   $$('#newsView .nbtn').forEach(b=>b.onclick=()=>{ const g=b.dataset.g, val=b.dataset.v, a=S.news[g]; const on=a.includes(val); S.news[g]=on?a.filter(x=>x!==val):[...a,val]; b.setAttribute('aria-pressed',String(!on)); S.sent=false; update(); });
   $$('#newsView .say').forEach(b=>b.onclick=()=>say($('#'+b.dataset.say).textContent));
   $('#newsNext').onclick=newsNext;
+  const su=$('#stUrl'), stt=$('#stText');
+  if(su){ su.oninput=()=>{ const v=su.value.trim(); STORY.u=URL_RE.test(v)?v:''; CUR.artPacked=''; const m=$('#stMsg'); m.hidden=!v||!!STORY.u; m.className='msg bad small'; m.textContent='The link must start with https://'; }; stt.oninput=()=>{ STORY.t=stt.value.slice(0,6000); CUR.artPacked=''; }; }
   $$('#newsView [data-a]').forEach(b=>b.onclick=()=>{ const g=b.dataset.a, v=b.dataset.v, A=S.news.adv, single=g==='side'||g==='stars';
     const on=A[g].includes(v); A[g]=on?A[g].filter(x=>x!==v):(single?[v]:[...A[g],v]);
     $$('#newsView [data-a="'+g+'"]').forEach(x=>x.setAttribute('aria-pressed',String(A[g].includes(x.dataset.v)))); S.sent=false; update(); });
@@ -1565,6 +1582,7 @@ function renderQuiz(){
   if(h.get('set')==='myquiz'&&h.get('quiz')){ const q=await unpackQuiz(h.get('quiz')); if(q){ q.packed=h.get('quiz'); SETS.push(q); } }
   SAMPLE_OK=h.get('sample')!=='0';
   $('#level').onchange=levelChanged;
+  if(h.get('art')){ const a=await unpackRaw(h.get('art')); if(a&&typeof a==='object'){ STORY.u=URL_RE.test(String(a.u||''))?String(a.u):''; STORY.t=String(a.t||'').slice(0,6000); } }
   (h.get('adv')||'').split(',').forEach(k=>{ if(ADV_PARTS.some(x=>x[0]===k)) ADV.add(k); });
   const lv=h.get('level'); if(LEVELS[lv]){ LEVEL=lv; $('#level').value=lv; }
   BANK_OFF=h.get('bank')==='0'; if(BANK_OFF){ $('#bankBox').hidden=true; $('#tNoBank').checked=true; }

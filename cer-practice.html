@@ -34,6 +34,31 @@ textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:8px 
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+#scen{font-size:1.12rem;line-height:2.1;background:#fff;border:1px solid #d9d2ea;border-radius:12px;padding:10px 16px;margin:8px 0}
+#scen p{margin:.2em 0}.lw{cursor:pointer;padding:1px 3px;border-radius:4px}.lw:hover{background:#f1ecfb}
+.lw.mc,.cm.mc{outline:3px solid #e2338f;border-radius:999px;outline-offset:1px}.lw.mu,.cm.mu{text-decoration:underline 3px #e0a800;text-underline-offset:4px}
+.lw.mb,.cm.mb{outline:3px solid #2e8b23;border-radius:2px;outline-offset:1px}.lw.me,.cm.me{text-decoration:line-through 3px #6b6b6b;color:#6b6b6b}
+.cubesbar{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.cubebtn{display:flex;flex-direction:column;align-items:center;min-width:130px;padding:6px 10px;border:2px solid #d9d2ea;border-radius:12px;background:#fff;cursor:pointer;font:inherit}
+.cubebtn small{font-size:.8em;color:#555}.cubebtn[aria-pressed="true"]{border-color:#2b1a45;background:#fff6d1;box-shadow:0 0 0 2px #2b1a45}
+.cubebtn.cbc b{color:#c2187a}.cubebtn.cbu b{color:#a07800}.cubebtn.cbb b{color:#2e8b23}.cubebtn.cbe b{color:#555}
+.cubetag{font-size:.75rem;background:#2b1a45;color:#fff;border-radius:6px;padding:1px 7px;vertical-align:middle;margin-left:6px}
+.labtable{display:grid;grid-template-columns:1fr 1.3fr 1.3fr 1fr;gap:6px}.labtable b{font-size:.9rem}.labtable input{width:100%;box-sizing:border-box}
+.labchecks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}.labchecks label{display:flex;align-items:center;gap:6px;font-weight:600}.labchecks input{width:auto;margin:0}.starters{margin-top:8px}.starters p{margin:.3em 0}
+
+.carpref{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.carpc{border:2px solid #d9d2ea;border-radius:12px;padding:6px 10px;background:#faf8ff}.carpc p{margin:.3em 0;font-size:.92rem}
+.carpq{display:grid;grid-template-columns:1fr 110px;gap:10px}.carpst{margin:4px 0;color:#4a3a6a;font-style:italic}
+@media (max-width:900px){.carpref{grid-template-columns:1fr 1fr}}
+.chk .on{display:none}.chk[aria-pressed="true"] .on{display:inline}.chk[aria-pressed="true"] .off{display:none}.chkgrid .nbtn .nl{font-size:.92rem;white-space:normal;text-wrap:balance}
+
+.powscen{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}.pdiag{text-align:center;padding:6px}.pgridem{font-size:1.4rem;line-height:1.3;letter-spacing:2px}
+.ptab{border-collapse:collapse;margin:auto}.ptab td,.ptab th{border:1px solid #888;padding:3px 10px}.ptag{display:inline-block;border:3px solid #2b1a45;border-radius:10px;padding:8px 14px;font-size:1.3rem;background:#fff6d1}
+.powop{font-size:2rem;font-weight:800;color:#5b2b9a}.kw{font-weight:700;padding:0 6px;border-radius:4px}.kwadd{background:#7fe3ff}.kwsub{background:#ffe866}.kwmul{background:#8ff07a}.kwdiv{background:#ff8af0}
+.powframes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.powframes ul{margin:.2em 0;padding-left:1.2em}.powprev{border:1px solid #d9d2ea;border-radius:10px;padding:8px;margin:8px 0;background:#fff}
+.poster .pq.pb,.poster .pqq{border-color:#5ecbf8;background:#e7f7fe}.poster .ppq{border-color:#5ecbf8}.poster .pkpage{break-after:page;zoom:.93}.poster .pkprob{display:grid;grid-template-columns:1fr minmax(0,34%);gap:6pt;align-items:center}.poster .pkprob p{font-size:13pt}.poster .pkprob svg{max-width:100%;height:auto}.poster .pkpage h1{font-size:22pt}.poster .pkey p,.poster .pkey li{font-size:10.5pt;margin:1pt 0}.poster .pkey ol{margin:1pt 0}.poster .pkey{break-inside:auto}.poster .pkpage:last-child{break-after:auto}.poster .pb.pq{border-color:#5ecbf8;background:#e7f7fe}
+@media (max-width:900px){.powscen{grid-template-columns:1fr}.powframes{grid-template-columns:1fr}}
+.poster.bw,.poster.bw *{color:#000!important}.poster.bw .pb,.poster.bw .pq{background:#fff!important;border-color:#000!important}
+.poster.bw .pc{border-style:solid;border-width:4pt}.poster.bw .pe{border-style:dashed}.poster.bw .pr{border-style:dotted;border-width:4pt}.poster.bw .pt{border-style:double;border-width:5pt}.poster.bw .pn{border-width:1.5pt}
+.poster.bw .lw.mc{outline-color:#000}.poster.bw .lw.mu{text-decoration-color:#000}.poster.bw .lw.mb{outline-color:#000;outline-style:dashed}.poster.bw .lw.me{text-decoration-color:#000}
 </style>
 </head>
 <body>
@@ -336,12 +361,20 @@ dialog dd{margin:0}
 #printView{display:none}
 @media print{
   body{background:#fff}
-  header.top,.picker,main,.cer,footer,details.teacher,dialog{display:none!important}
+  header.top,.picker,main,.cer,footer,details.teacher,dialog,#newsView,.wrap{display:none!important}
   #printView{display:block;font-size:12pt;color:#000}
   #printView h1{font-size:18pt}
   #printView p{margin:4pt 0}
   #printView .pv-h{font-weight:bold;margin-top:10pt}
+  #printView.poster{font-size:15pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.poster .pcer{display:grid;grid-template-columns:1fr 1fr;gap:0 10pt}.poster .pcer .pc,.poster .pcer .pt{grid-column:1/-1}
+#printView.poster h1,.poster h1{font-size:30pt;margin:0 0 4pt;text-align:center}.poster .pq{font-size:17pt;text-align:center;margin:0 0 6pt;padding:6pt 10pt;border:3pt solid #5ecbf8;border-radius:10pt;background:#e7f7fe}
+.poster .pby{text-align:center;font-size:13pt;margin-bottom:8pt}.poster .pb{border:3pt solid;border-radius:12pt;padding:4pt 10pt;margin:5pt 0;break-inside:avoid}@page{margin:.4in}#printView.poster{zoom:var(--pz,1)}#printView.plab{zoom:calc(.88*var(--pz,1))}
+.poster .pb b{display:block;font-size:13pt;letter-spacing:.06em}.poster .pb p{margin:2pt 0;font-size:15pt;line-height:1.3}
+.poster .pc{border-color:#ef4b43;background:#fde4e3}.poster .pe{border-color:#4caf3a;background:#e3f4df}.poster .pr{border-color:#e0b400;background:#fff6c9}.poster .pt{border-color:#b9a6ff;background:#efeaff}.poster .pn{border-color:#999;background:#fafafa}
+.poster .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10pt}.poster table{border-collapse:collapse;width:100%;font-size:12pt}.poster td,.poster th{border:1pt solid #888;padding:3pt 5pt;text-align:left}
+.poster .lw{padding:0 2pt}.poster .phint{font-size:11pt;color:#555;font-style:italic}.poster .pcubes{text-align:center;font-size:12pt;margin:2pt 0 4pt}.poster .pcubes b{margin-left:8pt}.poster img{max-width:100%;max-height:3.2in;display:block;margin:4pt auto}
 </style>
 <main class="wrap cer" id="cer" aria-label="Prove it with Tell, Find, Show">
   <div class="askbar"><span class="qm" aria-hidden="true">?</span><span class="qtag">Question</span><h2 id="askq">Which one does not belong?</h2><button class="say" data-say="askq">Read</button></div>
@@ -398,6 +431,12 @@ dialog dd{margin:0}
       <button class="btn" id="copyWork">Copy my work</button>
       <button class="btn" id="dlWork">Download my work</button>
       <button class="btn" id="printWork">Print or save as PDF</button>
+    </div>
+    <div class="row posterbar"><b>🖼️ Poster</b>
+      <label>Paper <select id="paper"><option value="letter">8.5 x 11 (Letter)</option><option value="tabloid">11 x 17 (Tabloid)</option><option value="a4">A4</option><option value="a3">A3</option></select></label>
+      <button class="btn" id="printPoster">Print completed</button>
+      <button class="btn" id="printBlank">Print blank</button>
+      <label class="small"><input type="checkbox" id="printBW"> Black and white</label>
       <button class="btn" id="showSample">See a sample answer</button>
     </div>
     <div id="copyMsg" class="msg info small" hidden></div>
@@ -489,7 +528,7 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 <p><strong>Tip:</strong> for "Any question", type or pick a grade-level prompt first, then copy the link. The question is locked in.</p>
 <p><strong>Level (TK-2, 3-5, 6-8, 9-12):</strong> above "Check my work" there is a <strong>Level</strong> menu. It changes the wording of <strong>Check my work</strong> and <strong>Think about my thinking</strong> for early elementary, late elementary, middle school or high school. Pick it before you copy the link. The link keeps your level, and students cannot change it.</p>
 <p><strong>Hide the word bank:</strong> in <strong>For teachers</strong>, tick <strong>Hide the word bank in this student link</strong> before you copy it. Students can also fold the word bank away with its <strong>Hide word bank</strong> button.</p>
-<p><strong>Social Studies tab:</strong> <strong>Analyze the news</strong> is a current-events organizer. Students tap who, what, where, when, why and how it made them feel, then write a one-sentence summary (Claim), a detail (Evidence), what it means and why it matters (Reasoning), and a concluding sentence on how it supports their topic sentence (Evaluation). If you type the story headline before you copy the link, it goes in the link. Their picks go in the Sheet's "I notice" column.</p><p><strong>Go deeper (advanced):</strong> at the bottom of <strong>Analyze the news</strong> is a folded <strong>Go deeper</strong> section: Core Democratic Values (CDV), map it out, what kind of evidence, 5 facts, vocabulary, SOAPSTONE, ethos/pathos/logos, another perspective (and whose was missing), finding connections, agree or disagree, quiz and discussion questions, make a headline, takeaway with a star rating, trivia and puns, week in review, and illustrate it (a drawing space; drawings are printed or saved by the student, not sent). Tick <strong>in student link</strong> on the parts you want, then copy the student link. Students see only the parts you ticked (none if you tick none). Their answers go in the Sheet's "Scratch work" column.</p><h3>Your own reading and questions</h3>
+<p><strong>Social Studies tab:</strong> <strong>Analyze the news</strong> is a current-events organizer. Students tap who, what, where, when, why and how it made them feel, then write a one-sentence summary (Claim), a detail (Evidence), what it means and why it matters (Reasoning), and a concluding sentence on how it supports their topic sentence (Evaluation). If you type the story headline before you copy the link, it goes in the link. Their picks go in the Sheet's "I notice" column.</p><p><strong>Go deeper (advanced):</strong> at the bottom of <strong>Analyze the news</strong> is a folded <strong>Go deeper</strong> section: Core Democratic Values (CDV), map it out, what kind of evidence, 5 facts, vocabulary, SOAPSTONE, ethos/pathos/logos, another perspective (and whose was missing), finding connections, agree or disagree, quiz and discussion questions, make a headline, takeaway with a star rating, trivia and puns, week in review, and illustrate it (a drawing space; drawings are printed or saved by the student, not sent). Tick <strong>in student link</strong> on the parts you want, then copy the student link. Students see only the parts you ticked (none if you tick none). Their answers go in the Sheet's "Scratch work" column.</p><p><strong>Share an article or text:</strong> not showing a video? In <strong>Analyze the news</strong>, open <strong>Share an article or text</strong> and add the article link, paste the text, or both. It rides in the student link (nothing is stored), and students see a <strong>Read this first</strong> box with an Open the article button and the text. Kid-friendly sources: Newsela, TIME for Kids, Scholastic News, News-O-Matic, Science News Explores, National Geographic Kids, PBS NewsHour Classroom, BrainPOP, and primary sources from the Library of Congress or National Archives.</p><p><strong>ELA tab: Analyze a text</strong> works the same way for reading. Students tap what they read (story, poem, article and more), the main character's traits, the setting, the conflict, the theme, the author's purpose, point of view and how it made them feel, then write a topic sentence (Claim), a quote or detail with the page (Evidence), how it proves the claim (Reasoning) and a concluding sentence (Evaluation). Open <strong>Share the text and question</strong> to add a link, paste the text, and type your own question (it shows at the top of their CER). Its <strong>Go deeper</strong> parts are for reading: vocabulary, figurative language, best quote, Somebody Wanted But So Then, plot mountain, text structure, prediction, text connections, another perspective, quiz questions, takeaway and illustrate it.</p><p><strong>ELA tab: Reading log (CARP)</strong> turns the Reading Interactions sheet into a page. Students type the title and author, then fill up to four CARP entries: a passage summary, a quote (1 to 4 full sentences) with the page, one CARP type (Critique, Analyze, React and relate, Predict; sentence starters appear for the one they pick), and 2 to 4 sentences from them. They tap whether the book was a mirror, a window or a sliding glass door, and tick the log checklist. <strong>Use my quotes as Evidence</strong> puts their quotes and pages in Find. Their Claim is the author's purpose or message.</p><p><strong>Science tab: Lab write-up (CUBES)</strong> follows the lab write-up sheet. Students pick a CUBES tool and tap words in the scenario to circle numbers, underline the question, box key words and cross out extra facts. Then they write the testable question, background, hypothesis (If, then, because), variables, materials, safety, procedure, a data table, and results with a check. Part 7 is the Evidence setup and Reasoning setup, which join the paragraph after the Claim. To use your own scenario, open <strong>Share the scenario and question</strong> and paste it; with nothing shared, students see the puddle example.</p><p><strong>Posters:</strong> under the CER buttons, pick the paper (8.5 x 11, 11 x 17, A4 or A3) and press <strong>Print completed</strong> for a color-coded poster of the student's work, or <strong>Print blank</strong> for an empty version with the same color-coded boxes to fill in by hand. In the print box, choose the same paper size, and turn on Background graphics if the colors are missing.</p><p><strong>Math tab: Problem of the Week (CUBES)</strong> follows your POW pages. Students mark the problem with CUBES, write Understand the problem, tap the operations (+, −, ×, ÷) and write a plan, then Solve, show and check (with another way). Then the color-coded CER: the answer in a complete QEA sentence (Claim), their work (Evidence), why it makes sense and why they left out the extra information (Reasoning), and how they checked it (Evaluation). Key words by operation and sentence frames for written justification are in folds.</p><p><strong>Problem maker (rules, no AI):</strong> in Problem of the Week, open <strong>Problem maker</strong>. Pick a kind (equal groups, arrays and the distributive property, area, fractions, volume, unit rate, negative numbers, percent) and a level, or <strong>Make 5, easy to harder</strong>. Each problem uses short sentences, has at least one extra detail that does not change the answer (named only in the answer key), and has a simple picture. <strong>Use these in the student link</strong> puts them in the link (students pick one), <strong>Print problems</strong> prints one blank POW page per problem, and <strong>Print answer key</strong> prints the steps, formulas, another way, why the extra detail is not needed, discussion questions and an extension. <strong>Make new numbers</strong> makes a fresh set.</p><p><strong>Black and white:</strong> tick <strong>Black and white</strong> next to the poster buttons. The CER boxes then use different borders (Claim solid, Evidence dashed, Reasoning dotted, Evaluation double) so they still look different.</p><h3>Your own reading and questions</h3>
 <ol>
 <li>Click the <strong>Make your own</strong> tab, then open <strong>📖 Reading + questions</strong>.</li>
 <li>Type a title and paste your reading passage (up to about a page).</li>
@@ -550,7 +589,7 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 </section>
 
 <dialog id="dlg"><div id="dlgBody"></div><div class="row" style="margin-top:12px"><button class="btn primary" id="dlgOk">Close</button><button class="btn" id="dlgNo" hidden>Keep working</button></div></dialog>
-<div id="printView" aria-hidden="true"></div>
+<div id="printView" aria-hidden="true"></div><style id="pageSize"></style>
 
 
 <style>
@@ -603,7 +642,8 @@ dl.cer dd{margin:0 0 6px}
 .nbtn[aria-pressed="true"]{background:#ffd21f;border-color:#2b1a45}
 .newsview textarea,.newsview input{width:100%;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit}
 .newsview .ndetail{font-size:.85rem;font-weight:700}
-.advbox summary{cursor:pointer;font-size:1.05rem}
+.advbox summary,.newsview details>summary{cursor:pointer;font-size:1.05rem}
+.readfirst .qzread{max-height:420px;overflow:auto;background:#fffdf3;border:2px solid var(--line);border-radius:10px;padding:10px 14px;line-height:1.6}
 .advpart{border-top:2px dashed #b69ae0;padding-top:8px;margin-top:10px}
 .advpart h4{margin:0 0 4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .advpick input{width:auto;margin:0 4px 0 0;vertical-align:middle}
@@ -643,7 +683,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-22",
+  version: "wodb-cer-29",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -665,7 +705,7 @@ const SVG = {
   tri:'<svg viewBox="0 0 100 100"><polygon points="50,14 90,86 10,86" fill="#ff6b8b" stroke="#7a1a35" stroke-width="4"/></svg>'
 };
 const T=(text,cls)=>({text,cls:cls||'sm'});
-const SUBJ={math:'Math',ela:'ELA',sel:'SEL and study skills',ss:'Social Studies',any:'Any question',pics:'Pictures',sort:'Sort the parts',mine:'Make your own'};
+const SUBJ={math:'Math',ela:'ELA',sel:'SEL and study skills',ss:'Social Studies',sci:'Science',any:'Any question',pics:'Pictures',sort:'Sort the parts',mine:'Make your own'};
 const HINTS={
   math:'Think about digits, odd or even, multiples, factors, sides, size, or what each one equals.',
   ela:'Think about meaning, part of speech, spelling, sounds, punctuation, or tone.',
@@ -684,6 +724,7 @@ const BANKS={
   ela:['means','shows','the text says','word','sentence','noun','verb','prefix','synonym','opposite','tone','spelled','punctuation','question mark'],
   sel:['helps me','hurts','plan','focus','calm','safe','respectful','next step','goal','distraction','strategy','feeling','responsible'],
   ss:['headline','source','reporter','fact','opinion','event','cause','effect','impact','community','government','leader','culture','history','because','this matters'],
+  sci:['data','measure','observe','variable','hypothesis','evidence','because','increase','decrease','energy','change','pattern','units','total','cause','effect'],
   pics:['lives','looks like','shape','color','alive','food','tool','vehicle','on land','in water','in the sky','animal','pet','wild']
 };
 /* Check my work + Think about my thinking, worded for 4 grade bands */
@@ -725,7 +766,7 @@ function levelChanged(){
   const mood=CUR.kind==='mood', subj=CUR.subj==='mine'?(CUR.mkSubj||'pics'):CUR.subj;
   renderReflect(mood,subj); update();
 }
-const CHECK_EXTRA={ss:'I used a who, what, where, when or why detail from the story.',any:'I used words from the question in my answer.',math:'I used at least one math word.',ela:'I used a word from the set or the word bank.',sel:'I said how my choice helps or hurts.',pics:'I used a describing word (color, shape, where, what it does).',mine:'I used a word from the set or the word bank.'};
+const CHECK_EXTRA={sci:'I used the numbers I circled, with units.',ss:'I used a who, what, where, when or why detail from the story.',any:'I used words from the question in my answer.',math:'I used at least one math word.',ela:'I used a word from the set or the word bank.',sel:'I said how my choice helps or hurts.',pics:'I used a describing word (color, shape, where, what it does).',mine:'I used a word from the set or the word bank.'};
 
 const SETS=[
  /* MATH */
@@ -857,8 +898,9 @@ const FREE_EXAMPLES=[SORT_DATA[0].question,SORT_DATA[1].question,'Do plants grow
 SORT_DATA.forEach(d=>SETS.push({id:'sort-'+d.id,subj:'sort',kind:'sort',group:'Sort the parts',title:d.tab+': '+d.title,question:d.question,passage:d.passage||'',
   parts:[{p:'c',text:d.c},{p:'e',text:d.e[0]},{p:'e',text:d.e[1]},{p:'r',text:d.r}]}));
 QUIZ_DATA.forEach(d=>SETS.push(Object.assign({subj:'sort',kind:'quiz',group:'Quick checks'},d)));
-SETS.push({id:'news',subj:'ss',kind:'news',group:'Current events',title:'Analyze the news'},
-  {id:'free-ss',subj:'ss',kind:'free',group:'Any social studies question',title:'4-Square CER (social studies)'});
+SETS.push({id:'pow',subj:'math',kind:'news',org:'pow',group:'Problem of the Week',title:'Problem of the Week (CUBES)'},{id:'text',subj:'ela',kind:'news',org:'text',group:'Read and respond',title:'Analyze a text'},{id:'carp',subj:'ela',kind:'news',org:'carp',group:'Read and respond',title:'Reading log (CARP)'},{id:'news',subj:'ss',kind:'news',group:'Current events',title:'Analyze the news'},
+  {id:'free-ss',subj:'ss',kind:'free',group:'Any social studies question',title:'4-Square CER (social studies)'},
+  {id:'lab',subj:'sci',kind:'news',org:'lab',group:'Lab write-up',title:'Lab write-up (CUBES)'},{id:'free-sci',subj:'sci',kind:'free',group:'Any science question',title:'4-Square CER (science)'});
 const LET=['A','B','C','D'];
 const Q_DEFAULT='Which one does not belong?';
 
@@ -881,7 +923,7 @@ function syncDom(){ $$('[data-bind]').forEach(el=>{el.value=getv(el.dataset.bind
 
 /* ---------- Rendering ---------- */
 function setLabelFor(i,idx){ return CUR.cards? (CUR.cards[idx].label||CUR.cards[idx].text):(CUR.names[idx]); }
-function qText(){ if(CUR.kind==='news')return 'What is this news story about, and why does it matter?'; if(CUR.kind==='free')return S.prompt.trim()||'Type your question or problem below.'; return CUR.kind==='scene'?CUR.question:(CUR.kind==='mood'?'How do you feel about '+(S.topic.trim()||'this topic')+'?':Q_DEFAULT); }
+function qText(){ if(CUR.kind==='news')return STORY.q||O().q; if(CUR.kind==='free')return S.prompt.trim()||'Type your question or problem below.'; return CUR.kind==='scene'?CUR.question:(CUR.kind==='mood'?'How do you feel about '+(S.topic.trim()||'this topic')+'?':Q_DEFAULT); }
 const MOODBG='url("data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ff"/><stop offset="1" stop-color="#eaf5ff"/></linearGradient></defs><rect width="100" height="130" fill="url(#s)"/><ellipse cx="30" cy="22" rx="16" ry="8" fill="#fff"/><ellipse cx="42" cy="26" rx="12" ry="7" fill="#fff"/><path d="M0 95 Q30 70 60 88 T100 82 V130 H0Z" fill="#c4e86a"/><path d="M0 108 Q35 90 70 105 T100 100 V130 H0Z" fill="#8bb000"/></svg>')+'")';
 function renderTabs(){
   const tabs=$('#tabs'); tabs.innerHTML='';
@@ -901,7 +943,7 @@ function renderChips(){
     const b=document.createElement('button'); b.className='chip'; b.textContent=s.title; b.setAttribute('aria-pressed',String(CUR&&CUR.id===s.id));
     b.onclick=()=>requestSet(s); box.appendChild(b);
   });
-  if(TAB==='any'||TAB==='ss')return;
+  if(TAB==='any'||TAB==='ss'||TAB==='sci')return;
   const r=document.createElement('button'); r.className='chip surprise'; r.textContent='Surprise me'; r.onclick=()=>{
     const pool=SETS.filter(s=>(TAB==='pics'||s.subj===TAB)&&s!==CUR); requestSet(pool[Math.floor(Math.random()*pool.length)]);
   }; box.appendChild(r);
@@ -1043,11 +1085,7 @@ function renderCER(){
   const mood=CUR.kind==='mood';
   const free=CUR.kind==='free';
   const news=CUR.kind==='news';
-  const F=news?{
-    frames:{tell:'This news story is about ______ (who) and ______ (what).',find:'One detail from the story is ______.',show:'This detail means ______. It matters because ______.',test:'In conclusion, ______ (say your Claim in new words) because ______.'},
-    starters:{tell:'This story is about...',find:'One detail is...',show:'This detail means... It matters because...',test:'In conclusion,...'},
-    none:{tell:'',find:'',show:'',test:''}
-  }:free?{
+  const F=news?O().frames:free?{
     frames:{tell:'My answer is ______.',find:'The evidence I used is ______. It came from ______.',show:'This evidence supports my claim because ______.',test:'A different answer could be ______, but I chose mine because ______.'},
     starters:{tell:'My answer is...',find:'The evidence I used is...',show:'This evidence supports my claim because...',test:'A different answer could be...'},
     none:{tell:'',find:'',show:'',test:''}
@@ -1063,9 +1101,9 @@ function renderCER(){
   const frames=F[f];
   $('#f-tell').textContent=frames.tell; $('#f-find').textContent=frames.find; $('#f-show').textContent=frames.show; $('#f-test').textContent=frames.test;
   $('#f-tell').hidden=!frames.tell; $('#f-find').hidden=!frames.find; $('#f-show').hidden=!frames.show; $('#f-test').hidden=!frames.test;
-  if(news){ $('#g-tell').textContent='Write one sentence to summarize this news story or article.'; }
+  if(news){ $('#g-tell').textContent=O().gq.tell; }
   else $('#g-tell').textContent=free?'State your answer to the question in a clear, complete sentence.':(mood?'Which letter best matches how you feel?':qText());
-  if(news){ $('#g-find').textContent='Add one detail (or more) about the news story or article.'; $('#g-show').textContent='What does that detail mean about the story or article? Why does that detail matter in the story or article?'; $('#g-test').textContent='Concluding sentence: How does this support your topic sentence? Wrap up your paragraph. Say your Claim again in new words and tell why your detail proves it. This is the last sentence of your paragraph.'; }
+  if(news){ $('#g-find').textContent=O().gq.find; $('#g-show').textContent=O().gq.show; $('#g-test').textContent=O().gq.test; }
   else { $('#g-find').textContent=free?'What evidence will you use? What information did you use to solve it?':'What details from the picture or the words support your choice?';
   $('#g-show').textContent=free?'Why did you pick this evidence? Explain your thinking in your own words.':'Why do those details matter? How do they show your choice is different from the others?'; $('#g-test').textContent=mood?'Could you feel another way too? What facts might change how you feel?':'How strong is my proof? Could another answer work too?'; }
   const scene=CUR.kind==='scene'||CUR.kind==='free';
@@ -1096,16 +1134,14 @@ function render(){
   pickButtons($('#picks1')); update();
 }
 function update(){
-  const p=$('#para'); p.textContent=''; const segs=[['c',S.tell],['e',S.find],['r',S.show],...(CUR.kind==='news'?[['t',S.evaluate]]:[])].filter(x=>x[1].trim()); const lt=$('#legT'); if(lt) lt.hidden=CUR.kind!=='news';
+  const p=$('#para'); p.textContent=''; const segs=paraSegs().filter(x=>x[1].trim()); const lt=$('#legT'); if(lt) lt.hidden=CUR.kind!=='news';
   if(!segs.length){ p.textContent='Your Claim, Evidence and Reasoning will join here.'; p.classList.add('empty'); }
   else { p.classList.remove('empty'); segs.forEach((s,i)=>{ const sp=document.createElement('span'); sp.className='seg '+s[0]; sp.textContent=s[1].trim(); p.appendChild(sp); if(i<segs.length-1)p.appendChild(document.createTextNode(' ')); }); }
   const scene=CUR.kind==='scene'||CUR.kind==='free', mood=CUR.kind==='mood', alt=scene||mood;
   $('#askq').innerHTML=cerMark(qText()); const ts=$('#topicShow'); if(ts)ts.textContent=S.topic.trim()||'[topic]';
   const N=S.news;
   const steps=CUR.kind==='news'?[
-    ['Watch',!!(N.src.length||N.dsrc.trim())],
-    ['Who, what, where, when '+tags('e'),!!(N.who.length||N.what.length||N.where.length||N.cont.length||N.when.length)],
-    ['Why and impact '+tags('rt'),!!(N.why.length||N.feel.length)],
+    ...O().steps(N),
     ['Write '+tags('cer'),!!(S.tell.trim()&&S.find.trim()&&S.show.trim())],
     ['Test '+tags('t'),!!S.evaluate.trim()],
     ['Check and send',S.sent]
@@ -1141,7 +1177,7 @@ document.addEventListener('click',e=>{
 function say(t){
   try{ if(!('speechSynthesis' in window))return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.rate=.9; speechSynthesis.speak(u);}catch(err){}
 }
-$('#fillFinal').onclick=()=>{ const j=[S.tell,S.find,S.show,...(CUR.kind==='news'?[S.evaluate]:[])].map(x=>x.trim()).filter(Boolean).join(' '); const go=()=>{ S.final=j; $('#final').value=j; S.sent=false; update(); }; if(S.final.trim()) confirmDlg('Replace the paragraph you wrote with your Claim, Evidence and Reasoning joined together?',go,false,'Yes, replace it'); else go(); };
+$('#fillFinal').onclick=()=>{ const j=paraSegs().map(x=>x[1]).map(x=>x.trim()).filter(Boolean).join(' '); const go=()=>{ S.final=j; $('#final').value=j; S.sent=false; update(); }; if(S.final.trim()) confirmDlg('Replace the paragraph you wrote with your Claim, Evidence and Reasoning joined together?',go,false,'Yes, replace it'); else go(); };
 $('#readPara').onclick=()=>{ const t=$('#para').classList.contains('empty')?'':$('#para').textContent; if(t)say(t); };
 $('#maker').onsubmit=e=>{
   e.preventDefault();
@@ -1171,9 +1207,9 @@ function newCode(){ const a=new Uint32Array(6); crypto.getRandomValues(a); retur
 const showCode=c=>c?c.slice(0,3)+'-'+c.slice(3):'';
 function payload(){
   const lab=(CUR.kind==='scene'||CUR.kind==='free')?S.pickText:(S.pick?S.pick+' ('+setLabelFor(CUR,LET.indexOf(S.pick))+')':'');
-  return {student:S.name.trim(),klass:S.klass.trim(),subject:SUBJ[CUR.subj]+(CUR.mkSubj?' / '+CUR.mkSubj:''),set:CUR.title+(CUR.kind==='scene'?' - '+CUR.question:'')+(CUR.kind==='mood'?' - '+S.topic.trim():'')+(CUR.kind==='free'?' - '+S.prompt.trim().slice(0,300):'')+(CUR.kind==='news'?' - Story '+S.story+(S.news.headline.trim()?': '+S.news.headline.trim():''):''),attempt:S.attempt,
+  return {student:S.name.trim(),klass:S.klass.trim(),subject:SUBJ[CUR.subj]+(CUR.mkSubj?' / '+CUR.mkSubj:''),set:CUR.title+(CUR.kind==='scene'?' - '+CUR.question:'')+(CUR.kind==='mood'?' - '+S.topic.trim():'')+(CUR.kind==='free'?' - '+S.prompt.trim().slice(0,300):'')+(CUR.org==='pow'?' - '+powCur().title+(STORY.list&&STORY.list.length>1?' (problem '+(STORY.pi+1)+')':''):'')+(CUR.kind==='news'?' - '+O().Noun+' '+S.story+(S.news.headline.trim()?': '+S.news.headline.trim():''):''),attempt:S.attempt,
     notice:CUR.kind==='news'?newsText():S.notice,common:CUR.kind==='news'?newsDetails():S.common,A:S.notes.A,B:S.notes.B,C:S.notes.C,D:S.notes.D,pick:lab,tell:S.tell,find:S.find,show:S.show,evaluate:S.evaluate,scratch:CUR.kind==='news'?advText():S.scratch,
-    code:S.code||'',paragraph:(S.final.trim()||[S.tell,S.find,S.show,...(CUR.kind==='news'?[S.evaluate]:[])].map(x=>x.trim()).filter(Boolean).join(' ')),checks:S.checks.length,conf:S.conf,strats:S.strats.join('; '),next:S.next,version:CONFIG.version};
+    code:S.code||'',paragraph:(S.final.trim()||paraSegs().map(x=>x[1]).map(x=>x.trim()).filter(Boolean).join(' ')),checks:S.checks.length,conf:S.conf,strats:S.strats.join('; '),next:S.next,version:CONFIG.version};
 }
 function workText(){
   const p=payload(); const L=[];
@@ -1190,9 +1226,39 @@ $('#copyWork').onclick=async()=>{
   catch(err){ m.innerHTML='Your browser did not allow copying. Select the text below and copy it.<br><textarea readonly rows="8" id="fallbackTxt"></textarea>'; $('#fallbackTxt').value=t; $('#fallbackTxt').select(); }
 };
 $('#dlWork').onclick=()=>{ try{ const blob=new Blob([workText()],{type:'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); const nm=(S.name.trim()||'my-work').replace(/[^\w\-]+/g,'-'); a.download='cer-'+nm+'.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); const m=$('#copyMsg'); m.hidden=false; m.textContent='Saved as a file. Find it in your Downloads folder.'; }catch(e){} };
-$('#printWork').onclick=()=>{ try{window.print();}catch(e){} };
+let POSTER=false;
+$('#printWork').onclick=()=>{ POSTER=false; try{window.print();}catch(e){} };
+const PAPER={letter:['8.5in 11in',1],tabloid:['11in 17in',1.29],a4:['210mm 297mm',.97],a3:['297mm 420mm',1.37]};
+function posterPrint(blank){ POSTER=blank?'blank':'done'; const k=$('#paper').value, ps=$('#pageSize'); ps.textContent='@page{size:'+PAPER[k][0]+';margin:.4in}'; $('#printView').classList.toggle('bw',$('#printBW').checked); $('#printView').style.setProperty('--pz',PAPER[k][1]); try{window.print();}catch(e){} POSTER=false; ps.textContent=''; }
+$('#printBlank').onclick=()=>posterPrint(true);
+$('#printPoster').onclick=()=>{ if(!(S.tell.trim()||S.find.trim()||S.show.trim())){ const m=$('#sendMsg'); m.hidden=false; m.className='msg bad'; m.textContent='Write your Claim, Evidence and Reasoning first, then print your poster.'; return; } posterPrint(false); };
+window.addEventListener('afterprint',()=>{ POSTER=false; });
+function posterHTML(blank){
+  const p=payload(), n=CUR.kind==='news'?S.news:null, lab=CUR.org==='lab', v=x=>blank?'':String(x||'').trim();
+  const blk=(c,h,t,hint,tall)=>blank?'<div class="pb p'+c+' pblank" style="min-height:'+(tall||1.1)+'in"><b>'+h+'</b>'+(hint?'<div class="phint">'+esc(hint)+'</div>':'')+'</div>':(v(t)?'<div class="pb p'+c+'"><b>'+h+'</b><p>'+esc(v(t))+'</p></div>':'');
+  const title=n&&v(n.headline)?v(n.headline):CUR.title, gq=n?O().gq:null;
+  let h='<h1>'+esc(title)+'</h1><div class="pby">'+(blank?'Name: ______________________ &nbsp; Class: __________ &nbsp; Date: __________':esc(v(S.name)||'My name')+(v(S.klass)?' · '+esc(v(S.klass)):'')+' · '+esc(new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})))+'</div><div class="pq">'+esc(qText())+'</div>';
+  if(lab){ const L=n.lab; let i=0;
+    if(blank) h+='<div class="pcubes"><b>C</b> Circle the numbers <b>U</b> Underline the question <b>B</b> Box the key words <b>E</b> Cross out extra facts <b>S</b> Solve and check</div>';
+    h+='<div class="pgrid"><div>'+((blank||v(L.purpose))?blk('n','PURPOSE',L.purpose,'What are you trying to figure out?',.6):'')+'<div class="pb pn"><b>CUBES: THE SCENARIO</b><p style="font-size:12pt">'+labWords().map(line=>line.map(w=>{ const m=blank?'':L.mk[i]; i++; return '<span class="lw'+(m?' m'+m:'')+'">'+esc(w)+'</span>'; }).join(' ')).join('<br>')+'</p></div></div><div>'+
+     blk('r','HYPOTHESIS',[['If ',L.hif],['then ',L.hthen],['because ',L.hbec]].filter(x=>v(x[1])).map(x=>x[0]+v(x[1])).join(', '),'If ______, then ______, because ______.',1)+
+     blk('n','VARIABLES',[['Change: ',L.iv],['Measure: ',L.dv],['Same: ',L.cv]].filter(x=>v(x[1])).map(x=>x[0]+v(x[1])).join('. '),'Change (independent): ______  Measure (dependent): ______  Same (controlled): ______',1)+
+     blk('e','RESULTS: SOLVE AND CHECK',[L.ns,L.chk?'Check: '+v(L.chk):'',L.pat].map(v).filter(Boolean).join('   '),'Number sentence or formula, then check it a second way.',1)+'</div></div>';
+    const rows=blank?[0,1,2,3,4].map(()=>({t:'',m:'',o:'',n:''})):L.data.filter(r=>v(r.t)||v(r.m)||v(r.o));
+    if(rows.length) h+='<table><tr><th>Trial or time</th><th>Measurement (units)</th><th>Observation</th><th>Notes</th></tr>'+rows.map(r=>'<tr>'+['t','m','o','n'].map(c=>'<td'+(blank?' style="height:.32in"':'')+'>'+esc(v(r[c]))+'</td>').join('')+'</tr>').join('')+'</table>';
+    h+='<div class="pcer">'+blk('c','CLAIM',S.tell,'Restate the question you underlined and answer it in one sentence.',.8)+blk('e','EVIDENCE: SCIENCE IDEA AND PLAN',L.es,'The science idea and the plan you chose.')+blk('r','REASONING: WHY IT FITS',L.rs,'Why that idea fits here.')+blk('e','EVIDENCE: DATA',S.find,'Your numbers, with units, and your check.')+blk('r','REASONING: WHAT THE DATA MEANS',S.show,'How the data supports your claim. What did you ignore, and why?')+blk('t','CONCLUSION',S.evaluate,'Your claim in new words, and a next test.',.8)+'</div>';
+  } else {
+    if(CUR.org==='carp'){ const C=n.carp, ents=blank?C.ent:C.ent.filter(e=>v(e.quote)||v(e.resp));
+      h+='<div class="pcer">'+ents.map((e,k)=>{ const t=CARP.find(x=>x[0]===e.type); return blank?'<div class="pb pn pblank" style="min-height:1.25in"><b>CARP ENTRY '+(k+1)+' · C A R P (circle one) · PAGE ____</b><div class="phint">From the text (quote), then from me (2 to 4 sentences).</div></div>':'<div class="pb pn"><b>'+(t?t[2]+' '+t[1].toUpperCase():'CARP')+(v(e.page)?' · PAGE '+esc(v(e.page)):'')+'</b>'+(v(e.quote)?'<p><i>'+esc(v(e.quote))+'</i></p>':'')+(v(e.resp)?'<p>'+esc(v(e.resp))+'</p>':'')+'</div>'; }).join('')+'</div>'+((blank||C.books.length)?blk('n','THIS BOOK IS A...',C.books.join(', '),'Mirror · Window · Sliding glass door · Stepping stone · Escape hatch · Warm blanket (circle)',.5):''); }
+    if(CUR.org==='pow'){ const L=n.lab, P=powCur(); let i=0; h+='<div class="pb pn"><b>THE PROBLEM</b><p style="font-size:13pt">'+labWords().map(line=>line.map(w=>{ const m=blank?'':L.mk[i]; i++; return '<span class="lw'+(m?' m'+m:'')+'">'+esc(w)+'</span>'; }).join(' ')).join('<br>')+'</p>'+powDiagram(P.d)+'</div>'+blk('n','MY WORK',L.ns,'Number sentences, formulas, a picture.',1.4)+blk('n','ANOTHER WAY',L.chk,'Check it a second way.',.8); }
+    h+=blk('c','CLAIM',S.tell,gq?gq.tell:'Answer the question in one sentence.',.8)+blk('e','EVIDENCE',S.find,gq?gq.find:'What you see, read or count.',1.1)+blk('r','REASONING',S.show,gq?gq.show:'How your evidence proves your claim.',1.1)+(n?blk('t','CONCLUSION',S.evaluate,gq.test,.8):'');
+    if(CUR.org!=='carp'&&CUR.org!=='pow'&&!blank&&n&&v(p.notice)) h+=blk('n','MY PICKS',p.notice.replace(/ \| /g,'   '));
+  }
+  if(n&&SKETCH&&!blank) h+='<img alt="My drawing" src="'+SKETCH+'">';
+  return h;
+}
 window.addEventListener('beforeprint',()=>{
-  const p=payload(), pv=$('#printView');
+  const p=payload(), pv=$('#printView'); pv.classList.toggle('poster',!!POSTER); pv.classList.toggle('plab',!!POSTER&&CUR.org==='lab'); if(POSTER==='packet'||POSTER==='key'){ pv.classList.add('poster'); pv.innerHTML=POSTER==='key'?powKeyPrintHTML():powPacketHTML(); return; } if(POSTER){ pv.innerHTML=posterHTML(POSTER==='blank'); return; }
   const row=(h,t)=>t?'<p class="pv-h">'+h+'</p><p>'+esc(t)+'</p>':'';
   pv.innerHTML='<h1>CER Practice</h1><p>'+esc(p.student)+(p.klass?' ('+esc(p.klass)+')':'')+'   '+new Date().toLocaleDateString()+'</p><p>'+esc(p.set)+'</p>'+
     row(CUR.kind==='news'?'My news picks':'I notice',p.notice)+row(CUR.kind==='news'?'My details':'In common',p.common)+row('Corner A',p.A)+row('Corner B',p.B)+row('Corner C',p.C)+row('Corner D',p.D)+row('My final choice',p.pick)+
@@ -1203,7 +1269,7 @@ $('#sendBtn').onclick=()=>{
   if(!S.name.trim()){ m.className='msg bad'; m.textContent='Type your name at the top of the page first, then press TURN IN / SUBMIT.'; $('#sname').focus(); return; }
   if(!(S.tell.trim()||S.find.trim()||S.show.trim())){ m.className='msg bad'; m.textContent='Write your Tell (Claim), Find (Evidence) and Show (Reasoning) first.'; return; }
   S.code=newCode(); const data=payload(); $('#sendBtn').disabled=true; m.className='msg info'; m.textContent='Sending...';
-  const done=(confirmed)=>{ S.sent=true; update(); m.className='msg ok'; m.textContent=confirmed?'Sent! Your teacher can read it.':'Sent. If your teacher says it did not arrive, press Copy my work and give it to them.'; $('#again').hidden=false; $('#nextset').hidden=CUR.kind==='news'; $('#again').textContent=CUR.kind==='news'?'Start the next story':'Prove it a different way'; $('#sendBtn').disabled=false; $('#myCode').textContent=showCode(S.code); $('#codeBox').hidden=false; $('#fbCode').value=showCode(S.code); };
+  const done=(confirmed)=>{ S.sent=true; update(); m.className='msg ok'; m.textContent=confirmed?'Sent! Your teacher can read it.':'Sent. If your teacher says it did not arrive, press Copy my work and give it to them.'; $('#again').hidden=false; $('#nextset').hidden=CUR.kind==='news'; $('#again').textContent=CUR.kind==='news'?'Start the next '+O().noun:'Prove it a different way'; $('#sendBtn').disabled=false; $('#myCode').textContent=showCode(S.code); $('#codeBox').hidden=false; $('#fbCode').value=showCode(S.code); };
   const fail=()=>{ S.code=''; m.className='msg bad'; m.textContent='It did not send. Press Copy my work and give it to your teacher.'; $('#sendBtn').disabled=false; };
   try{
     if(window.google&&google.script&&google.script.run){ google.script.run.withSuccessHandler(()=>done(true)).withFailureHandler(fail).submitWork(data); }
@@ -1234,12 +1300,13 @@ $('#fbCode').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#fbGo').clic
 $('#again').onclick=()=>{ if(CUR.kind==='news') return newsNext(); S=freshState(true); S.support=$('#support').value; renderStage(); renderCER(); syncDom(); update(); const mm=$('#sendMsg'); mm.hidden=false; mm.className='msg info'; mm.textContent='Try a different answer. Your notes about the options are still here.'; window.scrollTo({top:0,behavior:'smooth'}); };
 $('#nextset').onclick=()=>{ const pool=SETS.filter(s=>s.subj===CUR.subj&&s!==CUR); loadSet((pool.length?pool:SETS)[Math.floor(Math.random()*(pool.length||SETS.length))]); };
 function linkFor(noSample){
-  const base=location.href.split('#')[0]; let h='#set='+CUR.id+'&lock=1&support='+S.support; if(CUR.id==='myquiz'&&CUR.packed)h+='&quiz='+CUR.packed; if(SEND_URL)h+='&send='+encodeURIComponent(SEND_URL); if(CUR.kind==='free'&&S.prompt.trim())h+='&q='+encodeURIComponent(S.prompt.trim().slice(0,1500)); if(CUR.kind==='mood'&&S.topic.trim())h+='&topic='+encodeURIComponent(S.topic.trim().slice(0,80)); if(CUR.kind==='news'&&ADV.size)h+='&adv='+[...ADV].join(','); if(CUR.kind==='news'&&S.news.headline.trim())h+='&topic='+encodeURIComponent(S.news.headline.trim().slice(0,120)); if(noSample)h+='&sample=0'; h+='&level='+LEVEL; if($('#tNoBank').checked)h+='&bank=0'; return base+h;
+  const base=location.href.split('#')[0]; let h='#set='+CUR.id+'&lock=1&support='+S.support; if(CUR.id==='myquiz'&&CUR.packed)h+='&quiz='+CUR.packed; if(SEND_URL)h+='&send='+encodeURIComponent(SEND_URL); if(CUR.kind==='free'&&S.prompt.trim())h+='&q='+encodeURIComponent(S.prompt.trim().slice(0,1500)); if(CUR.kind==='mood'&&S.topic.trim())h+='&topic='+encodeURIComponent(S.topic.trim().slice(0,80)); if(CUR.kind==='news'&&CUR.artPacked)h+='&art='+CUR.artPacked; if(CUR.kind==='news'&&ADV.size)h+='&adv='+[...ADV].join(','); if(CUR.kind==='news'&&S.news.headline.trim())h+='&topic='+encodeURIComponent(S.news.headline.trim().slice(0,120)); if(noSample)h+='&sample=0'; h+='&level='+LEVEL; if($('#tNoBank').checked)h+='&bank=0'; return base+h;
 }
 async function copyLink(noSample){
   const m=$('#linkMsg'); m.hidden=false;
   if(CUR.id==='custom'){ m.textContent='Four-option sets you type cannot be locked. Use Reading + questions, or choose a built-in set.'; return; }
   if(CUR.id==='myquiz'&&!CUR.packed) CUR.packed=await packQuiz(CUR.mine);
+  if(CUR.kind==='news') CUR.artPacked=(STORY.u||STORY.t||STORY.q)?await packQuiz(STORY.list?{u:STORY.u,q:STORY.q,l:STORY.list}:{u:STORY.u,t:STORY.t,q:STORY.q}):'';
   if(!SEND_URL){ m.className='msg bad small'; m.textContent='Heads up: sending is not turned on, so students will need to Download, Copy or Print. Paste your Sheet link in step 1 first if you want work to come to your Sheet.'; } else m.className='msg info small';
   const url=linkFor(noSample);
   const pre=m.textContent&&!SEND_URL?m.textContent+' ':''; try{ await navigator.clipboard.writeText(url); m.textContent=pre+'Copied! Paste it into your assignment.'; }catch(e){ m.textContent=pre+'Copy this link: '+url; }
@@ -1368,6 +1435,10 @@ async function packQuiz(d){
   if(window.CompressionStream){ const buf=await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'z'+b64u.enc(new Uint8Array(buf)); }
   return 'j'+b64u.enc(raw);
 }
+async function unpackRaw(t){
+  try{ const kind=t[0], bytes=b64u.dec(t.slice(1));
+    return JSON.parse(kind==='z'?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():new TextDecoder().decode(bytes)); }catch(e){ return null; }
+}
 async function unpackQuiz(t){
   try{
     const kind=t[0], bytes=b64u.dec(t.slice(1));
@@ -1386,7 +1457,7 @@ $('#qm-try').onclick=()=>{
 /* ---------- Quick checks ---------- */
 /* ---------- Social Studies: news organizer (teacher's own current-events sheet, rebuilt with emoji) ---------- */
 const NEWS=[
- {k:'src',h:'What did we watch or read?',tag:'',items:[['\u{1F4FA}','CNN 10','Student News'],['\u{1F4F0}','KidNuz',''],['\u{1F4E1}','PBS NewsHour',''],['\u{1F319}','Nightly News','Kids Edition'],['\u{1F30E}','The World from A to Z',''],['\u{1F5DE}\u{FE0F}','In the News',''],['\u{1F4C4}','An article','name it below'],['\u{270F}\u{FE0F}','Something else','type it below']]},
+ {k:'src',h:'What did we watch or read?',tag:'',items:[['\u{1F4FA}','CNN 10','Student News'],['\u{1F4F0}','KidNuz',''],['\u{1F4E1}','PBS NewsHour',''],['\u{1F319}','Nightly News','Kids Edition'],['\u{1F30E}','The World from A to Z',''],['\u{1F5DE}\u{FE0F}','In the News',''],['\u{1F4D8}','Newsela','article'],['\u{1F4D7}','TIME for Kids','article'],['\u{1F4D9}','Scholastic News','article'],['\u{1F4F1}','News-O-Matic','article'],['\u{1F4C4}','Another article','name it below'],['\u{270F}\u{FE0F}','Something else','type it below']]},
  {k:'who',h:'Who was the news about?',tag:'e',items:[['\u{1F3DB}\u{FE0F}','Politicians',''],['\u{2B50}','Celebrities',''],['\u{1F3C3}','Athletes',''],['\u{1F477}','Workers',''],['\u{1F392}','Students',''],['\u{1F46A}','Families',''],['\u{1F43E}','Animals',''],['\u{1F396}\u{FE0F}','Military',''],['\u{1F3A8}','Creators',''],['\u{1F52C}','Scientists',''],['\u{1FA7A}','Health workers','doctors, nurses'],['\u{1F9D1}\u{200D}\u{1F3EB}','Teachers',''],['\u{1F4BC}','Business owners',''],['\u{1F4E3}','Activists','people working for a cause'],['\u{1F3D8}\u{FE0F}','Communities','towns, cities, groups'],['\u{1F9D1}\u{200D}\u{1F680}','Explorers','astronauts, adventurers'],['\u{1F310}','All','everyone'],['\u{270F}\u{FE0F}','Other','explain below']]},
  {k:'what',h:'What was the news about?',tag:'e',items:[['\u{1F30B}','Geography','land, plants, animals, environment, natural disasters, climate'],['\u{1F5F3}\u{FE0F}','Politics','leaders, laws, courts, government, rights, wars, conflicts'],['\u{1F4B0}','Economics','jobs, money, business, trade, farming, industry'],['\u{1F54A}\u{FE0F}','Religion','groups, beliefs, places of worship, rituals'],['\u{1F465}','Society','family, communities, groups, education, customs, celebrations'],['\u{1F4A1}','Innovation','science, inventions, ideas, technology'],['\u{1F3AD}','Arts','music, books, painting, film, dance, fashion, buildings']]},
  {k:'where',h:'Where did this news happen?',tag:'e',items:[['\u{1F3EB}','My community','my town or school'],['\u{1F3E0}','Local','California'],['\u{1F1FA}\u{1F1F8}','National','United States'],['\u{1F30D}','International','the world'],['\u{1F4BB}','Online','apps, games, internet'],['\u{1FA90}','Extraterrestrial','space']]},
@@ -1395,18 +1466,312 @@ const NEWS=[
  {k:'why',h:'Why did this news happen?',tag:'r',items:[['\u{1F4AD}','Ideology','beliefs'],['\u{1F9F2}','Physics','forces, accidents'],['\u{1F916}','Tech','breakthroughs'],['\u{1F4B5}','Money','spending, needing'],['\u{1F602}','Humor','comedy, for fun'],['\u{2764}\u{FE0F}','Emotions','love, anger'],['\u{2696}\u{FE0F}','Law','justice'],['\u{1F3C6}','Reputation','image'],['\u{2694}\u{FE0F}','Conflict','disagreement'],['\u{262E}\u{FE0F}','Peace','working towards'],['\u{1F451}','Power','power seeking'],['\u{1F4E2}','Awareness','helping to learn'],['\u{1F91D}','Kindness','helping others'],['\u{1F947}','Triumph','accomplishment'],['\u{1F3ED}','Humans','climate change'],['\u{1F32A}\u{FE0F}','Nature','natural causes'],['\u{1F6E1}\u{FE0F}','Safety','protecting people'],['\u{1F914}','Not sure yet','I will figure it out']]},
  {k:'feel',h:'How did it impact the world, or make you feel?',tag:'t',items:[['\u{1F602}','Joyous','amused'],['\u{1F600}','Happy','pleased'],['\u{1F622}','Sad','disappointed'],['\u{1F620}','Mad','upset'],['\u{1F631}','Shocked','scared'],['\u{1F929}','Excited','hopeful'],['\u{1F610}','Bored','neutral'],['\u{270F}\u{FE0F}','Other','explain below']]}
 ];
+const TEXTG=[
+ {k:'src',h:'What did we read?',tag:'',items:[['\u{1F4D6}','Story','fiction'],['\u{1F4DA}','Novel chapter',''],['\u{1F4DD}','Poem',''],['\u{1F3AD}','Drama','play'],['\u{1F409}','Myth or folktale',''],['\u{1F98A}','Fable','story with a lesson'],['\u{1F4F0}','Article','informational'],['\u{1F9D1}','Biography','a real life story'],['\u{1F3A4}','Speech',''],['\u{270F}\u{FE0F}','Other','type it below']]},
+ {k:'traits',h:'What is the main character like? (character traits)',tag:'e',items:[['\u{1F981}','Brave',''],['\u{1F497}','Kind',''],['\u{1F607}','Honest',''],['\u{1F50D}','Curious',''],['\u{1F4AA}','Determined',''],['\u{1F9E0}','Clever',''],['\u{1F917}','Caring',''],['\u{1F604}','Funny',''],['\u{1F648}','Shy',''],['\u{1F644}','Selfish',''],['\u{1F612}','Jealous',''],['\u{1F402}','Stubborn','']]},
+ {k:'setting',h:'Where is the setting?',tag:'e',items:[['\u{1F3E0}','Home',''],['\u{1F3EB}','School',''],['\u{1F3D9}\u{FE0F}','City',''],['\u{1F332}','Nature','outdoors'],['\u{1F30D}','Another country',''],['\u{1F3F0}','Fantasy world',''],['\u{1F680}','Space',''],['\u{270F}\u{FE0F}','Other','explain below']]},
+ {k:'time',h:'When does it happen?',tag:'e',inside:'setting',items:[['\u{1F3FA}','Long ago',''],['\u{23EA}','Past',''],['\u{1F4C5}','Present','now'],['\u{1F52E}','Future','']]},
+ {k:'conflict',h:'What is the problem? (conflict)',tag:'e',items:[['\u{1F93C}','Character vs. Character',''],['\u{1FA9E}','Character vs. Self',''],['\u{1F32A}\u{FE0F}','Character vs. Nature',''],['\u{1F3DB}\u{FE0F}','Character vs. Society',''],['\u{1F916}','Character vs. Technology',''],['\u{1F47B}','Character vs. the Unknown','']]},
+ {k:'theme',h:'What is the theme? (the big lesson)',tag:'r',items:[['\u{1F91D}','Friendship',''],['\u{1F981}','Courage',''],['\u{1F607}','Honesty',''],['\u{1F497}','Kindness',''],['\u{1F46A}','Family',''],['\u{1F4AA}','Perseverance','never give up'],['\u{1F31F}','Being yourself',''],['\u{1F331}','Growing up',''],['\u{1F9E9}','Teamwork',''],['\u{2696}\u{FE0F}','Fairness',''],['\u{2705}','Responsibility',''],['\u{270F}\u{FE0F}','Other','explain below']]},
+ {k:'purpose',h:'Why did the author write it? (author\'s purpose)',tag:'r',items:[['\u{1F4E3}','Persuade',''],['\u{1F4D8}','Inform',''],['\u{1F389}','Entertain',''],['\u{1F4AC}','Explain',''],['\u{1F5BC}\u{FE0F}','Describe',''],['\u{1F34E}','Teach a lesson','']]},
+ {k:'pov',h:'Point of view: who is telling it?',tag:'e',inside:'purpose',items:[['\u{1F64B}','First person','I, me, we'],['\u{1F449}','Second person','you'],['\u{1F441}\u{FE0F}','Third person limited','one character\'s thoughts'],['\u{1F310}','Third person omniscient','knows everyone\'s thoughts']]},
+ {k:'feel',h:'How did it make you feel?',tag:'t',items:[['\u{1F602}','Joyous','amused'],['\u{1F600}','Happy','pleased'],['\u{1F622}','Sad','disappointed'],['\u{1F620}','Mad','upset'],['\u{1F631}','Shocked','scared'],['\u{1F929}','Excited','hopeful'],['\u{1F610}','Bored','neutral'],['\u{270F}\u{FE0F}','Other','explain below']]}
+];
+const ORG={
+ news:{g:()=>NEWS,noun:'story',Noun:'Story',head:'\u{1F4F0} Comprehending current events: writing our analysis of the news',
+  intro:'Watched more than one story? Do one story at a time: send it, then press <b>Start the next story</b>.',
+  titleLabel:'Story headline or title (optional)',titlePh:'What was the story called?',share:'Share an article or text',
+  lbl:{src:'Watched',who:'Who',what:'What',where:'Where',cont:'Continent',when:'When',why:'Why',feel:'Impact'},
+  q:'What is this news story about, and why does it matter?',
+  frames:{frames:{tell:'This news story is about ______ (who) and ______ (what).',find:'One detail from the story is ______.',show:'This detail means ______. It matters because ______.',test:'In conclusion, ______ (say your Claim in new words) because ______.'},starters:{tell:'This story is about...',find:'One detail is...',show:'This detail means... It matters because...',test:'In conclusion,...'},none:{tell:'',find:'',show:'',test:''}},
+  gq:{tell:'Write one sentence to summarize this news story or article.',find:'Add one detail (or more) about the news story or article.',show:'What does that detail mean about the story or article? Why does that detail matter in the story or article?',test:'Concluding sentence: How does this support your topic sentence? Wrap up your paragraph. Say your Claim again in new words and tell why your detail proves it. This is the last sentence of your paragraph.'},
+  startBtn:'Start my summary (Claim) from my picks',
+  hint:'<span class="ctag c">Claim</span> one sentence to summarize the story, <span class="ctag e">Evidence</span> one detail (or more; your detail boxes can start it), <span class="ctag r">Reasoning</span> what that detail means and why it matters, <span class="ctag t">Evaluation</span> your concluding sentence: how this supports your topic sentence.',
+  adv:['cdv','map','info','facts','words','soap','epl','persp','connect','side','qs','headline','takeaway','trivia','week','sketch'],
+  steps:N=>[['Watch',!!(N.src.length||N.dsrc.trim())],['Who, what, where, when '+tags('e'),!!(N.who.length||N.what.length||N.where.length||N.cont.length||N.when.length)],['Why and impact '+tags('rt'),!!(N.why.length||N.feel.length)]]},
+ text:{g:()=>TEXTG,noun:'text',Noun:'Text',head:'\u{1F4DA} Reading closely: writing our analysis of a text',
+  intro:'Read more than one text? Do one at a time: send it, then press <b>Start the next text</b>.',
+  titleLabel:'Title of the text (and author)',titlePh:'Example: "The Stone" by Lloyd Alexander',share:'Share the text and question',
+  lbl:{src:'Read',traits:'Traits',setting:'Setting',time:'Time',conflict:'Conflict',theme:'Theme',purpose:'Purpose',pov:'Point of view',feel:'Feeling'},
+  q:'What is the theme of this text, and how do you know?',
+  frames:{frames:{tell:'In "______," ______ (answer the question in one sentence).',find:'The text says, "______" (page ___).',show:'This shows ______ because ______.',test:'In conclusion, ______ (say your Claim in new words) because ______.'},starters:{tell:'In this text,...',find:'The text says, "..."',show:'This shows...',test:'In conclusion,...'},none:{tell:'',find:'',show:'',test:''}},
+  gq:{tell:'Answer the question in one sentence. This is your topic sentence.',find:'Find evidence in the text. Use a quote in quotation marks, or a detail. Say where it is.',show:'Explain how your evidence proves your claim. What does it show? Why does it matter?',test:'Concluding sentence: Say your claim again in new words and tell why your evidence proves it. This is the last sentence of your paragraph.'},
+  startBtn:'Start my topic sentence (Claim) from my picks',
+  hint:'<span class="ctag c">Claim</span> your topic sentence that answers the question, <span class="ctag e">Evidence</span> a quote or detail from the text (your detail boxes can start it), <span class="ctag r">Reasoning</span> how the evidence proves your claim, <span class="ctag t">Evaluation</span> your concluding sentence.',
+  adv:['words','figlang','quote','swbst','plot','structure','predict','tconn','persp','qs','takeaway','sketch'],
+  steps:N=>[['Read',!!(N.src.length||N.dsrc.trim())],['Characters and setting '+tags('e'),!!(N.traits.length||N.setting.length||N.time.length)],['Problem and theme '+tags('er'),!!(N.conflict.length||N.theme.length)]]}
+};
+ORG.lab={g:()=>[],noun:'lab',Noun:'Lab',head:'\u{1F52C} Lab write-up: read it like a scientist (CUBES), then write your CER',
+  intro:'Go in order: CUBES, question, hypothesis, plan, data, results. Then write your CER below.',
+  titleLabel:'Lab title',titlePh:'Example: The Puddle That Vanished',share:'Share the scenario and question',lbl:{},
+  q:'How much water is left the next morning, and what process made the rest disappear?',
+  frames:{frames:{tell:'______ (restate the question): ______ (your answer) because ______.',find:'The data shows ______ (use the numbers you circled, with units). I checked it by ______.',show:'This supports my claim because ______. I ignored ______ because ______.',test:'So ______ (your claim in new words). Next I could test ______.'},starters:{tell:'My claim is that...',find:'The data shows...',show:'This proves that... I ignored...',test:'I conclude that... Next I could test...'},none:{tell:'',find:'',show:'',test:''}},
+  gq:{tell:'CLAIM (topic sentence): Restate the question you underlined and answer it in one clear sentence.',find:'EVIDENCE (data): Give the data, measurements or observations from your results. Use the numbers you circled, with units, and your check.',show:'REASONING (data): Explain how that evidence supports your claim. Connect the data back to the science idea. Is it reasonable? Why did you ignore any extra information?',test:'CONCLUDING SENTENCE: Restate your claim in different words, and connect it to what you learned before or to a next test.'},
+  startBtn:'',evBtn:'Use my data as Evidence',
+  hint:'<span class="ctag c">Claim</span> restate the question and answer it, <span class="ctag e">Evidence</span> your data with units (your data table can start it), <span class="ctag r">Reasoning</span> how the data supports your claim, <span class="ctag t">Evaluation</span> your concluding sentence. Your Evidence setup and Reasoning setup (part 7) join the paragraph too.',
+  adv:['words','qs','sketch'],
+  steps:N=>{ const L=N.lab; return [['CUBES: mark the scenario',Object.keys(L.mk).length>0],['Question and hypothesis '+tags('r'),!!(L.q.trim()||L.hif.trim())],['Plan and data '+tags('e'),!!(L.iv.trim()||L.proc.trim()||L.data.some(r=>r.m.trim()))],['Results and setup '+tags('er'),!!(L.ns.trim()||L.es.trim()||L.rs.trim())]]; }};
+const CARPG=[{k:'csrc',h:'What did you read?',tag:'',nod:true,items:[['\u{1F4D5}','My IRB','independent reading book'],['\u{1F4DA}','Class novel',''],['\u{1F465}','Book club','or lit circle'],['\u{1F4D6}','Short story',''],['\u{1F4F0}','Article',''],['\u{1F4DD}','Poem','']]}];
+const CARP=[['c','Critique','\u{1F9D0}','Out of the story: what is the author trying to do? Are they succeeding? Language, mood, tone, literary devices, plot structure.'],['a','Analyze','\u{1F50D}','Inside the story: what is the deeper meaning? Why did the character do that? Theme, conflict, symbols, questions.'],['r','React and relate','\u{1F497}','How do you feel about it? Is it a mirror (like your life), a window (someone else\'s life) or a sliding glass door (you step into the world)?'],['p','Predict','\u{1F52E}','Clues, hints or foreshadowing? What will happen next, and WHY? What do you hope or fear will happen?']];
+const CARP_START={c:['I think the author is trying to say...','The language makes me feel the author is...','When the author does ___, it creates a ___ tone that...','I really like / dislike this idea because...'],a:['This seems to be important because...','The ___ symbolizes ___ and it...','The details show...','Why did ___? Now I understand...'],r:['This passage reminds me of a time in my life when...','If I were ___ at this point, I would...','I can relate to this character\'s feelings because once...','This part made me happy / sad because...'],p:['I predict ___ because the text says...','What would happen if...','I hope ___ will happen because...','The clue ___ makes me think...']};
+const BOOKS_ARE=[['\u{1FA9E}','Mirror','like my life'],['\u{1FA9F}','Window','a view into another life'],['\u{1F6AA}','Sliding glass door','I stepped into its world'],['\u{1FAA8}','Stepping stone','helps me grow'],['\u{1F3C3}','Escape hatch','a break from real life'],['\u{1F6CB}\u{FE0F}','Warm blanket','comforting']];
+ORG.carp={g:()=>CARPG,noun:'reading log',Noun:'Log',head:'\u{1F41F} Reading interactions: CARP reading log',
+  intro:'Good readers don\'t just read a lot, they THINK about what they read. Copy parts that are interesting, confusing, funny, strange or important, and practice CARP each time.',
+  titleLabel:'Title and author of the book, story or article',titlePh:'Example: Hatchet by Gary Paulsen',share:'Share the text and question',lbl:{csrc:'Read'},
+  q:'What do you think the author\'s purpose or message was in writing this text? Why?',
+  frames:{frames:{tell:'I think the author\'s message in ______ is ______.',find:'The text says, "______" (page ___).',show:'This shows the message because ______. It made me think ______.',test:'In conclusion, ______ (say your Claim in new words) because ______.'},starters:{tell:'I think the author\'s message is...',find:'The text says, "..." (page ...)',show:'This shows... It made me think...',test:'In conclusion,...'},none:{tell:'',find:'',show:'',test:''}},
+  gq:{tell:'What was the author\'s purpose or message? Why would this author bother to write it? Answer in one sentence.',find:'Give your best quote (or two) from your log, in quotation marks, with the page number.',show:'Explain how your quote shows the message. Use your CARP thinking: what you noticed, felt or predicted.',test:'Concluding sentence: say your Claim in new words. How does what we read relate to our essential question?'},
+  startBtn:'',evBtn:'Use my quotes as Evidence',
+  hint:'<span class="ctag c">Claim</span> the author\'s purpose or message, <span class="ctag e">Evidence</span> your best quote with the page, <span class="ctag r">Reasoning</span> how it shows the message, <span class="ctag t">Evaluation</span> your concluding sentence.',
+  adv:['words','figlang','plot','predict','qs','sketch'],
+  steps:N=>{ const C=N.carp, k=C.ent.filter(e=>e.quote.trim()&&e.resp.trim()).length; return [['What I read',!!(N.headline.trim()||N.csrc.length)],['CARP entries ('+k+' of 4) '+tags('er'),k>0],['Books are... '+tags('r'),C.books.length>0]]; }};
+function carpText(){ const n=S.news, C=n.carp, v=x=>x.trim();
+  return [v(n.headline)?'Read: '+v(n.headline):'', n.csrc.length?'Type: '+n.csrc.join(', '):'', ...C.ent.map((e,i)=>{ const t=CARP.find(x=>x[0]===e.type); const b=[v(e.sum)?'Summary: '+v(e.sum):'', v(e.quote)?'Quote: '+v(e.quote)+(v(e.page)?' ('+(/^p/i.test(v(e.page))?'':'p. ')+v(e.page)+')':''):'', v(e.resp)?'Me'+(t?' ('+t[1]+')':'')+': '+v(e.resp):''].filter(Boolean); return b.length?'Entry '+(i+1)+': '+b.join('; '):''; })].filter(Boolean).join(' | '); }
+function carpDetails(){ const C=S.news.carp; return [C.books.length?'Books are: '+C.books.join(', '):'', C.qc.length?'Quality checks: '+C.qc.length+' of 6':'', S.news.dcsrc.trim()?'Notes: '+S.news.dcsrc.trim():''].filter(Boolean).join(' | '); }
+function carpHTML(){
+  const C=S.news.carp, b=k=>'news.carp.'+k;
+  let h='<section class="card"><h3>CARP: four ways to respond (use a different one each time)</h3><div class="carpref">'+CARP.map(c=>'<div class="carpc cp'+c[0]+'"><b>'+c[2]+' '+c[1]+'</b><p>'+esc(c[3])+'</p></div>').join('')+'</div></section>';
+  h+=C.ent.map((e,i)=>'<section class="card carpent"><h3>CARP entry '+(i+1)+(i===0?' <span class="small">(do at least one; up to four)</span>':'')+'</h3>'+
+    '<label class="ndetail">Passage summary: give context for the quote '+tags('e')+'<textarea rows="2" maxlength="500" data-bind="'+b('ent.'+i+'.sum')+'" placeholder="In Hatchet, Brian is..."></textarea></label>'+
+    '<div class="carpq"><label class="ndetail">From the text: copy 1 to 4 full sentences '+tags('e')+'<textarea rows="3" maxlength="800" data-bind="'+b('ent.'+i+'.quote')+'" placeholder="&quot;Copy it exactly, in quotation marks.&quot;"></textarea></label><label class="ndetail">Page<input maxlength="12" data-bind="'+b('ent.'+i+'.page')+'" placeholder="p. 8"></label></div>'+
+    '<p class="small">Pick one: which CARP is your response?</p><div class="ngrid" style="--c:4">'+CARP.map(c=>'<button type="button" class="nbtn" data-ct="'+i+'" data-v="'+c[0]+'" aria-pressed="'+(e.type===c[0])+'"><span class="em" aria-hidden="true">'+c[2]+'</span><span class="nl">'+c[1]+'</span></button>').join('')+'</div>'+
+    '<div class="small carpst" id="carpst'+i+'">'+(e.type?'Try: '+CARP_START[e.type].map(esc).join(' \u00B7 '):'')+'</div>'+
+    '<label class="ndetail">From me: write 2 to 4 good complete sentences '+tags('r')+'<textarea rows="3" maxlength="900" data-bind="'+b('ent.'+i+'.resp')+'"></textarea></label></section>').join('');
+  h+='<section class="card"><h3>Books are... was this text a mirror, a window or a sliding glass door? '+tags('r')+'</h3><div class="ngrid" style="--c:6">'+BOOKS_ARE.map(it=>'<button type="button" class="nbtn" data-ba="'+esc(it[1])+'" aria-pressed="'+C.books.includes(it[1])+'"><span class="em" aria-hidden="true">'+it[0]+'</span><span class="nl">'+esc(it[1])+'</span><small>'+esc(it[2])+'</small></button>').join('')+'</div></section>';
+  h+='<section class="card"><h3>Check my log</h3>'+chkGrid(['Each quote is 1 or more full sentences.','Each quote has a page number.','I copied the quotes with no spelling errors.','Each "From me" has 2 or more complete sentences.','I used a different CARP each time.','My quotes come from the beginning, middle and end.'],'cq',C.qc)+'</section>';
+  return h;
+}
+function bindCarp(){
+  const C=S.news.carp;
+  $$('#newsView [data-ct]').forEach(x=>x.onclick=()=>{ const i=+x.dataset.ct, e=C.ent[i]; e.type=e.type===x.dataset.v?'':x.dataset.v; $$('#newsView [data-ct="'+i+'"]').forEach(y=>y.setAttribute('aria-pressed',String(e.type===y.dataset.v))); $('#carpst'+i).textContent=e.type?'Try: '+CARP_START[e.type].join(' \u00B7 '):''; S.sent=false; update(); });
+  $$('#newsView [data-ba]').forEach(x=>x.onclick=()=>{ const v=x.dataset.ba; C.books=C.books.includes(v)?C.books.filter(y=>y!==v):[...C.books,v]; x.setAttribute('aria-pressed',String(C.books.includes(v))); S.sent=false; update(); });
+  chkBind('cq',()=>C.qc,v=>{C.qc=v;});
+}
+ORG.pow={g:()=>[],noun:'problem',Noun:'Problem',head:'\u{1F9EE} Problem of the Week: CUBES, then a color-coded CER',
+  intro:'Read the problem like a mathematician with CUBES, plan, solve and check, then explain your answer with Claim, Evidence and Reasoning.',
+  titleLabel:'Problem title (optional)',titlePh:'Example: Snack Tables',share:'Share your own problem and question',lbl:{},
+  get q(){ return POW_SAMPLE.q; },
+  frames:{frames:{tell:'______ (put the question in your answer) is ______ (your answer with units).',find:'I solved it by ______. My number sentence is ______.',show:'This makes sense because ______. I did not use ______ because it does not change the answer.',test:'I know my answer is correct because ______. Another way to check is ______.'},starters:{tell:'There are ___ ... in all.',find:'I multiplied ___ by ___ to find...',show:'This answer makes sense because... I did not use ___ because...',test:'I know my answer is correct because...'},none:{tell:'',find:'',show:'',test:''}},
+  gq:{tell:'CLAIM: Write your answer in a complete QEA sentence (put the question in your answer). Include units.',find:'EVIDENCE: Show the numbers and steps you used: number sentences, formulas, or a model.',show:'REASONING: Explain why your answer makes sense. Use math words. Tell why you left out the extra information.',test:'EVALUATION: How do you know your answer is correct? Check it a second way or work backward.'},
+  startBtn:'',evBtn:'Use my work as Evidence',
+  hint:'<span class="ctag c">Claim</span> your answer in a QEA sentence, <span class="ctag e">Evidence</span> your numbers and work, <span class="ctag r">Reasoning</span> why it makes sense and why you left out extra information, <span class="ctag t">Evaluation</span> how you checked it.',
+  adv:['words','qs','sketch'],
+  steps:N=>{ const L=N.lab; return [['CUBES: mark the problem',Object.keys(L.mk).length>0],['Understand and plan '+tags('e'),!!(L.und.trim()||L.ops.length||L.proc.trim())],['Solve, show and check '+tags('e'),!!(L.ns.trim()||L.chk.trim())]]; }};
+const O=()=>ORG[CUR&&ORG[CUR.org]?CUR.org:'news'];
+/* ---------- Math Problem of the Week (CUBES) + rules-based problem maker (no AI) ---------- */
+const POW_SAMPLE={title:'Snack Tables',std:'7.EE.3',ctx:'Equal groups, multi-step, extra information',t:'Ms. Lee sets up snack tables for a class party.\nEach table holds 4 snack bags. Ms. Lee sets up 5 tables.\nLater, Ms. Lee finds 3 extra snack bags in a box.\nThe class also has 18 students.\nHow many snack bags are on the tables?\nHow many snack bags are there in all?\nExplain two ways to find the answer.',q:'How many snack bags are there in all? Explain two ways to find the answer.',d:{k:'grid',r:5,c:4,e:'\u{1F6CD}\u{FE0F}',lab:'Each row is one table'}};
+const POW_OPS=[['+','Addition'],['−','Subtraction'],['×','Multiplication'],['÷','Division']];
+const POW_WORDS=[['add','Addition (+)','add, altogether, and, both, combine, increase, in all, join, more than, plus, sum, together, total'],['sub','Subtraction (−)','change, decrease, difference, fewer, how many more, left, less than, minus, remain, still, take away'],['mul','Multiplication (×)','area, by, double, each, equal groups, every, groups of, in all, of, per, product, times, triple'],['div','Division (÷)','average, divided by, each, equally, every, half, out of, per, percent, quotient, ratio, share equally, split']];
+const POW_FRAMES=[['\u{1F9E0} Understanding the situation',['The problem is about ...','We are trying to find ...','I noticed that the problem gives information about ...']],['\u{1F50D} Important vs. extra information',['The numbers I used were ... because ...','Some information did not help because ...','I did not use ... since it does not change the answer.']],['\u{1F9EE} Choosing a strategy',['I decided to start by ...','I chose to use ... because ...','This problem has equal groups, so I used ...','I broke the problem into steps by first ..., then ...']],['\u{1F4D0} Models, diagrams, equations',['The picture shows ...','Each part of the model stands for ...','My equation matches the picture because ...']],['\u{1F4DD} Explaining each step',['In the first step, I ...','Next, I ...','After that, I ...','This step makes sense because ...']],['➕ Math language',['I used multiplication because ...','I used the formula ...','I used the distributive property when ...']],['\u{1F504} Showing another way',['Another way to solve it is ...','I could also ... to get the same answer.','I checked my answer by ...']],['✅ Justifying the answer',['My answer is ...','This answer makes sense because ...','I know my answer is correct because ...']],['\u{1F4AD} Reflection',['The hardest part of this problem was ...','The most important step was ... because ...','If the numbers changed, I would ...']]];
+const PNAMES=['Ms. Lee','Mr. Diaz','Coach Kim','Ms. Patel','Mr. Brown','Ms. Nguyen','Mr. Ortiz','Ms. Rivera','Coach Silva','Mr. Chen'];
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pk=a=>a[Math.floor(Math.random()*a.length)];
+const POW_T={
+ groups:{name:'Equal groups (tables, bags)',f:L=>{ const w=pk(PNAMES), g=ri(3,4+L), per=ri(3,3+L), ex=ri(2,4+L), st=ri(15,30), c=ri(2,3);
+   const t=[w+' sets up snack tables for a class party.','Each table holds '+per+' snack bags. '+w+' sets up '+g+' tables.','Later, '+w+' finds '+ex+' extra snack bags in a box.','The class also has '+st+' students.','How many snack bags are on the tables?','How many snack bags are there in all?'];
+   const a=g*per, tot=a+ex; const steps=[g+' × '+per+' = '+a+' bags on the tables (equal groups: multiply).',a+' + '+ex+' = '+tot+' bags in all (add the extra bags).'];
+   if(L>=4){ t.push('Each snack bag costs $'+c+'. How much do all the snack bags cost?'); steps.push(tot+' × $'+c+' = $'+tot*c+' for all the bags.'); }
+   t.push('Explain two ways to find the answer.');
+   return {title:'Snack Tables',std:'7.EE.3',ctx:'Equal groups, addition vs. multiplication, extra information',t:t.join('\n'),q:'How many snack bags are there in all? Explain two ways.',d:{k:'grid',r:g,c:per,e:'\u{1F6CD}\u{FE0F}',lab:'Each row is one table'},
+    key:{ans:tot+' snack bags in all'+(L>=4?'; $'+tot*c+' total cost':''),steps,ways:'Another way: repeated addition, '+Array(g).fill(per).join(' + ')+' = '+a+', then + '+ex+' = '+tot+'.',formulas:['Multiplication as equal groups','Addition'],extra:'The '+st+' students does not change how many bags there are, so it is not used.',discuss:['Why is multiplication faster than adding '+per+' again and again?','What would change if each table held one more bag?'],ext:'If '+ex+' more tables were added, how many bags would there be?'}}; }},
+ garden:{name:'Arrays and the distributive property',f:L=>{ const r=ri(4,5+L), per=ri(6,7+L), wc=ri(2,5), bd=ri(3,9), pick=ri(5,9);
+   const a=per>5?5:per-1, b=per-a, tot=r*per;
+   const t=['A garden has rows of flowers.','Each row has '+per+' flowers. The garden has '+r+' rows.','There is a watering can that holds '+wc+' gallons near the garden.','There are '+bd+' birds sitting on the fence.','How many flowers are in the garden?','Show your thinking using a model or equation.'];
+   const steps=[r+' × '+per+' = '+tot+' flowers (an array: rows × flowers in each row).','Distributive property: '+r+' × ('+a+' + '+b+') = ('+r+' × '+a+') + ('+r+' × '+b+') = '+r*a+' + '+r*b+' = '+tot+'.'];
+   if(L>=3){ t.push(pick+' flowers are picked for a vase. How many flowers are left in the garden?'); steps.push(tot+' − '+pick+' = '+(tot-pick)+' flowers left.'); }
+   t.push('Explain how you know your answer is reasonable. Could someone solve this a different way?');
+   return {title:'Garden Rows',std:'7.EE.1',ctx:'Arrays, distributive property, visual modeling',t:t.join('\n'),q:'How many flowers are in the garden? Explain how you know.',d:{k:'grid',r,c:per,e:'\u{1F337}',lab:r+' rows'},
+    key:{ans:tot+' flowers'+(L>=3?'; '+(tot-pick)+' left after picking':''),steps,ways:'Another way: skip count by '+per+', '+r+' times.',formulas:['Array model','Distributive property: a × (b + c) = a × b + a × c'],extra:'The watering can ('+wc+' gallons) and the '+bd+' birds do not change the number of flowers.',discuss:['How does the picture show multiplication?','Why does breaking '+per+' into '+a+' + '+b+' make it easier?'],ext:'If the garden gets 2 more rows, how many flowers will it have?'}}; }},
+ area:{name:'Area of a rectangle (tiles)',f:L=>{ const len=ri(6,7+2*L), wid=ri(2,2+L), bn=ri(2,4), col=pk(['blue','green','red']), bx=pk([5,6,8,10]), cut=L>=5?2:0;
+   const ar=len*wid-cut*cut;
+   const t=['A school builds a rectangular stone walkway.','It is '+len+' feet long and '+wid+' feet wide. Each square tile covers 1 square foot.'+(cut?' A '+cut+' foot by '+cut+' foot square in one corner is left open for a tree.':''),'There are '+bn+' benches near the walkway. One bench is painted '+col+'.','How many tiles are needed to cover the walkway?','Write the formula you used.'];
+   const steps=['Area = length × width = '+len+' × '+wid+' = '+len*wid+' square feet.'];
+   if(cut) steps.push('Tree square: '+cut+' × '+cut+' = '+cut*cut+' square feet. '+len*wid+' − '+cut*cut+' = '+ar+' tiles.'); else steps.push('Each tile covers 1 square foot, so '+ar+' tiles.');
+   if(L>=3){ t.push('Tiles come in boxes of '+bx+'. How many boxes must the school buy?'); steps.push(ar+' ÷ '+bx+' = '+(ar/bx).toFixed(2).replace(/\.?0+$/,'')+', so buy '+Math.ceil(ar/bx)+' boxes (round up so there are enough tiles).'); }
+   t.push('Explain each step in words. Show another way to find the answer.');
+   return {title:'The School Walkway',std:'7.G.6',ctx:'Area of rectangles, formulas'+(L>=3?', division with remainders':''),t:t.join('\n'),q:'How many tiles are needed to cover the walkway?',d:{k:'rect',l:len,w:wid,u:'ft',cut},
+    key:{ans:ar+' tiles'+(L>=3?'; '+Math.ceil(ar/bx)+' boxes':''),steps,ways:'Another way: count rows of tiles, '+wid+' rows of '+len+' tiles each.',formulas:['Area of a rectangle: A = l × w'+(cut?'; subtract the open square':'')],extra:'The '+bn+' benches and the '+col+' paint do not change the area.',discuss:['Why do we multiply length and width for area?',L>=3?'Why do we round up for the boxes instead of down?':'What would change if each tile covered 2 square feet?'],ext:'What is the perimeter of the walkway?'}}; }},
+ fraction:{name:'Multiplying fractions (cups)',f:L=>{ const den=pk([2,3,4]), num=den===2?1:ri(1,den-1), n=den*ri(2,2+L), emp=ri(1,4), p=pk([2,3,4,6]);
+   const tot=n*num/den; const fr=num+'/'+den;
+   const t=['A coach fills juice bottles for a game.','Each bottle holds '+fr+' cup of juice.','The coach fills '+n+' bottles. The table also holds '+emp+' empty bottles.','How many cups of juice are used?'];
+   const steps=[n+' × '+fr+' = '+(n*num)+'/'+den+' = '+tot+' cups of juice.'];
+   let extra='The '+emp+' empty bottles have no juice, so they are not used.';
+   if(L>=4){ t.push('The coach pours from a '+p+'-cup pitcher. How many full pitchers are needed?'); steps.push(tot+' ÷ '+p+' = '+(tot/p).toFixed(2).replace(/\.?0+$/,'')+', so '+Math.ceil(tot/p)+' pitchers (round up).'); }
+   t.push('Show your work using numbers, words or pictures. Explain why multiplication makes sense here.');
+   return {title:'Juice Bottles',std:'7.NS.2',ctx:'Fraction multiplication, unit reasoning',t:t.join('\n'),q:'How many cups of juice are used?',d:{k:'grid',r:Math.ceil(n/6),c:Math.min(n,6),e:'\u{1F9C3}',n,lab:'Each bottle = '+fr+' cup'},
+    key:{ans:tot+' cups'+(L>=4?'; '+Math.ceil(tot/p)+' pitchers':''),steps,ways:'Another way: every '+den+' bottles make '+num+' cup'+(num>1?'s':'')+'. '+n+' ÷ '+den+' = '+n/den+' groups, '+n/den+' × '+num+' = '+tot+'.',formulas:['Multiplying a whole number by a fraction','Repeated addition of '+fr],extra,discuss:['Why does multiplying by '+fr+' give a smaller number than '+n+'?','How could division also help?'],ext:'If each bottle held one more '+(1)+'/'+den+' cup, how much juice would be used?'}}; }},
+ volume:{name:'Volume (stacking boxes)',f:L=>{ const l=ri(3,3+L), w=ri(2,2+L), h=ri(2,1+Math.ceil(L/2)+1), bl=pk([1,2]), bw=1, bh=1, wt=ri(3,9);
+   const cnt=l*w*h, bv=bl*bw*bh, vol=cnt*bv;
+   const t=['A store stacks small boxes to make one big block.','Each small box is '+bl+' foot long, '+bw+' foot wide and '+bh+' foot tall.'.replace('2 foot long','2 feet long'),'The stack is '+l+' boxes long, '+w+' boxes wide and '+h+' boxes tall.','There is a sign on top that weighs '+wt+' pounds.','How many small boxes are used?','What is the total volume of the stack?','Write the formula you used.'];
+   const steps=['Boxes: '+l+' × '+w+' × '+h+' = '+cnt+' boxes (layers: '+l*w+' boxes in each layer × '+h+' layers).','One box: '+bl+' × '+bw+' × '+bh+' = '+bv+' cubic foot'+(bv>1?'s':'')+'. Total: '+cnt+' × '+bv+' = '+vol+' cubic feet.'];
+   t.push('Explain why your answer fits the picture.');
+   return {title:'Stacking Boxes',std:'7.G.6',ctx:'Volume, 3D reasoning, layered multiplication',t:t.join('\n'),q:'What is the total volume of the stack?',d:{k:'box',l,w,h},
+    key:{ans:cnt+' boxes; '+vol+' cubic feet',steps,ways:'Another way: find one layer ('+l+' × '+w+' = '+l*w+'), then add it '+h+' times.',formulas:['Volume of a rectangular prism: V = l × w × h'],extra:'The sign weighs '+wt+' pounds, but weight does not change volume.',discuss:['Why do we multiply three numbers for volume?','How does the top view help?'],ext:'If one more layer is added, what is the new volume?'}}; }},
+ rate:{name:'Unit rate (miles and gallons)',f:L=>{ const k=pk([20,24,25,30,32]), g=ri(2,3+L), M=k*ri(g+2,g+6+L), ps=ri(2,5), col=pk(['red','silver','blue']), pr=pk([3,4,5]);
+   const t=['A '+col+' car goes '+k*g+' miles on '+g+' gallons of gas.','The car carries '+ps+' passengers.','How many gallons of gas are needed to go '+M+' miles?'];
+   const steps=['Unit rate: '+k*g+' ÷ '+g+' = '+k+' miles per gallon.','Gallons: '+M+' ÷ '+k+' = '+M/k+' gallons.'];
+   if(L>=4){ t.push('Gas costs $'+pr+' a gallon. How much does the gas cost for the trip?'); steps.push(M/k+' × $'+pr+' = $'+M/k*pr+'.'); }
+   t.push('Explain your thinking. Show another way, like a table or a ratio.');
+   return {title:'Road Trip',std:'7.RP.2',ctx:'Unit rates, proportional relationships',t:t.join('\n'),q:'How many gallons of gas are needed to go '+M+' miles?',d:{k:'table',h:['Gallons','Miles'],rows:[[g,k*g],[1,k],['?',M]]},
+    key:{ans:M/k+' gallons'+(L>=4?'; $'+M/k*pr:''),steps,ways:'Another way: set up a proportion, '+g+'/'+k*g+' = x/'+M+', so x = '+M/k+'.',formulas:['Unit rate = miles ÷ gallons','Proportion: a/b = c/d'],extra:'The '+ps+' passengers and the '+col+' color do not change the gas used.',discuss:['What does "miles per gallon" mean?','Why is a unit rate helpful?'],ext:'How far can the car go on 10 gallons?'}}; }},
+ integer:{name:'Negative numbers (diving)',f:L=>{ const r=ri(2,4+L), tm=ri(3,4+L), bt=ri(10,40), up=ri(2,r*tm-1);
+   const dp=-r*tm;
+   const t=['A diver starts at the surface of the water.','The diver goes down '+r+' meters every minute for '+tm+' minutes.','The boat is '+bt+' meters away from the beach.','What is the diver\'s depth after '+tm+' minutes?'];
+   const steps=['Going down is negative: −'+r+' × '+tm+' = '+dp+' meters.'];
+   if(L>=3){ t.push('Then the diver swims up '+up+' meters. What is the new depth?'); steps.push(dp+' + '+up+' = '+(dp+up)+' meters.'); }
+   t.push('Write a number sentence and explain what the negative sign means.');
+   return {title:'Diving Down',std:'7.NS.2',ctx:'Multiplying signed numbers',t:t.join('\n'),q:'What is the diver\'s depth after '+tm+' minutes?',d:{k:'line',s:r,n:tm},
+    key:{ans:dp+' meters'+(L>=3?'; then '+(dp+up)+' meters':''),steps,ways:'Another way: count down by '+r+' each minute: '+Array.from({length:tm},(_,i)=>-r*(i+1)).join(', ')+'.',formulas:['Positive × negative = negative','Adding a positive moves up'],extra:'The boat\'s distance from the beach ('+bt+' meters) does not change the depth.',discuss:['Why is the depth a negative number?','What does 0 stand for here?'],ext:'How long would it take to reach '+(-r*(tm+3))+' meters?'}}; }},
+ percent:{name:'Percent (store sale)',f:L=>{ const P=pk([20,40,60,80,100,120]), pc=pk([10,20,25,50]), hr=ri(8,10), col=pk(['blue','red','yellow']), tx=pk([5,10]);
+   const off=P*pc/100, sale=P-off;
+   const t=['A store has a sale. A '+col+' backpack costs $'+P+'.','The sign says '+pc+'% off.','The store opens at '+hr+' a.m.','What is the sale price of the backpack?'];
+   const steps=[pc+'% of $'+P+' = '+pc/100+' × '+P+' = $'+off+' off.','$'+P+' − $'+off+' = $'+sale+' sale price.'];
+   if(L>=4){ t.push('There is also '+tx+'% sales tax on the sale price. What is the total?'); const tax=+(sale*tx/100).toFixed(2); steps.push(tx+'% of $'+sale+' = $'+tax+'. $'+sale+' + $'+tax+' = $'+(sale+tax).toFixed(2)+'.'); }
+   t.push('Show two ways to find the answer.');
+   return {title:'Store Sale',std:'7.RP.3',ctx:'Percent discount'+(L>=4?' and tax':''),t:t.join('\n'),q:'What is the sale price of the backpack?',d:{k:'tag',p:P,pc},
+    key:{ans:'$'+sale+(L>=4?' before tax; $'+(sale+ +(sale*tx/100).toFixed(2)).toFixed(2)+' with tax':''),steps,ways:'Another way: pay '+(100-pc)+'% of the price, '+(100-pc)/100+' × '+P+' = $'+sale+'.',formulas:['Percent = part ÷ whole × 100','Discount = price × percent'],extra:'The time the store opens and the backpack\'s color do not change the price.',discuss:['Why does '+(100-pc)+'% of the price give the same answer?','Is the answer reasonable? How do you know?'],ext:'What would the price be with '+(pc===50?25:50)+'% off?'}}; }}
+};
+const POW_ORDER=['groups','garden','area','fraction','volume','rate','integer','percent'];
+function powDiagram(d){
+  if(!d||typeof d!=='object') return '';
+  const ns='<svg xmlns="http://www.w3.org/2000/svg" ';
+  if(d.k==='grid'){ const r=Math.min(+d.r||1,12), c=Math.min(+d.c||1,12); let n=d.n?Math.min(+d.n,144):r*c, h='';
+    for(let i=0;i<r;i++){ let row=''; for(let j=0;j<c&&n>0;j++,n--) row+=esc(String(d.e||'■')); h+='<div>'+row+'</div>'; }
+    return '<div class="pdiag"><div class="pgridem">'+h+'</div>'+(d.lab?'<div class="small">'+esc(String(d.lab))+'</div>':'')+'</div>'; }
+  if(d.k==='rect'){ const l=+d.l, w=+d.w, s=Math.min(260/l,120/w), W=l*s, H=w*s, c=(+d.cut||0)*s;
+    return '<div class="pdiag">'+ns+'viewBox="0 0 '+(W+70)+' '+(H+40)+'" width="'+(W+70)+'" height="'+(H+40)+'" role="img" aria-label="Rectangle '+l+' by '+w+'"><rect x="10" y="10" width="'+W+'" height="'+H+'" fill="#e9e3f7" stroke="#2b1a45" stroke-width="2"/>'+(c?'<rect x="'+(10+W-c)+'" y="10" width="'+c+'" height="'+c+'" fill="#fff" stroke="#2b1a45" stroke-dasharray="4 3"/>':'')+'<text x="'+(10+W/2)+'" y="'+(H+30)+'" text-anchor="middle" font-size="14">Length = '+l+' '+esc(String(d.u||''))+'</text><text x="'+(W+16)+'" y="'+(10+H/2)+'" font-size="14">'+w+' '+esc(String(d.u||''))+'</text></svg></div>'; }
+  if(d.k==='box'){ const l=Math.min(+d.l,10), w=Math.min(+d.w,10); let h=''; for(let i=0;i<w;i++) h+='<div>'+'■ '.repeat(l)+'</div>';
+    return '<div class="pdiag"><div class="small">Top view:</div><div class="pgridem">'+h+'</div><div class="small">Height: '+(+d.h)+' layers</div></div>'; }
+  if(d.k==='line'){ const s=+d.s, n=Math.min(+d.n,10), H=30+n*24; let t='<line x1="60" y1="16" x2="60" y2="'+(H)+'" stroke="#2b1a45" stroke-width="2"/>';
+    for(let i=0;i<=n;i++){ const y=16+i*24; t+='<line x1="54" y1="'+y+'" x2="66" y2="'+y+'" stroke="#2b1a45"/><text x="74" y="'+(y+5)+'" font-size="13">'+(i===0?'0 m (surface)':'')+'</text>'; }
+    return '<div class="pdiag">'+ns+'viewBox="0 0 200 '+(H+10)+'" width="200" height="'+(H+10)+'" role="img" aria-label="Depth line"><rect x="0" y="0" width="200" height="16" fill="#cdeefc"/>'+t+'<text x="10" y="'+(H+6)+'" font-size="12">↓ down</text></svg></div>'; }
+  if(d.k==='table') return '<div class="pdiag"><table class="ptab"><tr>'+d.h.map(x=>'<th>'+esc(String(x))+'</th>').join('')+'</tr>'+d.rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(String(x))+'</td>').join('')+'</tr>').join('')+'</table></div>';
+  if(d.k==='tag') return '<div class="pdiag"><div class="ptag">\u{1F392} $'+(+d.p)+'<br><b>'+(+d.pc)+'% OFF</b></div></div>';
+  return '';
+}
+function powCur(){ return STORY.t?{title:STORY.title||'Problem of the Week',std:STORY.std||'',ctx:STORY.ctx||'',t:STORY.t,d:STORY.d}:POW_SAMPLE; }
+function powHTML(){
+  const L=S.news.lab, b=k=>'news.lab.'+k, P=powCur();
+  const ta=(k,ph,r)=>'<textarea rows="'+(r||2)+'" maxlength="1200" data-bind="'+b(k)+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'></textarea>';
+  const card=(h,inner,tg,cub)=>'<section class="card"><h3>'+h+(tg?' '+tags(tg):'')+(cub?' <span class="cubetag">'+cub+'</span>':'')+'</h3>'+inner+'</section>';
+  let pickr='';
+  if(STORY.list&&STORY.list.length>1) pickr='<section class="card"><h3>Pick a problem</h3><div class="ngrid" style="--c:'+STORY.list.length+'">'+STORY.list.map((x,i)=>'<button type="button" class="nbtn" data-pp="'+i+'" aria-pressed="'+(STORY.pi===i)+'"><span class="em" aria-hidden="true">'+(i+1)+'</span><span class="nl">'+esc(x.title)+'</span><small>'+(i===0?'easiest':i===STORY.list.length-1?'hardest':'')+'</small></button>').join('')+'</div><p class="small">Your teacher may ask you to do two. Send one, then press <b>Start the next problem</b>.</p></section>';
+  let i=0; const scen=labWords().map(line=>'<p>'+line.map(w=>{ const k=i++, m=L.mk[k]; return '<span class="lw'+(m?' m'+m:'')+'" data-w="'+k+'">'+esc(w)+'</span>'; }).join(' ')+'</p>').join('');
+  return pickr+card('\u{1F9CA} '+esc(P.title)+(P.std?' <span class="small">Standard '+esc(P.std)+'</span>':''),(P.ctx?'<p class="small">'+esc(P.ctx)+'</p>':'')+'<p class="small">Pick a CUBES tool, then tap words in the problem. Tap again to take the mark off.'+(STORY.t?'':' <b>This is an example problem.</b>')+'</p>'+
+    '<div class="cubesbar">'+CUBES.map(c=>'<button type="button" class="cubebtn cb'+c[0]+'" data-mode="'+c[0]+'" aria-pressed="'+(LABMODE===c[0])+'"><b>'+c[1]+'</b> '+c[2]+'<small>'+(c[0]==='c'?'the numbers (standard and word form)':c[0]==='b'?'the key words (operations)':c[3])+'</small></button>').join('')+'<button type="button" class="btn" id="cubeClear">Clear marks</button></div>'+
+    '<div class="powscen"><div class="scen" id="scen">'+scen+'</div>'+powDiagram(P.d)+'</div><div class="small" id="labMarks"></div>'+
+    '<details class="starters"><summary><b>Key words by operation</b></summary>'+POW_WORDS.map(w=>'<p><span class="kw kw'+w[0]+'">'+w[1]+'</span> '+esc(w[2])+'</p>').join('')+'</details>')+
+   card('Understand the problem','<p class="small">In your own words: what are you asked to find? What do you know? What do you need to find out?</p>'+ta('und','We are trying to find ... We know ...'),'q','U')+
+   card('Process and plan','<p class="small">What operation(s) will you use? (pick any)</p><div class="ngrid" style="--c:4">'+POW_OPS.map(o=>'<button type="button" class="nbtn" data-op="'+o[1]+'" aria-pressed="'+L.ops.includes(o[1])+'"><span class="em powop" aria-hidden="true">'+o[0]+'</span><span class="nl">'+o[1]+'</span></button>').join('')+'</div>'+
+    '<label class="ndetail">My plan: what steps will I take? What information is not needed? '+tags('e')+ta('proc','First I will ... Then I will ... I will not use ... because ...',3)+'</label>','e','B E')+
+   card('Solve, show and check','<label class="ndetail">Show your work: number sentences, formulas, steps '+tags('e')+ta('ns','',5)+'</label>'+
+    '<label class="ndetail">Show another way (or check by working backward) '+tags('e')+ta('chk','',3)+'</label>'+
+    chkGrid(['Did I answer the underlined question?','Are my units labeled?','Is my answer reasonable?','Did I check it a second way?'],'lc',L.sc),'e','S')+
+   card('Sentence frames for written justification','<details class="starters"><summary><b>Open the frames</b></summary><div class="powframes">'+POW_FRAMES.map(f=>'<div><b>'+f[0]+'</b><ul>'+f[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('')+'</div></details><p class="small">Then write your answer below: <span class="ctag c">Claim</span> your answer in a complete QEA sentence (put the question in your answer), <span class="ctag e">Evidence</span> your numbers and work, <span class="ctag r">Reasoning</span> why it works and why you left out the extra information, <span class="ctag t">Evaluation</span> how you know it is correct.</p>','cer')+
+   card('Learning, understanding and reflection','<label class="ndetail">Why did you work on this problem? What did you learn? What math did you use?'+ta('ext','',3)+'</label><p class="small">Rate your understanding</p><div class="ngrid" style="--c:5">'+[1,2,3,4,5].map(k=>{ const t=k+(k>1?' stars':' star'); return '<button type="button" class="nbtn" data-lstar="'+t+'" aria-pressed="'+(L.stars===t)+'"><span class="em" aria-hidden="true">⭐</span><span class="nl">'+t+'</span></button>'; }).join('')+'</div>','t');
+}
+function powText(){ const L=S.news.lab, v=x=>x.trim(), P=powCur();
+  return ['Problem: '+P.title+(P.std?' ('+P.std+')':''), ...CUBES.map(c=>{ const a=labMarked(c[0]); return a.length?CUBES_NAME[c[0]]+': '+a.join(', '):''; }), v(L.und)?'Understand: '+v(L.und):'', L.ops.length?'Operations: '+L.ops.join(', '):'', v(L.proc)?'Plan: '+v(L.proc):''].filter(Boolean).join(' | '); }
+function powDetails(){ const L=S.news.lab, v=x=>x.trim();
+  return [v(L.ns)?'Work: '+v(L.ns).replace(/\n+/g,' / '):'', v(L.chk)?'Another way: '+v(L.chk).replace(/\n+/g,' / '):'', L.sc.length?'Solve-and-check boxes: '+L.sc.length+' of 4':'', v(L.ext)?'Reflection: '+v(L.ext):'', L.stars?'Understanding: '+L.stars:''].filter(Boolean).join(' | '); }
+function bindPow(){
+  const L=S.news.lab;
+  $$('#newsView [data-op]').forEach(x=>x.onclick=()=>{ const v=x.dataset.op; L.ops=L.ops.includes(v)?L.ops.filter(y=>y!==v):[...L.ops,v]; x.setAttribute('aria-pressed',String(L.ops.includes(v))); S.sent=false; update(); });
+  $$('#newsView [data-pp]').forEach(x=>x.onclick=()=>{ const i=+x.dataset.pp; const go=()=>{ powUse(i); S.news.lab=newsFresh().lab; render(); }; if(S.tell.trim()&&!S.sent&&STORY.pi!==i) confirmDlg('Switch problems? What you wrote for this problem will be cleared. Send it first if you are done.',go,false,'Yes, switch'); else go(); });
+  const mk=$('#powMake'); if(!mk) return;
+  $('#powType').innerHTML='<option value="mix">Make 5, easy to harder (mixed)</option>'+POW_ORDER.map(k=>'<option value="'+k+'">'+esc(POW_T[k].name)+'</option>').join('');
+  mk.onclick=()=>{ const ty=$('#powType').value, lv=+$('#powLevel').value;
+    POWSET=ty==='mix'?POW_ORDER.slice().sort(()=>Math.random()-.5).slice(0,5).map((k,i)=>POW_T[k].f(i+1)):[1,2,3,4,5].map(i=>POW_T[ty].f(ty==='mix'?i:Math.min(5,Math.max(1,lv+(i-3)))));
+    if(ty!=='mix') POWSET=[POW_T[ty].f(lv)];
+    powShowSet(); };
+}
+let POWSET=[];
+function powShowSet(){ const o=$('#powOut'); if(!o) return;
+  o.innerHTML=POWSET.map((p,i)=>'<div class="powprev"><b>'+(i+1)+'. '+esc(p.title)+'</b> <span class="small">'+esc(p.std)+' · '+esc(p.ctx)+'</span><div class="qzread">'+esc(p.t).replace(/\n/g,'<br>')+'</div>'+powDiagram(p.d)+'<details><summary>Answer key</summary>'+powKeyHTML(p)+'</details></div>').join('')+
+   (POWSET.length?'<div class="row"><button class="btn primary" type="button" id="powUseBtn">Use '+(POWSET.length>1?'these':'this')+' in the student link</button><button class="btn" type="button" id="powPrintP">Print problems (blank pages)</button><button class="btn" type="button" id="powPrintK">Print answer key</button><button class="btn" type="button" id="powAgain">Make new numbers</button></div>':'');
+  if(!POWSET.length) return;
+  $('#powUseBtn').onclick=()=>{ STORY.list=POWSET.map(p=>({title:p.title,std:p.std,ctx:p.ctx,t:p.t,q:p.q,d:p.d})); powUse(0); CUR.artPacked=''; S.news.lab=newsFresh().lab; const y=window.scrollY; render(); window.scrollTo(0,y); const m=$('#newsMsg'); m.hidden=false; m.className='msg ok small'; m.textContent='Ready. Copy the student link (For teachers) and the problem'+(STORY.list.length>1?'s go':' goes')+' with it.'; };
+  $('#powPrintP').onclick=()=>{ $('#printView').classList.toggle('bw',$('#printBW').checked); POSTER='packet'; try{window.print();}catch(e){} POSTER=false; };
+  $('#powPrintK').onclick=()=>{ POSTER='key'; try{window.print();}catch(e){} POSTER=false; };
+  $('#powAgain').onclick=()=>$('#powMake').click();
+}
+function powUse(i){ const p=STORY.list[i]; STORY.pi=i; STORY.title=p.title; STORY.std=p.std; STORY.ctx=p.ctx; STORY.t=p.t; STORY.q=p.q; STORY.d=p.d; }
+function powKeyHTML(p){ const k=p.key; return '<p><b>Answer:</b> '+esc(k.ans)+'</p><ol>'+k.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><p><b>Another way:</b> '+esc(k.ways)+'</p><p><b>Formulas and operations:</b> '+esc(k.formulas.join('; '))+'</p><p><b>Extra information:</b> '+esc(k.extra)+'</p><p><b>Discuss:</b> '+esc(k.discuss.join(' '))+'</p><p><b>Extension:</b> '+esc(k.ext)+'</p>'; }
+function powMakerHTML(){ if(LOCK) return '';
+  return '<details class="card"><summary><b>\u{1F9EE} Problem maker (teachers; rules, no AI)</b> <span class="small">Makes Problem of the Week problems with extra information mixed in, a picture, and an answer key.</span></summary>'+
+   '<div class="row"><label>Kind <select id="powType"></select></label><label>Level <select id="powLevel"><option value="1">1 easiest</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5 hardest</option></select></label><button class="btn primary" type="button" id="powMake">Make problems</button></div>'+
+   '<p class="small">Reading level is kept simple (short sentences). Each problem has at least one extra detail that does not change the answer. The extra detail is named only in the answer key. Level is ignored for "Make 5", which goes from level 1 to 5.</p><div id="powOut"></div></details>';
+}
+function powPacketHTML(){ return POWSET.map((p,i)=>'<div class="pkpage"><h1>Problem '+(i+1)+': '+esc(p.title)+'</h1><div class="pby">Name: ____________________ &nbsp; Date: __________ &nbsp; Standard: '+esc(p.std)+' &nbsp; Context: '+esc(p.ctx)+'</div><div class="pcubes"><b>C</b> Circle the numbers <b>U</b> Underline the question <b>B</b> Box the key words <b>E</b> Evaluate and eliminate <b>S</b> Solve and check</div><div class="pb pn pkprob"><p>'+esc(p.t).replace(/\n/g,'<br>')+'</p>'+powDiagram(p.d)+'</div>'+
+  [['q','UNDERSTAND THE PROBLEM','In your own words: what are you asked to find? What do you know?',.7],['n','PROCESS AND PLAN: + − × ÷ (circle)','What steps will you take? What information is not needed?',.7],['e','SOLVE, SHOW AND CHECK','Number sentences, formulas, a picture. Show another way.',1.5],['c','CLAIM: ANSWER IN A COMPLETE QEA SENTENCE','Put the question in your answer.',.6],['r','REASONING: WHY IT WORKS','Why does your answer make sense? Why did you leave out the extra information?',.7],['t','REFLECTION','What did you learn? What math did you use? Rate your understanding: ☆ ☆ ☆ ☆ ☆',.5]].map(x=>'<div class="pb p'+(x[0]==='q'?'q':x[0])+' pblank" style="min-height:'+x[3]+'in"><b>'+x[1]+'</b><div class="phint">'+esc(x[2])+'</div></div>').join('')+'</div>').join(''); }
+function powKeyPrintHTML(){ return '<h1>Answer key</h1>'+POWSET.map((p,i)=>'<div class="pb pn pkey"><b>PROBLEM '+(i+1)+': '+esc(p.title.toUpperCase())+' ('+esc(p.std)+')</b><p style="font-size:11pt">'+esc(p.t).replace(/\n/g,' ')+'</p><div style="font-size:11pt">'+powKeyHTML(p)+'</div></div>').join(''); }
+
+const LAB_SAMPLE='After rain, a puddle forms on the playground. The next day, it is smaller.\nOn Monday morning, the puddle is 12 cups of water.\nBy afternoon, 4 cups are gone.\nThe air temperature is 70\u00B0F.\nAt night, another 3 cups disappear.\nThe playground is 10 meters long.\nHow much water is left the next morning? What process caused the water to disappear? Explain how energy from the Sun helps this happen.';
+const CUBES=[['c','C','Circle','the numbers (and units)'],['u','U','Underline','the question'],['b','B','Box','the key words'],['e','E','Evaluate','cross out extra facts']];
+const CUBES_NAME={c:'Circled',u:'Underlined',b:'Boxed',e:'Eliminated'};
+let LABMODE='c';
+function labWords(){ return (STORY.t||(CUR.org==='pow'?POW_SAMPLE.t:LAB_SAMPLE)).split('\n').map(l=>l.split(/\s+/).filter(Boolean)); }
+function labMarked(m){ const L=S.news.lab, out=[]; let i=0, run=[]; labWords().forEach(line=>{ line.forEach(w=>{ if(L.mk[i]===m) run.push(w); else if(run.length){ out.push(run.join(' ')); run=[]; } i++; }); if(run.length){ out.push(run.join(' ')); run=[]; } }); return out; }
+function labText(){ const L=S.news.lab, n=S.news, v=x=>x.trim();
+  return [n.headline.trim()?'Lab: '+n.headline.trim():'', v(L.purpose)?'Purpose: '+v(L.purpose):'', ...CUBES.map(c=>{ const a=labMarked(c[0]); return a.length?CUBES_NAME[c[0]]+': '+a.join(', '):''; }), v(L.elim)?'Eliminated because: '+v(L.elim):'',
+   v(L.q)?'Question: '+v(L.q):'', v(L.bg)?'Background: '+v(L.bg):'', (v(L.hif)||v(L.hthen)||v(L.hbec))?'Hypothesis: '+[['If ',L.hif],['then ',L.hthen],['because ',L.hbec]].filter(x=>v(x[1])).map(x=>x[0]+v(x[1])).join(', '):'',
+   v(L.iv)?'Independent: '+v(L.iv):'', v(L.dv)?'Dependent: '+v(L.dv):'', v(L.cv)?'Controlled: '+v(L.cv):'', v(L.mat)?'Materials: '+v(L.mat):'', v(L.safe)?'Safety: '+v(L.safe):'', v(L.proc)?'Procedure: '+v(L.proc).replace(/\n+/g,' / '):''].filter(Boolean).join(' | '); }
+function labDetails(){ const L=S.news.lab, v=x=>x.trim();
+  const rows=L.data.filter(r=>v(r.t)||v(r.m)||v(r.o)||v(r.n)).map(r=>[r.t,r.m,r.o,r.n].map(v).filter(Boolean).join(', '));
+  return [rows.length?'Data: '+rows.join(' / '):'', v(L.ns)?'Solved: '+v(L.ns):'', v(L.chk)?'Check: '+v(L.chk):'', v(L.pat)?'Pattern: '+v(L.pat):'', v(L.ign)?'Ignored: '+v(L.ign):'', L.sc.length?'Solve-and-check boxes: '+L.sc.length+' of 4':'', v(L.ext)?'Reflection: '+v(L.ext):'', L.stars?'Understanding: '+L.stars:''].filter(Boolean).join(' | '); }
+function labHTML(){
+  const L=S.news.lab, b=k=>'news.lab.'+k;
+  const ta=(k,ph,r)=>'<textarea rows="'+(r||2)+'" maxlength="800" data-bind="'+b(k)+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'></textarea>';
+  const inp=(k,ph)=>'<input maxlength="200" data-bind="'+b(k)+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'>';
+  const card=(h,inner,tg,cub)=>'<section class="card"><h3>'+h+(tg?' '+tags(tg):'')+(cub?' <span class="cubetag">'+cub+'</span>':'')+'</h3>'+inner+'</section>';
+  let i=0; const scen=labWords().map(line=>'<p>'+line.map(w=>{ const k=i++, m=L.mk[k]; return '<span class="lw'+(m?' m'+m:'')+'" data-w="'+k+'">'+esc(w)+'</span>'; }).join(' ')+'</p>').join('');
+  return '<section class="card"><label class="ndetail">Purpose: what are you trying to figure out?'+inp('purpose','To figure out...')+'</label></section>'+
+   card('\u{1F9CA} CUBES: read the scenario like a scientist','<p class="small">Pick a tool, then tap words in the scenario. Tap again to take the mark off.'+(STORY.t?'':' <b>This is an example scenario.</b> Your teacher can share a different one.')+'</p>'+
+    '<div class="cubesbar">'+CUBES.map(c=>'<button type="button" class="cubebtn cb'+c[0]+'" data-mode="'+c[0]+'" aria-pressed="'+(LABMODE===c[0])+'"><b>'+c[1]+'</b> '+c[2]+'<small>'+c[3]+'</small></button>').join('')+'<button type="button" class="btn" id="cubeClear">Clear marks</button></div>'+
+    '<div class="scen" id="scen">'+scen+'</div><div class="small" id="labMarks"></div>'+
+    '<label class="ndetail"><b>E</b> Information I eliminated, and why '+tags('r')+ta('elim','The ___ does not matter because...')+'</label>'+
+    '<p class="small"><b>S</b> Solve and check is part 6.</p>')+
+   card('1. Ask a testable question','<p class="small">Write the question your investigation answers. Use the words you underlined.</p>'+ta('q','How much... and why...?'),'q','U')+
+   card('2. Background research','<p class="small">What do you already know? What would a new reader need to know? Use 1 or 2 sources if you have them.</p>'+ta('bg','','3'),'e','B')+
+   card('3. Hypothesis','<div class="advpairs"><b>If</b>'+inp('hif','what you change (independent variable)')+'<b>then</b>'+inp('hthen','what you measure (dependent variable)')+'<b>because</b>'+inp('hbec','the science idea')+'</div>','r','B')+
+   card('4. Design the experiment','<div class="advpairs"><b>Independent variable (what you change)</b>'+inp('iv')+'<b>Dependent variable (what you measure)</b>'+inp('dv')+'<b>Controlled variables (what stays the same)</b>'+inp('cv')+'<b>Materials</b>'+inp('mat','List every item')+'<b>Safety</b>'+inp('safe','Goggles? Gloves? Wet floor?')+'</div>'+
+    '<label class="ndetail">Procedure: numbered steps another student could follow '+tags('e')+ta('proc','1. Circle the numbers and units.\n2. ...\n3. ...',5)+'</label>','e','C E')+
+   card('5. Data and observations','<p class="small">Record measurements and observations. Include units. Use the numbers you circled.</p><div class="labtable" role="table"><b>Trial or time</b><b>Measurement (with units)</b><b>Observation</b><b>Notes</b>'+
+    L.data.map((r,j)=>['t','m','o','n'].map(c=>'<input maxlength="120" aria-label="Row '+(j+1)+' '+c+'" data-bind="'+b('data.'+j+'.'+c)+'">').join('')).join('')+'</div>','e','C')+
+   card('6. Results: solve and check','<div class="advpairs"><b>Number sentence or formula</b>'+inp('ns','Example: 12 - 4 - 3 = 5 cups')+'<b>Check it a second way</b>'+inp('chk','Example: 5 + 3 + 4 = 12')+'<b>Pattern I see</b>'+inp('pat')+'<b>What I ignored, and why</b>'+inp('ign')+'</div>'+
+    chkGrid(['Did I answer the underlined question?','Are my units labeled?','Is my answer reasonable?','Did I check it a second way?'],'lc',L.sc),'e','S')+
+   card('7. Set up your CER','<p class="small">These two join your paragraph after your Claim. Then write your Claim, data Evidence, data Reasoning and concluding sentence below.</p>'+
+    '<label class="ndetail">Evidence setup: the science idea and the plan you chose '+tags('e')+ta('es','Evaporation happens when... I planned to...',3)+'</label>'+
+    '<label class="ndetail">Reasoning setup: why that idea fits here, and how you got started '+tags('r')+ta('rs','This idea fits because... I started by...',3)+'</label>'+
+    '<details class="starters"><summary><b>Sentence starters (pick your level)</b></summary><p><b>Starting:</b> I think ___ because ___. The data shows ___. This means ___.</p><p><b>Building:</b> My claim is that ___. Based on ___ (science idea or formula), the evidence shows ___. This proves that ___.</p><p><b>Advanced:</b> I conclude that ___. Although the scenario mentions ___, it is not needed because ___. The data specifically shows ___, which supports my claim.</p></details>','cer')+
+   card('Reflect','<label class="ndetail">What did you learn? What science or math did you use? Which CUBES step helped you most?'+ta('ext','',3)+'</label><p class="small">Rate your understanding</p><div class="ngrid" style="--c:5">'+[1,2,3,4,5].map(k=>{ const t=k+(k>1?' stars':' star'); return '<button type="button" class="nbtn" data-lstar="'+t+'" aria-pressed="'+(L.stars===t)+'"><span class="em" aria-hidden="true">\u2B50</span><span class="nl">'+t+'</span></button>'; }).join('')+'</div>','t');
+}
+function labShowMarks(){ const el=$('#labMarks'); if(!el) return; const t=CUBES.map(c=>{ const a=labMarked(c[0]); return a.length?'<span class="cm m'+c[0]+'">'+CUBES_NAME[c[0]]+':</span> '+esc(a.join(', ')):''; }).filter(Boolean); el.innerHTML=t.length?t.join(' &nbsp; '):'No marks yet.'; }
+function bindLab(){
+  const L=S.news.lab;
+  $$('#newsView .cubebtn').forEach(x=>x.onclick=()=>{ LABMODE=x.dataset.mode; $$('#newsView .cubebtn').forEach(y=>y.setAttribute('aria-pressed',String(y===x))); });
+  $$('#scen .lw').forEach(w=>w.onclick=()=>{ const k=w.dataset.w; if(L.mk[k]===LABMODE) delete L.mk[k]; else L.mk[k]=LABMODE; w.className='lw'+(L.mk[k]?' m'+L.mk[k]:''); labShowMarks(); S.sent=false; update(); });
+  $('#cubeClear').onclick=()=>{ L.mk={}; $$('#scen .lw').forEach(w=>w.className='lw'); labShowMarks(); update(); };
+  chkBind('lc',()=>L.sc,v=>{L.sc=v;});
+  $$('#newsView [data-lstar]').forEach(x=>x.onclick=()=>{ L.stars=L.stars===x.dataset.lstar?'':x.dataset.lstar; $$('#newsView [data-lstar]').forEach(y=>y.setAttribute('aria-pressed',String(L.stars===y.dataset.lstar))); S.sent=false; update(); });
+  labShowMarks();
+}
+function chkGrid(items,attr,arr){ return '<div class="ngrid chkgrid" style="--c:'+(items.length>4?3:items.length)+'">'+items.map(t=>'<button type="button" class="nbtn chk" data-'+attr+'="'+esc(t)+'" aria-pressed="'+arr.includes(t)+'"><span class="em" aria-hidden="true"><span class="on">\u2705</span><span class="off">\u2B1C</span></span><span class="nl">'+esc(t)+'</span></button>').join('')+'</div>'; }
+function chkBind(attr,get,set){ $$('#newsView [data-'+attr+']').forEach(x=>x.onclick=()=>{ const t=x.dataset[attr], a=get(), on=!a.includes(t); set(on?[...a,t]:a.filter(y=>y!==t)); x.setAttribute('aria-pressed',String(on)); S.sent=false; update(); }); }
+function paraSegs(){ if(CUR.kind!=='news') return [['c',S.tell],['e',S.find],['r',S.show]]; const L=CUR.org==='lab'?S.news.lab:null;
+  return L?[['c',S.tell],['e',L.es],['r',L.rs],['e',S.find],['r',S.show],['t',S.evaluate]]:[['c',S.tell],['e',S.find],['r',S.show],['t',S.evaluate]]; }
 const NEWS_PHRASE={where:{'My community':'in my community',Local:'in California',National:'in the United States',International:'in another part of the world',Online:'online',Extraterrestrial:'in space'},when:{Past:'in the past',Present:'recently',Ongoing:'and is still going on',Future:'in the future'}};
-function newsFresh(){ const n={headline:''}; NEWS.forEach(g=>{ n[g.k]=[]; n['d'+g.k]=''; });
-  n.adv={cdv:[],cdvWhy:'',facts:['','','','',''],words:[{w:'',m:''},{w:'',m:''},{w:'',m:''}],soap:{s:'',o:'',a:'',p:'',s2:'',t:''},epl:[],eplWhere:'',persp:'',side:[],sideWhy:'',qs:[{q:'',a:''},{q:'',a:''},{q:'',a:''}],still:'',takeaway:'',adj:'',stars:[],highlight:'',place:'',placeFact:'',info:[],infoWhat:'',missing:'',conn:[],connWhy:'',headline2:'',trivia:'',pun:'',people:['','',''],health:'',steam:'',feelgood:'',best:'',sketched:false};
+function newsFresh(){ const n={headline:''}; [...NEWS,...TEXTG,...CARPG].forEach(g=>{ n[g.k]=[]; n['d'+g.k]=''; });
+  n.adv={cdv:[],cdvWhy:'',facts:['','','','',''],words:[{w:'',m:''},{w:'',m:''},{w:'',m:''}],soap:{s:'',o:'',a:'',p:'',s2:'',t:''},epl:[],eplWhere:'',persp:'',side:[],sideWhy:'',qs:[{q:'',a:''},{q:'',a:''},{q:'',a:''}],still:'',takeaway:'',adj:'',stars:[],highlight:'',place:'',placeFact:'',info:[],infoWhat:'',missing:'',conn:[],connWhy:'',headline2:'',trivia:'',pun:'',people:['','',''],health:'',steam:'',feelgood:'',best:'',sketched:false,fig:[],figEx:'',quote:'',quotePage:'',quoteWhy:'',sw:{s:'',w:'',b:'',so:'',t:''},plot:{e:'',r:'',c:'',f:'',res:''},predict:'',tc:[],tcWhy:'',struct:[],structWhy:''};
+  n.carp={ent:[0,1,2,3].map(()=>({sum:'',quote:'',page:'',type:'',resp:''})),books:[],qc:[]};
+  n.lab={purpose:'',mk:{},elim:'',q:'',bg:'',hif:'',hthen:'',hbec:'',iv:'',dv:'',cv:'',mat:'',safe:'',proc:'',data:[0,1,2,3,4].map(()=>({t:'',m:'',o:'',n:''})),und:'',ops:[],ns:'',chk:'',pat:'',ign:'',sc:[],es:'',rs:'',ext:'',stars:''};
   return n; }
 function newsJoin(a){ return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
-const NEWS_LBL={src:'Watched',who:'Who',what:'What',where:'Where',cont:'Continent',when:'When',why:'Why',feel:'Impact'};
-function newsText(){ const n=S.news; return [n.headline.trim()?'Story: '+n.headline.trim():'',...NEWS.map(g=>n[g.k].length?NEWS_LBL[g.k]+': '+n[g.k].join(', '):'')].filter(Boolean).join(' | '); }
-function newsDetails(){ const n=S.news; return NEWS.map(g=>n['d'+g.k].trim()?NEWS_LBL[g.k]+': '+n['d'+g.k].trim():'').filter(Boolean).join(' | '); }
+function newsText(){ if(CUR.org==='pow') return powText(); if(CUR.org==='lab') return labText(); if(CUR.org==='carp') return carpText(); const n=S.news, o=O(); return [n.headline.trim()?o.Noun+': '+n.headline.trim():'',...o.g().map(g=>n[g.k].length?o.lbl[g.k]+': '+n[g.k].join(', '):'')].filter(Boolean).join(' | '); }
+function newsDetails(){ if(CUR.org==='pow') return powDetails(); if(CUR.org==='lab') return labDetails(); if(CUR.org==='carp') return carpDetails(); const n=S.news, o=O(); return o.g().map(g=>n['d'+g.k].trim()?o.lbl[g.k]+': '+n['d'+g.k].trim():'').filter(Boolean).join(' | '); }
 function newsNext(){
-  const go=()=>{ const n=S.story+1, src=S.news.src.slice(), dsrc=S.news.dsrc; S=freshState(false); SKETCH=''; S.support=$('#support').value; S.story=n; S.news.src=src; S.news.dsrc=dsrc; render(); const m=$('#newsMsg'); m.hidden=false; m.className='msg ok small'; m.textContent='Story '+n+'. What you watched is still picked. Fill in the rest for this story.'; window.scrollTo({top:0,behavior:'smooth'}); };
-  const has=S.tell.trim()||S.find.trim()||S.show.trim()||S.evaluate.trim()||NEWS.some(g=>g.k!=='src'&&S.news[g.k].length);
-  if(has&&!S.sent) confirmDlg('Start story '+(S.story+1)+'? This story is not sent yet. Press Keep working, then TURN IN / SUBMIT (or Copy my work) first, or it will be cleared.',go,false,'Yes, start the next story'); else go();
+  const go=()=>{ const n=S.story+1, src=S.news.src.slice(), dsrc=S.news.dsrc; S=freshState(false); SKETCH=''; S.support=$('#support').value; S.story=n; S.news.src=src; S.news.dsrc=dsrc; render(); const m=$('#newsMsg'); m.hidden=false; m.className='msg ok small'; m.textContent=O().Noun+' '+n+'. Your first pick is still there. Fill in the rest for this '+O().noun+'.'; window.scrollTo({top:0,behavior:'smooth'}); };
+  const has=S.tell.trim()||S.find.trim()||S.show.trim()||S.evaluate.trim()||O().g().some(g=>g.k!=='src'&&S.news[g.k].length);
+  if(has&&!S.sent) confirmDlg('Start '+O().noun+' '+(S.story+1)+'? This '+O().noun+' is not sent yet. Press Keep working, then TURN IN / SUBMIT (or Copy my work) first, or it will be cleared.',go,false,'Yes, start the next '+O().noun); else go();
 }
 function fitNews(){
   const over=b=>b.scrollWidth>b.clientWidth+1||[...b.children].some(c=>c.scrollWidth>c.clientWidth+1);
@@ -1416,8 +1781,17 @@ addEventListener('resize',()=>{ if(!$('#newsView').hidden) fitNews(); });
 /* ---------- Go deeper (advanced): parts the teacher picks for the student link ---------- */
 const CDV=[['\u{2764}\u{FE0F}','Life','safety, health'],['\u{1F5FD}','Liberty','free speech, beliefs'],['\u{1F308}','Pursuit of Happiness','goals, chances'],['\u{1F91D}','Common Good','helping everyone'],['\u{2696}\u{FE0F}','Justice','fair under the law'],['\u{1F7F0}','Equality','same rights for all'],
  ['\u{1F30E}','Diversity','differences are a strength'],['\u{1F50E}','Truth','honest government'],['\u{1F5F3}\u{FE0F}','Popular Sovereignty','power from the people'],['\u{1F4DC}','Rule of Law','no one is above it'],['\u{1F1FA}\u{1F1F8}','Patriotism','love of country'],['\u{270F}\u{FE0F}','Other','explain below']];
-const ADV_PARTS=[['cdv','\u{1F5FD} Core Democratic Values (CDV)'],['map','\u{1F5FA}\u{FE0F} Map it out'],['info','\u{1F4CA} What kind of evidence?'],['facts','\u{1F4DD} 5 facts I learned'],['words','\u{1F4A1} Vocabulary'],['soap','\u{1F9FC} SOAPSTONE'],['epl','\u{1F3A4} Ethos, Pathos, Logos'],['persp','\u{1F465} Another perspective'],['connect','\u{1F517} Finding connections'],['side','\u{1F44D} Agree or disagree?'],['qs','\u{2753} Quiz and discussion questions'],['headline','\u{1F4F0} Make a headline'],['takeaway','\u{2B50} Takeaway and rating'],['trivia','\u{23F1}\u{FE0F} Trivia and puns'],['week','\u{1F4C5} Week in review'],['sketch','\u{1F3A8} Illustrate it']];
-let ADV=new Set(), SKETCH='';
+const ADV_PARTS=[['cdv','\u{1F5FD} Core Democratic Values (CDV)'],['map','\u{1F5FA}\u{FE0F} Map it out'],['info','\u{1F4CA} What kind of evidence?'],['facts','\u{1F4DD} 5 facts I learned'],['words','\u{1F4A1} Vocabulary'],['soap','\u{1F9FC} SOAPSTONE'],['epl','\u{1F3A4} Ethos, Pathos, Logos'],['persp','\u{1F465} Another perspective'],['connect','\u{1F517} Finding connections'],['side','\u{1F44D} Agree or disagree?'],['qs','\u{2753} Quiz and discussion questions'],['headline','\u{1F4F0} Make a headline'],['takeaway','\u{2B50} Takeaway and rating'],['trivia','\u{23F1}\u{FE0F} Trivia and puns'],['week','\u{1F4C5} Week in review'],['sketch','\u{1F3A8} Illustrate it'],['figlang','\u{1F308} Figurative language'],['quote','\u{1F4AC} Best quote'],['swbst','\u{1F9ED} Summary: Somebody Wanted But So Then'],['plot','\u{26F0}\u{FE0F} Plot mountain'],['structure','\u{1F3D7}\u{FE0F} Text structure'],['predict','\u{1F52E} Prediction'],['tconn','\u{1F517} Text connections']];
+let ADV=new Set(), SKETCH='', STORY={u:'',t:'',q:''};
+const URL_RE=/^https:\/\/[^\s"<>]{3,480}$/;
+function storyHTML(){
+  if(LOCK){ if(!STORY.u&&!STORY.t) return '';
+    if((CUR.org==='lab'||CUR.org==='pow')&&!STORY.u) return ''; return '<section class="card readfirst"><h3>\u{1F4D6} Read this first <span class="ctag e">Evidence</span></h3>'+(STORY.u?'<p><a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+esc(STORY.u)+'">Open the article (new tab)</a></p>':'')+(STORY.t&&CUR.org!=='lab'&&CUR.org!=='pow'?'<div class="qzread">'+esc(STORY.t).replace(/\n/g,'<br>')+'</div>':'')+'</section>'; }
+  return '<details class="card"'+(STORY.u||STORY.t||STORY.q?' open':'')+'><summary><b>\u{1F4CE} '+O().share+' (teachers, optional)</b> <span class="small">Add a link, paste the text, or both, and your question. It all goes in the student link.</span></summary>'+
+    '<label class="ndetail">Question for students (optional; shows at the top of their CER) <span class="ctag q">Question</span><input id="stQ" maxlength="300" placeholder="'+esc(O().q)+'" value="'+esc(STORY.q)+'"></label>'+
+    '<label class="ndetail">Article link (starts with https://)<input id="stUrl" maxlength="480" placeholder="https://..." value="'+esc(STORY.u)+'"></label>'+
+    '<label class="ndetail">'+(CUR.org==='lab'||CUR.org==='pow'?'Paste the scenario (students mark it with CUBES)':'Or paste the article text (up to about 2 pages)')+'<textarea id="stText" rows="6" maxlength="6000">'+esc(STORY.t)+'</textarea></label><div id="stMsg" class="msg small" hidden></div></details>';
+}
 function advHTML(){
   const A=S.news.adv, on=k=>!LOCK||ADV.has(k);
   const ta=(b,ph,r)=>'<textarea rows="'+(r||2)+'" maxlength="500" data-bind="news.adv.'+b+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'></textarea>';
@@ -1430,6 +1804,13 @@ function advHTML(){
     soap:'<div class="advpairs soap">'+[['s','S: Speaker','Who is telling the story?'],['o','O: Occasion','What event or time is it about?'],['a','A: Audience','Who is it made for?'],['p','P: Purpose','Why was it made? (inform, persuade, entertain)'],['s2','S: Subject','What is it about?'],['t','Tone','What is the attitude? (serious, hopeful, worried...)']].map(x=>'<b>'+x[1]+'</b>'+inp('soap.'+x[0],x[2])).join('')+'</div>',
     epl:'<p class="small">How does the story try to convince you? (pick any)</p>'+btns('epl',[['\u{1F393}','Ethos','trust: experts, leaders'],['\u{1F496}','Pathos','feelings: sad, happy, scary'],['\u{1F4CA}','Logos','logic: facts, numbers']])+'<label class="ndetail">Where did you see it? '+tags('e')+ta('eplWhere')+'</label>',
     persp:'<label class="ndetail">Relate something in the story to your life, or put yourself in someone else\'s place. What would you think or feel? '+tags('t')+ta('persp','',3)+'</label><label class="ndetail">Whose perspective was missing? Who did the story not talk to, or who was left out? '+tags('t')+ta('missing')+'</label>',
+    figlang:'<p class="small">Which kinds of figurative language did you find? (pick any)</p>'+btns('fig',[['\u{1F7F0}','Simile','like or as'],['\u{1F504}','Metaphor','says one thing IS another'],['\u{1F5E3}\u{FE0F}','Personification','things act like people'],['\u{1F4A5}','Hyperbole','huge exaggeration'],['\u{1F937}','Idiom','a saying'],['\u{1F514}','Onomatopoeia','sound words'],['\u{1F524}','Alliteration','same first sounds'],['\u{1F33C}','Imagery','senses: see, hear, smell']],4)+'<label class="ndetail">Write one example from the text and what it means '+tags('e')+ta('figEx')+'</label>',
+    quote:'<div class="advpairs"><b>The quote</b>'+inp('quote','Copy it exactly, in quotation marks')+'<b>Page or paragraph</b>'+inp('quotePage','Example: page 4, paragraph 2')+'</div><label class="ndetail">Why did you pick it? What does it show? '+tags('r')+ta('quoteWhy')+'</label>',
+    swbst:'<div class="advpairs">'+[['s','Somebody','Who is the main character?'],['w','Wanted','What did they want?'],['b','But','What was the problem?'],['so','So','What did they do about it?'],['t','Then','How did it end?']].map(x=>'<b>'+x[1]+'</b>'+inp('sw.'+x[0],x[2])).join('')+'</div>',
+    plot:'<div class="advpairs">'+[['e','Exposition','characters, setting, the start'],['r','Rising action','events that build the problem'],['c','Climax','the most exciting turning point'],['f','Falling action','what happens after the climax'],['res','Resolution','how it ends']].map(x=>'<b>'+x[1]+'</b>'+inp('plot.'+x[0],x[2])).join('')+'</div>',
+    structure:'<p class="small">How is the text organized? (for articles and informational texts)</p>'+btns('struct',[['\u{27A1}\u{FE0F}','Cause and effect',''],['\u{2696}\u{FE0F}','Compare and contrast',''],['\u{1F9E9}','Problem and solution',''],['\u{1F522}','Sequence','order or steps'],['\u{1F5BC}\u{FE0F}','Description','details about a topic'],['\u{1F4C5}','Chronological','time order']],6)+'<label class="ndetail">How do you know? '+tags('e')+ta('structWhy')+'</label>',
+    predict:'<label class="ndetail">What do you think will happen next? Use a clue from the text. '+tags('r')+ta('predict','I predict ______ because the text says ______.',3)+'</label>',
+    tconn:'<p class="small">What connections can you make? (pick any)</p>'+btns('tc',[['\u{1F64B}','Text to self','my life'],['\u{1F4DA}','Text to text','another book or story'],['\u{1F30D}','Text to world','the real world']])+'<label class="ndetail">Explain the connection '+tags('r')+ta('tcWhy')+'</label>',
     map:'<p class="small">Where in the world is the story? Name the country, state or city, and one fact about the place.</p><div class="advpairs"><b>Place</b>'+inp('place','Example: Kenya')+'<b>Cool fact</b>'+inp('placeFact','Example: It is on the east coast of Africa.')+'</div>',
     info:'<p class="small">What kind of evidence did the story use to prove a claim? (pick any)</p>'+btns('info',[['\u{1F4C8}','Chart or graph',''],['\u{1F5C2}\u{FE0F}','Table',''],['\u{1F5FA}\u{FE0F}','Map',''],['\u{1F4F7}','Photo or video',''],['\u{1F5E3}\u{FE0F}','Interview','or quote'],['\u{1F522}','Numbers','statistics'],['\u{1F9D1}\u{200D}\u{1F52C}','Expert',''],['\u{1F4C4}','Document','law, letter, report']],4)+'<label class="ndetail">What did it show? '+tags('e')+ta('infoWhat')+'</label>',
     connect:'<p class="small">What connections can you make? (pick any)</p>'+btns('conn',[['\u{1F64B}','Me',''],['\u{1F46A}','My family',''],['\u{1F3EB}','My school',''],['\u{1F9D1}\u{200D}\u{1F91D}\u{200D}\u{1F9D1}','My class',''],['\u{1F3D8}\u{FE0F}','My community',''],['\u{1F4DA}','Something I already know','']],6)+'<label class="ndetail">Explain the connection '+tags('r')+ta('connWhy')+'</label>',
@@ -1441,7 +1822,7 @@ function advHTML(){
     qs:'<p class="small">Write 3 questions that could be on a quiz or start a discussion. Then answer them.</p><div class="advpairs"><b>Question</b><b>Answer</b>'+A.qs.map((_,i)=>inp('qs.'+i+'.q')+inp('qs.'+i+'.a')).join('')+'</div><label class="ndetail">What questions do you still have?'+ta('still')+'</label>',
     takeaway:'<label class="ndetail">What was the most important takeaway? '+tags('t')+ta('takeaway')+'</label><label class="ndetail">Highlight: what was your favorite part?'+inp('highlight')+'</label><label class="ndetail">One adjective to describe the story'+inp('adj','interesting, surprising, sad...')+'</label><p class="small" style="margin-bottom:2px"><b>Rate the story</b></p>'+btns('stars',[1,2,3,4,5].map(n=>['\u{2B50}',n+(n>1?' stars':' star'),'']))
   };
-  const parts=ADV_PARTS.filter(x=>on(x[0]));
+  const parts=ADV_PARTS.filter(x=>O().adv.includes(x[0])&&on(x[0]));
   if(!parts.length) return '';
   return '<details class="card advbox"'+(LOCK?' open':'')+'><summary><b>\u{1F680} Go deeper (advanced)</b> <span class="small">'+(LOCK?'Your teacher added these parts.':'Optional. Tick the parts you want in the student link (For teachers > Copy student link).')+'</span></summary>'+
     parts.map(x=>'<section class="advpart"><h4>'+x[1]+(LOCK?'':'<label class="advpick"><input type="checkbox" data-adv="'+x[0]+'"'+(ADV.has(x[0])?' checked':'')+'> in student link</label>')+'</h4>'+body[x[0]]+'</section>').join('')+'</details>';
@@ -1470,21 +1851,31 @@ function advText(){
   if(j(A.people.map(x=>x.trim()))) L.push('Notable people: '+j(A.people.map(x=>x.trim())));
   [['health','Health'],['steam','STEAM'],['feelgood','Feel good'],['best','Most interesting']].forEach(x=>{ if(A[x[0]].trim()) L.push(x[1]+': '+A[x[0]].trim()); });
   if(A.sketched) L.push('Sketch: drawn on the page (printed or saved by the student)');
+  if(A.fig.length||A.figEx.trim()) L.push('Figurative language: '+A.fig.join(', ')+(A.figEx.trim()?' - '+A.figEx.trim():''));
+  if(A.quote.trim()) L.push('Quote: '+A.quote.trim()+(A.quotePage.trim()?' ('+A.quotePage.trim()+')':'')+(A.quoteWhy.trim()?' - '+A.quoteWhy.trim():''));
+  const sw=[['s','Somebody'],['w','Wanted'],['b','But'],['so','So'],['t','Then']].filter(x=>A.sw[x[0]].trim()).map(x=>x[1]+': '+A.sw[x[0]].trim()); if(sw.length) L.push('SWBST: '+sw.join('; '));
+  const pl=[['e','Exposition'],['r','Rising'],['c','Climax'],['f','Falling'],['res','Resolution']].filter(x=>A.plot[x[0]].trim()).map(x=>x[1]+': '+A.plot[x[0]].trim()); if(pl.length) L.push('Plot: '+pl.join('; '));
+  if(A.struct.length||A.structWhy.trim()) L.push('Structure: '+A.struct.join(', ')+(A.structWhy.trim()?' - '+A.structWhy.trim():''));
+  if(A.predict.trim()) L.push('Prediction: '+A.predict.trim());
+  if(A.tc.length||A.tcWhy.trim()) L.push('Text connections: '+A.tc.join(', ')+(A.tcWhy.trim()?' - '+A.tcWhy.trim():''));
   return L.join(' | ');
 }
 function renderNews(){
   const v=$('#newsView'), n=S.news;
   const nGrid=g=>'<div class="ngrid" style="--c:'+(g.items.length>8?Math.ceil(g.items.length/2):g.items.length)+'">'+
      g.items.map(it=>'<button type="button" class="nbtn" data-g="'+g.k+'" data-v="'+esc(it[1])+'" aria-pressed="'+n[g.k].includes(it[1])+'"><span class="em" aria-hidden="true">'+it[0]+'</span><span class="nl">'+esc(it[1])+'</span>'+(it[2]?'<small>'+esc(it[2])+'</small>':'')+'</button>').join('')+'</div>';
-  const nSub=k=>NEWS.filter(x=>x.inside===k).map(x=>'<div class="nsub">'+esc(x.h)+'</div>'+nGrid(x)).join('');
-  v.innerHTML='<div class="nhead"><h2>\u{1F4F0} Comprehending current events: writing our analysis of the news <span id="storyNo" style="background:#ffd21f;color:#2b1a45;border-radius:999px;padding:0 10px;font-size:1rem">Story '+S.story+'</span></h2><div class="small">Today is '+esc(new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}))+'. Tap every picture that fits (you can pick more than one). Then write your Claim, Evidence, Reasoning and Evaluation below. Watched more than one story? Do one story at a time: send it, then press <b>Start the next story</b>.</div></div>'+
-   '<section class="card"><label class="ndetail" for="nHead">Story headline or title (optional)</label><input id="nHead" data-bind="news.headline" maxlength="120" placeholder="What was the story called?"></section>'+
-   NEWS.filter(g=>!g.inside).map(g=>'<section class="card"><h3>'+esc(g.h)+(g.tag?' '+tags(g.tag):'')+'<button class="say" data-say="nh-'+g.k+'" type="button">Read</button><span id="nh-'+g.k+'" hidden>'+esc(g.h)+'</span></h3>'+nGrid(g)+nSub(g.k)+(g.nod?'':'<label class="ndetail">Add any details, thoughts, questions or opinions <span class="ctag e">Evidence</span><textarea rows="2" maxlength="400" data-bind="news.d'+g.k+'"></textarea></label>')+'</section>').join('')+
+  const o=O(), nSub=k=>o.g().filter(x=>x.inside===k).map(x=>'<div class="nsub">'+esc(x.h)+'</div>'+nGrid(x)).join('');
+  v.innerHTML='<div class="nhead"><h2>'+o.head+' <span id="storyNo" style="background:#ffd21f;color:#2b1a45;border-radius:999px;padding:0 10px;font-size:1rem">'+o.Noun+' '+S.story+'</span></h2><div class="small">Today is '+esc(new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}))+'. Tap every picture that fits (you can pick more than one). Then write your Claim, Evidence, Reasoning and Evaluation below. '+o.intro+'</div></div>'+
+   storyHTML()+
+   '<section class="card"'+(CUR.org==='pow'?' hidden':'')+'><label class="ndetail" for="nHead">'+o.titleLabel+'</label><input id="nHead" data-bind="news.headline" maxlength="120" placeholder="'+esc(o.titlePh)+'"></section>'+
+   (CUR.org==='lab'?labHTML():CUR.org==='pow'?powMakerHTML()+powHTML():'')+o.g().filter(g=>!g.inside).map(g=>'<section class="card"><h3>'+esc(g.h)+(g.tag?' '+tags(g.tag):'')+'<button class="say" data-say="nh-'+g.k+'" type="button">Read</button><span id="nh-'+g.k+'" hidden>'+esc(g.h)+'</span></h3>'+nGrid(g)+nSub(g.k)+(g.k==='csrc'&&CUR.org==='carp'?'</section>'+carpHTML()+'<section hidden>':'')+(g.nod?'':'<label class="ndetail">Add any details, thoughts, questions or opinions <span class="ctag e">Evidence</span><textarea rows="2" maxlength="400" data-bind="news.d'+g.k+'"></textarea></label>')+'</section>').join('')+
    advHTML()+
-   '<section class="card"><div class="row"><button class="btn primary" type="button" id="newsStart">Start my summary (Claim) from my picks</button><button class="btn primary" type="button" id="newsEv">Use my details as Evidence</button><button class="btn" type="button" id="newsNext">Start the next story</button></div><p class="small">Then go down to Tell, Find, Show and Test: <span class="ctag c">Claim</span> one sentence to summarize the story, <span class="ctag e">Evidence</span> one detail (or more; your detail boxes can start it), <span class="ctag r">Reasoning</span> what that detail means and why it matters, <span class="ctag t">Evaluation</span> your concluding sentence: how this supports your topic sentence.</p><div id="newsMsg" class="msg info small" hidden></div></section>';
+   '<section class="card"><div class="row">'+(o.startBtn?'<button class="btn primary" type="button" id="newsStart">'+o.startBtn+'</button>':'')+'<button class="btn primary" type="button" id="newsEv">'+(o.evBtn||'Use my details as Evidence')+'</button><button class="btn" type="button" id="newsNext">Start the next '+o.noun+'</button></div><p class="small">Then go down to Tell, Find, Show and Test: '+o.hint+'</p><div id="newsMsg" class="msg info small" hidden></div></section>';
   $$('#newsView .nbtn').forEach(b=>b.onclick=()=>{ const g=b.dataset.g, val=b.dataset.v, a=S.news[g]; const on=a.includes(val); S.news[g]=on?a.filter(x=>x!==val):[...a,val]; b.setAttribute('aria-pressed',String(!on)); S.sent=false; update(); });
   $$('#newsView .say').forEach(b=>b.onclick=()=>say($('#'+b.dataset.say).textContent));
-  $('#newsNext').onclick=newsNext;
+  $('#newsNext').onclick=newsNext; if(CUR.org==='lab'||CUR.org==='pow') bindLab(); if(CUR.org==='pow'){ bindPow(); if(POWSET.length) powShowSet(); } if(CUR.org==='carp') bindCarp();
+  const su=$('#stUrl'), stt=$('#stText');
+  if(su){ su.oninput=()=>{ const v=su.value.trim(); STORY.u=URL_RE.test(v)?v:''; CUR.artPacked=''; const m=$('#stMsg'); m.hidden=!v||!!STORY.u; m.className='msg bad small'; m.textContent='The link must start with https://'; }; stt.oninput=()=>{ STORY.t=stt.value.slice(0,6000); CUR.artPacked=''; if(CUR.org==='lab'||CUR.org==='pow'){ if(CUR.org==='pow'){ STORY.list=null; STORY.d=null; STORY.title=''; } S.news.lab.mk={}; const sc=$('#scen'); if(sc){ const y=window.scrollY; renderNews(); syncDom(); window.scrollTo(0,y); const t=$('#stText'); t.focus(); t.setSelectionRange(t.value.length,t.value.length); } } }; $('#stQ').oninput=e=>{ STORY.q=e.target.value.slice(0,300); CUR.artPacked=''; $('#askq').innerHTML=cerMark(qText()); }; }
   $$('#newsView [data-a]').forEach(b=>b.onclick=()=>{ const g=b.dataset.a, v=b.dataset.v, A=S.news.adv, single=g==='side'||g==='stars';
     const on=A[g].includes(v); A[g]=on?A[g].filter(x=>x!==v):(single?[v]:[...A[g],v]);
     $$('#newsView [data-a="'+g+'"]').forEach(x=>x.setAttribute('aria-pressed',String(A[g].includes(x.dataset.v)))); S.sent=false; update(); });
@@ -1501,20 +1892,28 @@ function renderNews(){
   $$('#newsView [data-adv]').forEach(c=>c.onchange=()=>{ c.checked?ADV.add(c.dataset.adv):ADV.delete(c.dataset.adv); });
   $('#newsEv').onclick=()=>{
     const m=$('#newsMsg'); m.hidden=false;
-    const parts=NEWS.filter(g=>!g.inside).map(g=>n['d'+g.k].trim()).filter(Boolean).map(t=>/[.!?]$/.test(t)?t:t+'.');
-    if(!parts.length){ m.className='msg bad small'; m.textContent='Type something in a details box first.'; return; }
+    const L=n.lab, parts=(CUR.org==='pow'?[L.ns.trim().replace(/\n+/g,'. '),L.chk.trim()?'Another way: '+L.chk.trim().replace(/\n+/g,'. '):'']:CUR.org==='carp'?n.carp.ent.filter(e=>e.quote.trim()).map(e=>{ const q=e.quote.trim(); return (/^["\u201C]/.test(q)?q:'"'+q+'"')+(e.page.trim()?' ('+(/^p/i.test(e.page.trim())?'':'page ')+e.page.trim()+')':''); }):CUR.org==='lab'?[...L.data.filter(r=>r.m.trim()).map(r=>(r.t.trim()?r.t.trim()+': ':'')+r.m.trim()+(r.o.trim()?' ('+r.o.trim()+')':'')),L.ns.trim(),L.chk.trim()?'I checked it: '+L.chk.trim():'']:o.g().filter(g=>!g.inside).map(g=>n['d'+g.k].trim())).filter(Boolean).map(t=>/[.!?]$/.test(t)?t:t+'.');
+    if(!parts.length){ m.className='msg bad small'; m.textContent=CUR.org==='pow'?'Show your work in Solve, show and check first.':CUR.org==='carp'?'Copy a quote into a CARP entry first.':CUR.org==='lab'?'Fill in your data table or number sentence first.':'Type something in a details box first.'; return; }
     const t=parts.join(' ');
     const go=()=>{ S.find=t; $('#find').value=t; S.sent=false; update(); m.className='msg ok small'; m.textContent='Added to Find (Evidence). Keep the details that best support your Claim.'; $('#find').scrollIntoView({behavior:'smooth',block:'center'}); };
     if(S.find.trim()&&S.find!==t) confirmDlg('Replace what you wrote in Find (Evidence)?',go,false,'Replace it'); else go();
   };
   requestAnimationFrame(fitNews); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitNews);
-  $('#newsStart').onclick=()=>{
+  if($('#newsStart')) $('#newsStart').onclick=()=>{
     const m=$('#newsMsg'); m.hidden=false;
+    let t;
+    if(CUR.org==='text'){
+      if(!n.traits.length&&!n.conflict.length&&!n.theme.length){ m.className='msg bad small'; m.textContent='Pick the character traits, the problem or the theme first.'; return; }
+      const lc=a=>newsJoin(a.map(x=>x.toLowerCase())), genre=n.src.filter(x=>x!=='Other')[0];
+      t=(n.headline.trim()?'In "'+n.headline.trim().replace(/^"|"$/g,'')+',"':'In this '+(genre?genre.toLowerCase():'text')+',')+(n.traits.length?' the main character is '+lc(n.traits)+'.':' the main character has a problem.');
+      if(n.conflict.length) t+=' The problem is '+lc(n.conflict)+'.'; if(n.theme.length&&!n.theme.includes('Other')) t+=' The theme is about '+lc(n.theme)+'.';
+    } else {
     if(!n.who.length&&!n.what.length){ m.className='msg bad small'; m.textContent='Pick who or what the news was about first.'; return; }
     const who=newsJoin(n.who.map(x=>x==='All'?'everyone':x.toLowerCase())), what=newsJoin(n.what.map(x=>x.toLowerCase()));
     const where=newsJoin([...n.where.filter(x=>!(x==='International'&&n.cont.length)).map(x=>NEWS_PHRASE.where[x]),...n.cont.map(c=>'in '+c)]), when=newsJoin(n.when.map(x=>NEWS_PHRASE.when[x]));
-    let t=(n.headline.trim()?'The story "'+n.headline.trim()+'" is about ':'This news story is about ')+(who||'people')+'.'+(what?' The topic is '+what+'.':'');
+    t=(n.headline.trim()?'The story "'+n.headline.trim()+'" is about ':'This news story is about ')+(who||'people')+'.'+(what?' The topic is '+what+'.':'');
     if(where||when) t+=(n.when.length===1&&n.when[0]==='Ongoing'?' It is happening ':' It happened ')+[where,n.when.length===1&&n.when[0]==='Ongoing'?'right now':when].filter(Boolean).join(' ')+'.';
+    }
     const go=()=>{ S.tell=t; $('#tell').value=t; S.sent=false; update(); m.className='msg ok small'; m.textContent='Added to Tell (Claim). Change it into your own words, then keep going.'; $('#tell').scrollIntoView({behavior:'smooth',block:'center'}); };
     if(S.tell.trim()&&S.tell!==t) confirmDlg('Replace what you wrote in Tell (Claim)?',go,false,'Replace it'); else go();
   };
@@ -1565,6 +1964,8 @@ function renderQuiz(){
   if(h.get('set')==='myquiz'&&h.get('quiz')){ const q=await unpackQuiz(h.get('quiz')); if(q){ q.packed=h.get('quiz'); SETS.push(q); } }
   SAMPLE_OK=h.get('sample')!=='0';
   $('#level').onchange=levelChanged;
+  if(h.get('art')){ const a=await unpackRaw(h.get('art')); if(a&&typeof a==='object'){ STORY.u=URL_RE.test(String(a.u||''))?String(a.u):''; STORY.t=String(a.t||'').slice(0,6000); STORY.q=String(a.q||'').slice(0,300);
+    if(Array.isArray(a.l)&&a.l.length){ STORY.list=a.l.slice(0,5).map(x=>({title:String(x.title||'Problem').slice(0,60),std:String(x.std||'').slice(0,20),ctx:String(x.ctx||'').slice(0,120),t:String(x.t||'').slice(0,2000),q:String(x.q||'').slice(0,300),d:(x.d&&typeof x.d==='object')?x.d:null})); powUse(0); } } }
   (h.get('adv')||'').split(',').forEach(k=>{ if(ADV_PARTS.some(x=>x[0]===k)) ADV.add(k); });
   const lv=h.get('level'); if(LEVELS[lv]){ LEVEL=lv; $('#level').value=lv; }
   BANK_OFF=h.get('bank')==='0'; if(BANK_OFF){ $('#bankBox').hidden=true; $('#tNoBank').checked=true; }

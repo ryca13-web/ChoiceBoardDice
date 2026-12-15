@@ -414,6 +414,9 @@ dialog dd{margin:0}
 .essay #essayOut p{text-indent:2em;line-height:1.6;margin:.5em 0}.essay #essayOut span.c{background:#fde4e3}.essay #essayOut span.e{background:#e3f4df}.essay #essayOut span.r{background:#fff6c9}.essay #essayOut span.t{background:#efeaff}.essay #essayOut span.q{background:#e3f6fe}
 .cerref{margin:10px 0}.cerref summary{cursor:pointer}.reftable{overflow-x:auto}.reftable table{border-collapse:collapse;width:100%;font-size:.86rem;margin-top:6px}.reftable th,.reftable td{border:2px solid #2b1a45;padding:4px 6px;vertical-align:top;text-align:left}.reftable th{background:#4b1d7c;color:#fff}
 .reftable tr.k-c td{background:#fde4e3}.reftable tr.k-e td{background:#e3f4df}.reftable tr.k-r td{background:#fff6c9}.reftable tr.k-t td{background:#efeaff}.reftable tr.k-q td{background:#e3f6fe}
+.rhet{margin:10px 0}.rhet summary{cursor:pointer}.rhgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:6px}
+.rhcard{border:3px solid #2b1a45;border-radius:14px;padding:8px 12px;background:#f4fbff}.rhcard:nth-child(2){background:#fff2f7}.rhcard:nth-child(3){background:#f6f0ff}.rhh{font-size:1.1rem}.rhcard p{margin:4px 0}.rhcard ul{margin:4px 0;padding-left:1.2em;font-size:.92rem}
+.essay .yn{border:2px solid #2b1a45;background:#fff;border-radius:999px;padding:4px 14px;font-weight:700}.essay .yn[aria-pressed="true"]{background:#ffd21f}.essay .pchips{display:flex;gap:6px;flex-wrap:wrap}
 </style>
 <main class="wrap cer" id="cer" aria-label="Prove it with Tell, Find, Show">
   <div class="askbar"><span class="qm" aria-hidden="true">?</span><span class="qtag">Question</span><h2 id="askq">Which one does not belong?</h2><button class="say" data-say="askq">Read</button></div>
@@ -577,9 +580,10 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 <p><strong>More choices:</strong> Analyze a text now has 27 genres, 27 character traits, 18 settings (including Alternate dimension and Alternate timeline), 9 times, 9 conflicts and 27 themes. Every set of choice buttons has <strong>Other</strong>, with a box to explain.</p>
 <p><strong>Expand into an essay (grades 6-12):</strong> with Grade level 6-8 or 9-12, open <strong>Expand into an essay</strong> under the paragraph. Pick a type (argumentative, persuasive, informative, literary analysis, compare and contrast, cause and effect). Students write a 2-chunk Schaffer essay: introduction (hook, background, thesis), two body paragraphs (topic sentence, then two chunks of 1 concrete detail + 2 commentary sentences, then a concluding sentence), an optional counterclaim and rebuttal, and a conclusion. Every box is color-coded Claim, Evidence, Reasoning or Evaluation, and <strong>Start from my Claim, Evidence and Reasoning</strong> fills the first boxes. To assign it, pick the essay type in <strong>For teachers</strong> before you copy the link. The essay goes to your Sheet (Scratch work column) and Google Doc.</p>
 <p><strong>CER, TBEAR, RACES and Schaffer chart:</strong> in <strong>What is CER?</strong> (top of the page) and in the essay section, open <strong>CER, TBEAR, RACES and Schaffer: how they line up</strong>. One color-coded chart shows the same steps under each name, with the stoplight burger (Go, Slow, Slow, Wait, Stop, Go back) and sentence starters for each step.</p>
+<p><strong>Rhetorical appeals (logos, pathos, ethos):</strong> a chart in our own words of how writers persuade with logic, emotion and trust, and the tools that build each one. It is in <strong>What is CER?</strong>, in the argumentative and persuasive essay (with <strong>Appeals I used</strong> buttons), and in the <strong>Ethos, Pathos, Logos</strong> Go deeper part, which Analyze a text and Reading log now have too (15 parts each).</p>
 <p><strong>Peer feedback:</strong> in <strong>For teachers</strong>, tick <strong>Add peer feedback to this student link</strong>. Students get a <strong>Peer feedback</strong> section. If the partner is with them (or on screen share), the partner taps Yes or Not yet for Claim, Evidence and Reasoning, and writes one Glow and one Grow with starter buttons. If the partner is somewhere else, the student presses <strong>Copy a link for my partner</strong> (the link has the work but no name). The partner opens it, gives feedback, presses <strong>Copy my feedback</strong> and sends it back; the student pastes it in. Peer feedback goes to your Sheet with the work.</p>
 <p><strong>ELA: Reading response (mix and match):</strong> a third reading set that combines Analyze a text and Reading log (CARP). Tick which parts students see (source, traits, setting, conflict, theme, purpose, feelings, CARP reference, CARP entries, Books are..., log checklist). Your ticks go in the student link.</p>
-<p><strong>Go deeper in Analyze a text and Reading log:</strong> both have the same 14 parts, including Choosing passages (what to look for), Outside the story or inside it (Doylist and Watsonian), and the full plot mountain (exposition, inciting incident, rising action, climax, falling action, resolution, dénouement, twist).</p>
+<p><strong>Go deeper in Analyze a text and Reading log:</strong> both have the same 15 parts, including Choosing passages (what to look for), Outside the story or inside it (Doylist and Watsonian), and the full plot mountain (exposition, inciting incident, rising action, climax, falling action, resolution, dénouement, twist).</p>
 <p><strong>Stronger and weaker examples:</strong> in the reading sets, open <strong>See stronger and weaker examples</strong>. Each row shows a stronger and a weaker Claim, Evidence, Reasoning, Evaluation, quote or response, and why. It also lists higher-level and basic-level responses and what a strong log has. <strong>Sample sentence starters</strong> (by grade level) are in their own fold.</p><h3>Your own reading and questions</h3>
 <ol>
 <li>Click the <strong>Make your own</strong> tab, then open <strong>📖 Reading + questions</strong>.</li>
@@ -740,7 +744,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-33",
+  version: "wodb-cer-34",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -1519,6 +1523,17 @@ window.addEventListener('beforeunload',e=>{ if(dirty()){ e.preventDefault(); e.r
 
 
 /* ---------- What is CER? ---------- */
+/* ---------- Rhetorical appeals (logos, pathos, ethos), in our own words ---------- */
+const RHET=[
+ ['\u{1F4CA}','Logos','logic','Convinces with reasons and proof.',['Facts and numbers','Data from research','Clear definitions','Step-by-step explanations','Cause and effect','Quotes from trustworthy sources','What experts say','Opinions backed by evidence']],
+ ['\u{1F496}','Pathos','emotion','Makes the audience feel something.',['Vivid, specific words','Words with strong feelings (connotation)','Imagery and description','A short story or example that touches feelings','A tone that fits: hopeful, urgent, sad','"Imagine if..." questions']],
+ ['\u{1F393}','Ethos','trust','Shows the speaker is believable and fair.',['Values or experiences the audience shares','The speaker\'s own experience or expertise','Being fair to the other side','Words that fit the audience','Careful, correct writing','Trustworthy sources']]
+];
+function rhetHTML(open){
+  return '<details class="rhet"'+(open?' open':'')+'><summary><b>\u{1F3A4} Rhetorical appeals: logos, pathos, ethos</b> <span class="small">(how writers persuade)</span></summary>'+
+   '<p class="small"><b>Rhetoric</b> = words chosen on purpose to persuade or move an audience.</p><div class="rhgrid">'+
+   RHET.map(r=>'<div class="rhcard"><div class="rhh">'+r[0]+' <b>'+r[1]+'</b> <span class="small">('+r[2]+')</span></div><p>'+esc(r[3])+'</p><b class="small">To build it, use:</b><ul>'+r[4].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('')+'</div></details>';
+}
 /* ---------- One chart: CER, TBEAR, RACES, Schaffer and the stoplight burger line up ---------- */
 const CER_REF=[
  ['c','Claim','T: Topic','R: Re-word the question','TS: Topic sentence','\u{1F7E2} Go! Top bun','Turn the question into a complete sentence that answers it (QEA: question-embedded answer). One sentence or more.',['I think... I believe...','In (title) by (author), ...','One reason that ... is ...','It is undeniable that ...']],
@@ -1540,7 +1555,7 @@ function renderExplainer(idx){
    '<div class="defs"><div class="k-q"><b>Question</b>What you are answering. Read it closely first.</div><div class="k-c"><b>Claim</b>(Tell) The what: a statement that answers the question. <i>I think ___ because ___.</i></div><div class="k-e"><b>Evidence</b>(Find) The proof: facts, quotes, numbers or details. <i>One piece of evidence is ___.</i></div><div class="k-r"><b>Reasoning</b>(Show) The why: how the evidence supports the claim. <i>This supports my claim because ___.</i></div><div class="k-t"><b>Evaluation</b>(Test) How strong is my proof? Could another answer work?</div></div>'+
    '<h3>See a model</h3><div class="mtabs">'+SORT_DATA.map((x,i)=>'<button class="chip" data-m="'+i+'" aria-pressed="'+(i===idx)+'">'+x.tab+'</button>').join('')+'</div>'+
    '<p><span class="qtag">Question</span> <b>'+esc(m.question)+'</b></p>'+(m.passage?'<p><i>'+esc(m.passage)+'</i></p>':'')+
-   '<dl class="cer"><dt class="k-c">Claim</dt><dd><span class="seg c">'+esc(m.c)+'</span></dd><dt class="k-e">Evidence</dt><dd><span class="seg e">'+esc(m.e.join(' '))+'</span></dd><dt class="k-r">Reasoning</dt><dd><span class="seg r">'+esc(m.r)+'</span></dd></dl>'+cerRefHTML(false);
+   '<dl class="cer"><dt class="k-c">Claim</dt><dd><span class="seg c">'+esc(m.c)+'</span></dd><dt class="k-e">Evidence</dt><dd><span class="seg e">'+esc(m.e.join(' '))+'</span></dd><dt class="k-r">Reasoning</dt><dd><span class="seg r">'+esc(m.r)+'</span></dd></dl>'+cerRefHTML(false)+rhetHTML(false);
   $$('#dlgBody [data-m]').forEach(b=>b.onclick=()=>renderExplainer(+b.dataset.m));
 }
 $('#whatCER').onclick=()=>{ const d=$('#dlg'); d.classList.add('wide'); renderExplainer(0); $('#dlgOk').textContent='Close'; $('#dlgNo').hidden=true; $('#dlgOk').onclick=()=>d.close(); d.showModal(); };
@@ -1693,7 +1708,7 @@ const ORG={
   gq:{tell:'Answer the question in one sentence. This is your topic sentence.',find:'Find evidence in the text. Use a quote in quotation marks, or a detail. Say where it is.',show:'Explain how your evidence proves your claim. What does it show? Why does it matter?',test:'Concluding sentence: Say your claim again in new words and tell why your evidence proves it. This is the last sentence of your paragraph.'},
   startBtn:'Start my topic sentence (Claim) from my picks',
   hint:'<span class="ctag c">Claim</span> your topic sentence that answers the question, <span class="ctag e">Evidence</span> a quote or detail from the text (your detail boxes can start it), <span class="ctag r">Reasoning</span> how the evidence proves your claim, <span class="ctag t">Evaluation</span> your concluding sentence.',
-  adv:['words','figlang','quote','swbst','plot','structure','predict','tconn','persp','qs','takeaway','sketch','lookfor','dw'],
+  adv:['words','figlang','quote','swbst','plot','structure','predict','tconn','persp','epl','qs','takeaway','sketch','lookfor','dw'],
   steps:N=>[['Read',!!(N.src.length||N.dsrc.trim())],['Characters and setting '+tags('e'),!!(N.traits.length||N.setting.length||N.time.length)],['Problem and theme '+tags('er'),!!(N.conflict.length||N.theme.length)]]}
 };
 ORG.lab={g:()=>[],noun:'lab',Noun:'Lab',head:'\u{1F52C} Lab write-up: read it like a scientist (CUBES), then write your CER',
@@ -1740,7 +1755,7 @@ ORG.carp={g:()=>CARPG,noun:'reading log',Noun:'Log',head:'\u{1F41F} Reading inte
   gq:{tell:'What was the author\'s purpose or message? Why would this author bother to write it? Answer in one sentence.',find:'Give your best quote (or two) from your log, in quotation marks, with the page number.',show:'Explain how your quote shows the message. Use your CARP thinking: what you noticed, felt or predicted.',test:'Concluding sentence: say your Claim in new words. How does what we read relate to our essential question?'},
   startBtn:'',evBtn:'Use my quotes as Evidence',
   hint:'<span class="ctag c">Claim</span> the author\'s purpose or message, <span class="ctag e">Evidence</span> your best quote with the page, <span class="ctag r">Reasoning</span> how it shows the message, <span class="ctag t">Evaluation</span> your concluding sentence.',
-  adv:['words','figlang','quote','swbst','plot','structure','predict','tconn','persp','qs','takeaway','sketch','lookfor','dw'],
+  adv:['words','figlang','quote','swbst','plot','structure','predict','tconn','persp','epl','qs','takeaway','sketch','lookfor','dw'],
   steps:N=>{ const C=N.carp, k=C.ent.filter(e=>e.quote.trim()&&e.resp.trim()).length; return [['What I read',!!(N.headline.trim()||N.csrc.length)],['CARP entries ('+k+' of 4) '+tags('er'),k>0],['Books are... '+tags('r'),C.books.length>0]]; }};
 function carpText(){ const n=S.news, C=n.carp, v=x=>x.trim();
   return [v(n.headline)?'Read: '+v(n.headline):'', n.csrc.length?'Type: '+n.csrc.join(', '):'', ...C.ent.map((e,i)=>{ const t=CARP.find(x=>x[0]===e.type); const b=[v(e.sum)?'Summary: '+v(e.sum):'', v(e.quote)?'Quote: '+v(e.quote)+(v(e.page)?' ('+(/^p/i.test(v(e.page))?'':'p. ')+v(e.page)+')':''):'', v(e.resp)?'Me'+(t?' ('+t[1]+')':'')+': '+v(e.resp):''].filter(Boolean); return b.length?'Entry '+(i+1)+': '+b.join('; '):''; })].filter(Boolean).join(' | '); }
@@ -2057,7 +2072,7 @@ function advHTML(){
     facts:'<p class="small">Write 5 facts you learned from the story. '+tags('e')+'</p><div class="advlist">'+A.facts.map((_,i)=>'<label class="advrow"><b>'+(i+1)+'.</b>'+inp('facts.'+i)+'</label>').join('')+'</div>',
     words:'<p class="small">Pick difficult or interesting words. Write what each means in your own words.</p><div class="advpairs"><b>Word</b><b>What it means</b>'+A.words.map((_,i)=>inp('words.'+i+'.w')+inp('words.'+i+'.m')).join('')+'</div>',
     soap:'<div class="advpairs soap">'+[['s','S: Speaker','Who is telling the story?'],['o','O: Occasion','What event or time is it about?'],['a','A: Audience','Who is it made for?'],['p','P: Purpose','Why was it made? (inform, persuade, entertain)'],['s2','S: Subject','What is it about?'],['t','Tone','What is the attitude? (serious, hopeful, worried...)']].map(x=>'<b>'+x[1]+'</b>'+inp('soap.'+x[0],x[2])).join('')+'</div>',
-    epl:'<p class="small">How does the story try to convince you? (pick any)</p>'+btns('epl',[['\u{1F393}','Ethos','trust: experts, leaders'],['\u{1F496}','Pathos','feelings: sad, happy, scary'],['\u{1F4CA}','Logos','logic: facts, numbers']])+'<label class="ndetail">Where did you see it? '+tags('e')+ta('eplWhere')+'</label>',
+    epl:rhetHTML(false)+'<p class="small">How does it try to convince you? (pick any)</p>'+btns('epl',[['\u{1F393}','Ethos','trust: experts, leaders'],['\u{1F496}','Pathos','feelings: sad, happy, scary'],['\u{1F4CA}','Logos','logic: facts, numbers']])+'<label class="ndetail">Where did you see it? '+tags('e')+ta('eplWhere')+'</label>',
     persp:'<label class="ndetail">Relate something in the story to your life, or put yourself in someone else\'s place. What would you think or feel? '+tags('t')+ta('persp','',3)+'</label><label class="ndetail">Whose perspective was missing? Who did the story not talk to, or who was left out? '+tags('t')+ta('missing')+'</label>',
     figlang:'<p class="small">Which kinds of figurative language did you find? (pick any)</p>'+btns('fig',[['\u{1F7F0}','Simile','like or as'],['\u{1F504}','Metaphor','says one thing IS another'],['\u{1F5E3}\u{FE0F}','Personification','things act like people'],['\u{1F4A5}','Hyperbole','huge exaggeration'],['\u{1F937}','Idiom','a saying'],['\u{1F514}','Onomatopoeia','sound words'],['\u{1F524}','Alliteration','same first sounds'],['\u{1F33C}','Imagery','senses: see, hear, smell']],4)+'<label class="ndetail">Write one example from the text and what it means '+tags('e')+ta('figEx')+'</label>',
     quote:'<div class="advpairs"><b>The quote</b>'+inp('quote','Copy it exactly, in quotation marks')+'<b>Page or paragraph</b>'+inp('quotePage','Example: page 4, paragraph 2')+'</div><label class="ndetail">Why did you pick it? What does it show? '+tags('r')+ta('quoteWhy')+'</label>',
@@ -2232,7 +2247,7 @@ const ESSAY_TYPES={
  ce:{name:'Cause and effect',thesis:'___ happened because of ___, and it led to ___.',hook:'Describe the moment it happened, or share a surprising result.',cc:false,why:'Body 1 = the causes. Body 2 = the effects.'}
 };
 const ESSAY_HOOKS=['A question','A surprising fact or number','A short quote','A quick story or scene','A bold statement'];
-function essayFresh(){ const ch=()=>({cd:'',cm1:'',cm2:''}); const b=()=>({ts:'',ch:[ch(),ch()],cs:''}); return {hook:'',bg:'',thesis:'',b:[b(),b()],cc:'',reb:'',r1:'',r2:'',r3:''}; }
+function essayFresh(){ const ch=()=>({cd:'',cm1:'',cm2:''}); const b=()=>({ts:'',ch:[ch(),ch()],cs:''}); return {hook:'',bg:'',thesis:'',b:[b(),b()],cc:'',reb:'',r1:'',r2:'',r3:'',ap:[]}; }
 function essayOn(){ return !!ESSAY_TYPE&&(LEVEL==='68'||LEVEL==='912'); }
 function essayRows(){ const E=S.essay, T=ESSAY_TYPES[ESSAY_TYPE]||ESSAY_TYPES.arg, P=[];
   P.push([['q',E.hook],['q',E.bg],['c',E.thesis]]);
@@ -2240,7 +2255,7 @@ function essayRows(){ const E=S.essay, T=ESSAY_TYPES[ESSAY_TYPE]||ESSAY_TYPES.ar
   if(T.cc) P.push([['t',E.cc],['r',E.reb]]);
   P.push([['c',E.r1],['t',E.r2],['t',E.r3]]);
   return P.map(p=>p.filter(x=>String(x[1]||'').trim())).filter(p=>p.length); }
-function essayText(){ if(!essayOn()) return ''; const R=essayRows(); return R.length?'Essay ('+ESSAY_TYPES[ESSAY_TYPE].name+'): '+R.map(p=>p.map(x=>x[1].trim()).join(' ')).join(' // '):''; }
+function essayText(){ if(!essayOn()) return ''; const R=essayRows(); return R.length?'Essay ('+ESSAY_TYPES[ESSAY_TYPE].name+(S.essay.ap.length?'; appeals: '+S.essay.ap.join(', '):'')+'): '+R.map(p=>p.map(x=>x[1].trim()).join(' ')).join(' // '):''; }
 function essayPreview(){ const o=$('#essayOut'); if(!o) return; const R=essayRows(); o.innerHTML=R.length?R.map(p=>'<p>'+p.map(x=>'<span class="'+x[0]+'">'+esc(x[1].trim())+'</span>').join(' ')+'</p>').join(''):'<p class="small" style="text-indent:0">Your essay will build here as you write.</p>'; }
 function renderEssay(){
   const card=$('#essayCard'); if(!card) return; const lvOk=LEVEL==='68'||LEVEL==='912';
@@ -2259,13 +2274,14 @@ function renderEssay(){
   card.innerHTML='<details id="essayBox"'+(LOCK||ESSAY_TYPE?' open':'')+'><summary>\u{1F4DD} Expand into an essay <span class="small">(2-chunk Schaffer essay, grades 6-12)</span></summary>'+
    cerRefHTML(false)+(LOCK?'':'<label class="small"><b>Essay type</b> <select id="essayType"><option value="">Pick a type</option>'+Object.entries(ESSAY_TYPES).map(([k,v])=>'<option value="'+k+'"'+(k===ESSAY_TYPE?' selected':'')+'>'+v.name+'</option>').join('')+'</select> <span class="small">(also in For teachers, so it goes in the student link)</span></label>')+
    (!T?'<p class="small">Pick an essay type to start. Each body paragraph has 2 chunks: 1 concrete detail (Evidence) + 2 commentary sentences (Reasoning).</p>':
-   '<p><b>'+T.name+':</b> '+esc(T.why)+'</p><div class="row"><button class="btn" type="button" id="essayFromCER">Start from my Claim, Evidence and Reasoning</button></div>'+
+   '<p><b>'+T.name+':</b> '+esc(T.why)+'</p>'+(T.cc?rhetHTML(false)+'<div class="eq q"><label>Appeals I used (tap any)</label><div class="pchips">'+RHET.map(r=>'<button type="button" class="yn" data-ap="'+r[1]+'" aria-pressed="'+S.essay.ap.includes(r[1])+'">'+r[0]+' '+r[1]+'</button>').join('')+'</div></div>':'')+'<div class="row"><button class="btn" type="button" id="essayFromCER">Start from my Claim, Evidence and Reasoning</button></div>'+
    '<div class="epart"><b>Introduction</b>'+q('q','Hook <span class="ctag q">Question</span>','hook',T.hook+' ('+ESSAY_HOOKS.join(', ')+')')+q('q','Background','bg','Give the reader what they need to know: the topic, the text or the issue.')+q('c','Thesis <span class="ctag c">Claim</span>','thesis',T.thesis)+'</div>'+
    body(0)+body(1)+
    (T.cc?'<div class="epart"><b>Counterclaim and rebuttal</b> <span class="small">(optional, makes an argument stronger)</span>'+q('t','Counterclaim <span class="ctag t">Evaluation</span>','cc','Some people argue that ___.')+q('r','Rebuttal <span class="ctag r">Reasoning</span>','reb','However, ___ because ___.')+'</div>':'')+
    '<div class="epart"><b>Conclusion</b>'+q('c','Restate your thesis (new words) <span class="ctag c">Claim</span>','r1',(hi?'Ultimately,':'In conclusion,')+' ___.')+q('t','Sum up your two reasons <span class="ctag t">Evaluation</span>','r2','___ and ___ show that ___.')+q('t','Final thought <span class="ctag t">Evaluation</span>','r3',ESSAY_TYPE==='pers'?'Call to action: so, ___ should ___.':'Why it matters: this is important because ___.')+'</div>'+
    '<div class="card"><b>My essay</b><div id="essayOut"></div></div>')+'</details>';
   const sel=$('#essayType'); if(sel) sel.onchange=()=>{ ESSAY_TYPE=sel.value; const t=$('#tEssay'); if(t) t.value=ESSAY_TYPE; renderEssay(); syncDom(); update(); };
+  $$('#essayCard [data-ap]').forEach(x=>x.onclick=()=>{ const v=x.dataset.ap, a=S.essay.ap, on=!a.includes(v); S.essay.ap=on?[...a,v]:a.filter(y=>y!==v); x.setAttribute('aria-pressed',String(on)); S.sent=false; });
   const b=$('#essayFromCER'); if(b) b.onclick=()=>{ const E=S.essay, put=(o,k,v)=>{ if(!String(o[k]||'').trim()&&String(v||'').trim()) o[k]=v.trim(); };
     put(E,'thesis',S.tell); put(E.b[0].ch[0],'cd',S.find); put(E.b[0].ch[0],'cm1',S.show); put(E,'r1',S.evaluate); syncDom(); update(); };
 }

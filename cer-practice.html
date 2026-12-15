@@ -79,6 +79,16 @@ header.top p{margin:2px 0 0;opacity:.9}
 .chip.surprise{background:var(--purple-2);border-color:var(--purple-2);color:#fff;font-weight:700}
 .grouplabel{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6b4c99;margin-right:2px}
 .maker{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));background:#f6f0ff;border:2px dashed #b69ae0;border-radius:12px;padding:12px}
+.qmaker{background:#f4fbff;border:2px dashed #8fc9ea;border-radius:12px;padding:10px 12px}
+.qmaker summary{font-family:var(--display);font-weight:600;cursor:pointer}
+.qmgrid{display:grid;gap:8px;margin-top:8px}
+.qmgrid label{display:grid;gap:3px;font-size:.88rem;font-weight:700}
+.qmgrid input,.qmgrid textarea,.qmgrid select{border:2px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;width:100%;font-weight:400}
+.qmitems{display:grid;gap:8px}
+.qmitem{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:6px}
+.qmitem .row label{display:flex;align-items:center;gap:6px;font-weight:400}
+.qmitem .row input[type=radio]{width:auto}
+.qmhead{display:flex;justify-content:space-between;align-items:center;font-weight:700}
 .maker label{display:grid;gap:3px;font-size:.85rem;font-weight:700}
 .maker input,.maker select{border:2px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;width:100%}
 .maker .go{align-self:end;background:var(--purple);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:700}
@@ -95,6 +105,18 @@ header.top p{margin:2px 0 0;opacity:.9}
   <div class="wrap">
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="chips" id="chips"></div>
+    <details class="qmaker" id="qmaker" hidden open><summary>&#128214; Reading + questions <span class="small">(type your own reading and questions, then try it and copy a student link)</span></summary>
+      <div class="qmgrid">
+        <label>Title<input id="qm-title" maxlength="80" placeholder="Example: Library at lunch"></label>
+        <label>Reading passage <span class="small">(optional; type or paste)</span><textarea id="qm-reading" rows="7" maxlength="4000" placeholder="Paste a short article, story part or word problem."></textarea></label>
+        <div id="qm-items" class="qmitems"></div>
+        <div class="row"><button class="btn" type="button" id="qm-addMc">+ Multiple-choice question</button><button class="btn" type="button" id="qm-addCer">+ "Claim, evidence or reasoning?" question</button></div>
+        <label>Final CER writing question <span class="ctag q">Question</span><input id="qm-write" maxlength="300" placeholder="Example: Should the library open at lunch every day?"></label>
+        <div class="row"><button class="btn primary" type="button" id="qm-try">Try it</button><span class="small">Then open <b>For teachers</b> at the bottom and copy the student link. Nothing is saved on this laptop, so copy the link before you close the page.</span></div>
+        <div id="qm-msg" class="msg bad small" hidden></div>
+      </div>
+    </details>
+    <div class="grouplabel" id="makerLabel" hidden>Four options (Which one doesn't belong)</div>
     <form class="maker" id="maker" hidden>
       <label>Subject<select id="mk-subj"><option value="math">Math</option><option value="ela">ELA</option><option value="sel">SEL and study skills</option><option value="pics">Anything else</option></select></label>
       <label>Option A<input id="mk-0" maxlength="60"></label>
@@ -250,6 +272,7 @@ main.wrap{padding-top:16px;padding-bottom:32px;display:grid;gap:20px}
 .n-show header{background:var(--show)}.n-show .body{background:var(--show-f)}
 .bank{background:#fff;border:3px dashed #b69ae0;border-radius:14px;padding:10px 12px;display:grid;gap:6px}
 .bank h3{font-size:1rem}
+.bank.closed .bgroups,.bank.closed h3 .small{display:none}
 .bank .words{display:flex;gap:6px;flex-wrap:wrap}
 .word{border:2px solid var(--purple-2);background:#f6f0ff;border-radius:999px;padding:2px 12px;font-size:.92rem}
 .word:hover{background:#ffd21f}
@@ -271,6 +294,8 @@ main.wrap{padding-top:16px;padding-bottom:32px;display:grid;gap:20px}
 .face[aria-pressed="true"]{border-color:var(--line);background:#ffd21f}
 .face small{display:block;font-size:.7rem;font-family:var(--body)}
 .strats{display:flex;gap:6px;flex-wrap:wrap}
+.lvlrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 8px}
+.lvlrow select{border:2px solid var(--line);border-radius:10px;padding:5px 8px;font:inherit}
 .sendbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .sendbox label{display:grid;gap:3px;font-weight:700;font-size:.9rem}
 .sendbox input{border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
@@ -285,6 +310,7 @@ main.wrap{padding-top:16px;padding-bottom:32px;display:grid;gap:20px}
 .msg.bad{background:#ffe1e1;border:2px solid #b3261e}
 .msg.info{background:#eaf2ff;border:2px solid #245b8f}
 .small{font-size:.88rem}
+section.tfoot{padding-bottom:28px;display:grid;gap:12px}
 details.teacher{background:#fff;border:3px solid var(--line);border-radius:14px;padding:10px 14px}
 details.teacher summary{font-family:var(--display);font-weight:600;cursor:pointer}
 details.guide{border:3px solid var(--ask);background:#f4fbff;border-radius:12px;padding:8px 12px;margin:8px 0}
@@ -352,7 +378,7 @@ dialog dd{margin:0}
       </div>
     </section>
   </div>
-  <div class="bank" aria-label="Word bank"><h3>Word bank <span class="small">(tap a word to add it to that box: red words go in Claim, green in Evidence, yellow in Reasoning, lavender in Evaluation)</span></h3><div class="bgroups" id="words"></div></div>
+  <div class="bank" id="bankBox" aria-label="Word bank"><h3><button class="btn small" id="bankToggle" type="button" aria-expanded="true" style="float:right">Hide word bank</button>Word bank <span class="small">(tap a word to add it to that box: red words go in Claim, green in Evidence, yellow in Reasoning, lavender in Evaluation)</span></h3><div class="bgroups" id="words"></div></div>
 
   <section class="card" aria-labelledby="parah">
     <h3 id="parah">My CER paragraph (Claim, Evidence, Reasoning)</h3>
@@ -371,6 +397,8 @@ dialog dd{margin:0}
     <div id="copyMsg" class="msg info small" hidden></div>
   </section>
 
+  <div class="lvlrow small" id="lvlRow"><label for="level"><b>Level for these two boxes</b></label>
+    <select id="level"><option value="k2">TK-2 (early elementary)</option><option value="35">3-5 (late elementary)</option><option value="68" selected>6-8 (middle school)</option><option value="912">9-12 (high school)</option></select></div>
   <div class="two">
     <section class="card" aria-labelledby="chkh">
       <h3 id="chkh">Check my work <span class="small">(Claim, Evidence, Reasoning)</span></h3>
@@ -378,11 +406,11 @@ dialog dd{margin:0}
     </section>
     <section class="card" aria-labelledby="refh">
       <h3 id="refh">Think about my thinking <span class="ctag t">Evaluation</span></h3>
-      <div><div class="small"><b>How sure am I about my answer?</b></div>
+      <div><div class="small"><b id="sureLbl">How sure am I about my answer?</b></div>
         <div class="faces" id="faces"></div></div>
-      <div><div class="small"><b>What helped me? (pick any)</b></div>
+      <div><div class="small"><b id="helpLbl">What helped me? (pick any)</b></div>
         <div class="strats" id="strats"></div></div>
-      <label class="small"><b>Next time I will...</b><textarea id="next" data-bind="next" rows="2" maxlength="300"></textarea></label>
+      <label class="small"><b id="nextLbl">Next time I will...</b><textarea id="next" data-bind="next" rows="2" maxlength="300"></textarea></label>
     </section>
   </div>
 
@@ -408,6 +436,10 @@ dialog dd{margin:0}
     <div id="fbOut" aria-live="polite"></div>
   </section>
 
+
+</main>
+
+<section class="wrap tfoot">
   <details class="teacher" id="teacherBox">
     <summary>For teachers (set up sending, copy a student link)</summary>
     <ol class="small tsteps">
@@ -452,6 +484,17 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 <li>Paste the link into your class page or assignment. It opens only that set and sends work to your Sheet.</li>
 </ol>
 <p><strong>Tip:</strong> for "Any question", type or pick a grade-level prompt first, then copy the link. The question is locked in.</p>
+<p><strong>Level (TK-2, 3-5, 6-8, 9-12):</strong> above "Check my work" there is a <strong>Level</strong> menu. It changes the wording of <strong>Check my work</strong> and <strong>Think about my thinking</strong> for early elementary, late elementary, middle school or high school. Pick it before you copy the link. The link keeps your level, and students cannot change it.</p>
+<p><strong>Hide the word bank:</strong> in <strong>For teachers</strong>, tick <strong>Hide the word bank in this student link</strong> before you copy it. Students can also fold the word bank away with its <strong>Hide word bank</strong> button.</p>
+<h3>Your own reading and questions</h3>
+<ol>
+<li>Click the <strong>Make your own</strong> tab, then open <strong>📖 Reading + questions</strong>.</li>
+<li>Type a title and paste your reading passage (up to about a page).</li>
+<li>Add up to 10 questions: <strong>Multiple-choice</strong> (2 to 4 choices, tick the right answer) or <strong>"Claim, evidence or reasoning?"</strong> (paste a sentence, pick which part it is). "Why" is optional; students see it after they answer.</li>
+<li>Add a <strong>Final CER writing question</strong> if you want students to write a full CER at the end.</li>
+<li>Click <strong>Try it</strong>, check it, then <strong>For teachers</strong> &gt; <strong>Copy student link</strong>.</li>
+</ol>
+<p>Nothing is saved on the page. The whole reading lives inside the student link, so keep that link (paste it in a doc) if you want to use it again.</p>
 <h3>Reading student work and giving feedback</h3>
 <ol>
 <li>Open your Sheet. If you just pasted the script, reload the page once.</li>
@@ -488,6 +531,8 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
         <div id="tSendMsg" class="msg info small" style="margin-top:6px" hidden></div></li>
       <li><b>Pick the set</b> you want students to do (tabs and buttons at the top of the page).</li>
       <li><b>Copy the student link</b> and paste it into your class page or assignment. The link opens only that set, and sends work to your Sheet.
+        <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="tNoBank"> Hide the word bank in this student link</label>
+        <div class="small" style="margin-top:4px">The <b>Level</b> you pick above "Check my work" (TK-2, 3-5, 6-8 or 9-12) goes in the link too, and students cannot change it.</div>
         <div class="row" style="margin-top:6px"><button class="btn primary" id="lockLink">Copy student link</button><button class="btn" id="lockLink2">Copy student link, sample answer hidden</button></div>
         <div id="linkMsg" class="msg info small" style="margin-top:8px" hidden></div></li>
     </ol>
@@ -498,7 +543,7 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
     </ul>
   </details>
   <footer>Fonts: Fredoka and Andika (SIL Open Font License). Pictures come from the teacher's own slides (kitchen flour bag relabeled, no brand logos). No student information is stored on this page.</footer>
-</main>
+</section>
 
 <dialog id="dlg"><div id="dlgBody"></div><div class="row" style="margin-top:12px"><button class="btn primary" id="dlgOk">Close</button><button class="btn" id="dlgNo" hidden>Keep working</button></div></dialog>
 <div id="printView" aria-hidden="true"></div>
@@ -567,7 +612,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-6",
+  version: "wodb-cer-8",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -609,6 +654,45 @@ const BANKS={
   sel:['helps me','hurts','plan','focus','calm','safe','respectful','next step','goal','distraction','strategy','feeling','responsible'],
   pics:['lives','looks like','shape','color','alive','food','tool','vehicle','on land','in water','in the sky','animal','pet','wild']
 };
+/* Check my work + Think about my thinking, worded for 4 grade bands */
+const LEVELS={
+ k2:{checks:x=>['My Tell (Claim) says my answer.','My Find (Evidence) tells what I see, hear or count.','My Show (Reasoning) uses the word "because".',x,'My Test (Evaluation): I asked, "Is my answer strong?"','I read it out loud, or used Read it to me.','I started with a capital letter and ended with a period.'],
+   extra:(mood,subj)=>mood?'I used a feeling word.':(BANK_OFF?'I used a word I know about this.':'I used a word from the word bank.'),
+   sure:'How sure am I?',faces:['Not sure','A little','Sure','Very sure'],help:'What helped me? (tap any)',
+   strats:['I looked again','I used the word bank','I went slow','I asked for help','I took a break'],next:'Next time I will...'},
+ 35:{checks:x=>['My Tell (Claim) answers the question with one choice.','My Find (Evidence) tells a fact or detail I can see, read or count.','My Show (Reasoning) tells how my evidence proves my claim.',x,'My Test (Evaluation) says if my proof is strong, or what else could be true.','I read my writing out loud, or used Read it to me.','I checked my capital letters, end marks and spelling.'],
+   extra:(mood,subj)=>mood?'I used a feeling word.':(CHECK_EXTRA[subj]||CHECK_EXTRA.pics),
+   sure:'How sure am I about my answer?',faces:['Not sure','A little','Pretty sure','Very sure'],help:'What helped me? (pick any)',
+   strats:['I reread','I used the word bank','I slowed down','I asked for help','I took a break','I made a plan'],next:'Next time I will...'},
+ 68:{checks:x=>['My Tell (Claim) answers the question with one choice.','My Find (Evidence) points to something I can see, read or count.','My Show (Reasoning) explains how my evidence supports my claim.',x,'My Test (Evaluation) says how strong my proof is or what else could work.','I read my writing out loud, or used Read it to me.','I checked my capital letters and end marks.'],
+   extra:(mood,subj)=>mood?'I used a feeling word.':(CHECK_EXTRA[subj]||CHECK_EXTRA.pics),
+   sure:'How sure am I about my answer?',faces:['Not sure','A little','Pretty sure','Very sure'],help:'What helped me? (pick any)',
+   strats:['I reread','I used the word bank','I slowed down','I asked for help','I took a break','I made a plan'],next:'Next time I will...'},
+ 912:{checks:x=>['My Tell (Claim) takes a clear position that fully answers the question.','My Find (Evidence) is specific and accurate, and I can point to where it came from.','My Show (Reasoning) explains why the evidence proves the claim, not just repeats it.',x,'My Test (Evaluation) names another view, a counterclaim or a limit of my evidence.','I reread for clarity and cut words I did not need.','I checked grammar, capitals and punctuation.'],
+   extra:(mood,subj)=>mood?'I named my feeling with a precise word.':'I used precise subject words (from the topic or the word bank).',
+   sure:'How confident am I in my argument?',faces:['Not confident','Somewhat','Confident','Very confident'],help:'Which strategies helped? (pick any)',
+   strats:['I reread','I marked up the text','I used the word bank','I looked at another side','I made an outline','I asked for help','I took a break'],next:'My goal for next time...'}
+};
+let LEVEL='68';
+function renderReflect(mood,subj){
+  const L=LEVELS[LEVEL]||LEVELS['68'];
+  const items=L.checks(L.extra(mood,subj));
+  $('#checks').innerHTML=items.map((t,i)=>'<li><label><input type="checkbox" data-ck="'+i+'"'+(S.checks.includes(i)?' checked':'')+'><span>'+esc(t)+'</span></label></li>').join('');
+  $$('[data-ck]').forEach(c=>c.onchange=()=>{ const i=+c.dataset.ck; S.checks=S.checks.filter(x=>x!==i); if(c.checked)S.checks.push(i); update(); });
+  $('#sureLbl').textContent=L.sure; $('#helpLbl').textContent=L.help; $('#nextLbl').textContent=L.next;
+  const em=['\u{1F61F}','\u{1F610}','\u{1F642}','\u{1F604}'];
+  $('#faces').innerHTML=em.map((e,i)=>'<button class="face" type="button" data-f="'+(i+1)+'" aria-pressed="'+(S.conf===i+1)+'" aria-label="'+L.faces[i]+'">'+e+'<small>'+L.faces[i]+'</small></button>').join('');
+  $$('.face').forEach(b=>b.onclick=()=>{ S.conf=+b.dataset.f; $$('.face').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.f===S.conf))); update(); });
+  const st=L.strats.filter(t=>!(BANK_OFF&&t==='I used the word bank'));
+  S.strats=S.strats.filter(t=>st.includes(t));
+  $('#strats').innerHTML=st.map(t=>{ const on=S.strats.includes(t); return '<button class="word" type="button" aria-pressed="'+on+'"'+(on?' style="background:#ffd21f"':'')+'>'+esc(t)+'</button>'; }).join('');
+  $$('#strats .word').forEach(b=>b.onclick=()=>{ const t=b.textContent, on=S.strats.includes(t); S.strats=on?S.strats.filter(x=>x!==t):[...S.strats,t]; b.setAttribute('aria-pressed',String(!on)); b.style.background=!on?'#ffd21f':''; });
+}
+function levelChanged(){
+  LEVEL=$('#level').value; S.checks=[];
+  const mood=CUR.kind==='mood', subj=CUR.subj==='mine'?(CUR.mkSubj||'pics'):CUR.subj;
+  renderReflect(mood,subj); update();
+}
 const CHECK_EXTRA={any:'I used words from the question in my answer.',math:'I used at least one math word.',ela:'I used a word from the set or the word bank.',sel:'I said how my choice helps or hurts.',pics:'I used a describing word (color, shape, where, what it does).',mine:'I used a word from the set or the word bank.'};
 
 const SETS=[
@@ -746,7 +830,7 @@ const Q_DEFAULT='Which one does not belong?';
 
 /* ---------- State ---------- */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let S, CUR, TAB='math', LOCK=false, SAMPLE_OK=true;
+let S, CUR, TAB='math', LOCK=false, SAMPLE_OK=true, BANK_OFF=false;
 function freshState(keepBoard){
   const old=S||{};
   return {
@@ -772,7 +856,7 @@ function renderTabs(){
     b.setAttribute('aria-selected',String(k===TAB)); b.onclick=()=>{TAB=k;renderTabs();renderChips(); if(k==='any'&&CUR.kind!=='free')requestSet(SETS.find(s=>s.id==='free'));};
     tabs.appendChild(b);
   });
-  $('#maker').hidden = TAB!=='mine';
+  const mk=TAB!=='mine'||LOCK; $('#maker').hidden=mk; $('#qmaker').hidden=mk; $('#makerLabel').hidden=mk;
 }
 function renderChips(){
   const box=$('#chips'); box.innerHTML='';
@@ -953,17 +1037,7 @@ function renderCER(){
   $('#words').innerHTML=kinds.map(k=>'<div class="bgrp"><span class="blabel k-'+k[1]+'">'+k[0]+'</span>'+k[2].map(w=>'<button class="word '+k[1]+'" type="button" data-t="'+k[3]+'">'+esc(w)+'</button>').join('')+'</div>').join('')+
     '<div class="bgrp"><span class="blabel">Topic words <span class="small">(for Evidence and Reasoning)</span></span>'+topicWords.map(w=>'<button class="word" type="button">'+esc(w)+'</button>').join('')+'</div>';
   $$('#words .word').forEach(b=>{ b.onmousedown=e=>e.preventDefault(); b.onclick=()=>insertWord(b.textContent,b.dataset.t); });
-  // checks
-  const items=['My Tell (Claim) answers the question with one choice.','My Find (Evidence) points to something I can see, read or count.','My Show (Reasoning) explains how my evidence supports my claim.',mood?'I used a feeling word.':(CHECK_EXTRA[subj]||CHECK_EXTRA.pics),'My Test (Evaluation) says how strong my proof is or what else could work.','I read my writing out loud, or used Read it to me.','I checked my capital letters and end marks.'];
-  $('#checks').innerHTML=items.map((t,i)=>'<li><label><input type="checkbox" data-ck="'+i+'"><span>'+esc(t)+'</span></label></li>').join('');
-  $$('[data-ck]').forEach(c=>c.onchange=()=>{ const i=+c.dataset.ck; S.checks=S.checks.filter(x=>x!==i); if(c.checked)S.checks.push(i); update(); });
-  // faces
-  const faces=[['\u{1F61F}','Not sure'],['\u{1F610}','A little'],['\u{1F642}','Pretty sure'],['\u{1F604}','Very sure']];
-  $('#faces').innerHTML=faces.map((f,i)=>'<button class="face" type="button" data-f="'+(i+1)+'" aria-pressed="false" aria-label="'+f[1]+'">'+f[0]+'<small>'+f[1]+'</small></button>').join('');
-  $$('.face').forEach(b=>b.onclick=()=>{ S.conf=+b.dataset.f; $$('.face').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.f===S.conf))); update(); });
-  const st=['I reread','I used the word bank','I slowed down','I asked for help','I took a break','I made a plan'];
-  $('#strats').innerHTML=st.map(t=>'<button class="word" type="button" aria-pressed="false">'+t+'</button>').join('');
-  $$('#strats .word').forEach(b=>b.onclick=()=>{ const t=b.textContent, on=S.strats.includes(t); S.strats=on?S.strats.filter(x=>x!==t):[...S.strats,t]; b.setAttribute('aria-pressed',String(!on)); b.style.background=!on?'#ffd21f':''; });
+  renderReflect(mood,subj);
   $('#codeBox').hidden=true; $('#fbCard').hidden=!(SEND_URL||(window.google&&google.script&&google.script.run)); $('#sendBtn').disabled=false; $('#again').hidden=true; $('#nextset').hidden=true; $('#sendMsg').hidden=true; $('#copyMsg').hidden=true;
   $('#showSample').hidden=!(SAMPLE_OK && CUR.sample);
   const canSend=!!SEND_URL || (window.google&&google.script&&google.script.run);
@@ -1109,15 +1183,18 @@ $('#fbCode').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#fbGo').clic
 $('#again').onclick=()=>{ S=freshState(true); S.support=$('#support').value; renderStage(); renderCER(); syncDom(); update(); const mm=$('#sendMsg'); mm.hidden=false; mm.className='msg info'; mm.textContent='Try a different answer. Your notes about the options are still here.'; window.scrollTo({top:0,behavior:'smooth'}); };
 $('#nextset').onclick=()=>{ const pool=SETS.filter(s=>s.subj===CUR.subj&&s!==CUR); loadSet((pool.length?pool:SETS)[Math.floor(Math.random()*(pool.length||SETS.length))]); };
 function linkFor(noSample){
-  const base=location.href.split('#')[0]; let h='#set='+CUR.id+'&lock=1&support='+S.support; if(SEND_URL)h+='&send='+encodeURIComponent(SEND_URL); if(CUR.kind==='free'&&S.prompt.trim())h+='&q='+encodeURIComponent(S.prompt.trim().slice(0,1500)); if(CUR.kind==='mood'&&S.topic.trim())h+='&topic='+encodeURIComponent(S.topic.trim().slice(0,80)); if(noSample)h+='&sample=0'; return base+h;
+  const base=location.href.split('#')[0]; let h='#set='+CUR.id+'&lock=1&support='+S.support; if(CUR.id==='myquiz'&&CUR.packed)h+='&quiz='+CUR.packed; if(SEND_URL)h+='&send='+encodeURIComponent(SEND_URL); if(CUR.kind==='free'&&S.prompt.trim())h+='&q='+encodeURIComponent(S.prompt.trim().slice(0,1500)); if(CUR.kind==='mood'&&S.topic.trim())h+='&topic='+encodeURIComponent(S.topic.trim().slice(0,80)); if(noSample)h+='&sample=0'; h+='&level='+LEVEL; if($('#tNoBank').checked)h+='&bank=0'; return base+h;
 }
 async function copyLink(noSample){
   const m=$('#linkMsg'); m.hidden=false;
-  if(CUR.id==='custom'){ m.textContent='Make-your-own sets cannot be locked. Choose one of the built-in sets.'; return; }
+  if(CUR.id==='custom'){ m.textContent='Four-option sets you type cannot be locked. Use Reading + questions, or choose a built-in set.'; return; }
+  if(CUR.id==='myquiz'&&!CUR.packed) CUR.packed=await packQuiz(CUR.mine);
   if(!SEND_URL){ m.className='msg bad small'; m.textContent='Heads up: sending is not turned on, so students will need to Download, Copy or Print. Paste your Sheet link in step 1 first if you want work to come to your Sheet.'; } else m.className='msg info small';
   const url=linkFor(noSample);
   const pre=m.textContent&&!SEND_URL?m.textContent+' ':''; try{ await navigator.clipboard.writeText(url); m.textContent=pre+'Copied! Paste it into your assignment.'; }catch(e){ m.textContent=pre+'Copy this link: '+url; }
 }
+function bankShow(open){ const b=$('#bankBox'); b.classList.toggle('closed',!open); $('#bankToggle').textContent=open?'Hide word bank':'Show word bank'; $('#bankToggle').setAttribute('aria-expanded',String(open)); }
+$('#bankToggle').onclick=()=>bankShow($('#bankBox').classList.contains('closed'));
 $('#lockLink').onclick=()=>copyLink(false); $('#lockLink2').onclick=()=>copyLink(true);
 const GS_CODE="/**\n * CER Practice: student writing and your feedback, in YOUR Google Sheet.\n * No AI is used. Student writing goes only into this spreadsheet. Students do not sign in.\n *\n * SET UP (about 5 minutes; the Teacher Setup Guide has the same steps in plain words)\n * 1. Make a new Google Sheet in your school Google account. Name it \"CER Practice - Student Work\".\n * 2. In the Sheet: Extensions > Apps Script. Delete everything in the code box, paste ALL of this file, press Save (disk icon).\n * 3. Deploy > New deployment > click the gear > Web app.\n *      Execute as: Me\n *      Who has access: Anyone\n *    Press Deploy. Google asks you to approve: Authorize access > pick your account > Advanced >\n *    \"Go to (project name)\" > Allow. (This lets the script write into YOUR Sheet only.)\n * 4. Copy the Web app URL (starts with https://script.google.com/ and ends with /exec).\n * 5. Open the CER Practice page > \"For teachers\" (bottom) > paste the link > \"Use this link\" > \"Send a test row\".\n *    A \"Student Work\" tab appears in this Sheet with a TEST row. Then copy a student link for your assignment.\n *\n * GIVING FEEDBACK: reload the Sheet. A \"CER Practice\" menu appears at the top. Click CER Practice > Give feedback.\n * Students see your feedback on the CER Practice page when they type the feedback code they got after sending.\n * Only people who can edit this Sheet can open the feedback screen.\n *\n * If \"Anyone\" is not in the list, your school has turned it off. Students can still use\n * Download my work, Copy my work or Print and turn that in.\n *\n * If you change this code later: Deploy > Manage deployments > pencil > Version: New version > Deploy.\n * (The link stays the same.)\n */\n\nconst SHEET_NAME = 'Student Work';\nconst HEADERS = ['Received','Student','Class or period','Subject','Set / question','Attempt',\n  'I notice','In common','Corner A','Corner B','Corner C','Corner D','Final choice',\n  'Tell (Claim)','Find (Evidence)','Show (Reasoning)','Test (Evaluation)','Scratch work','Full CER paragraph',\n  'Checklist items checked (of 7)','Confidence (1-4)','What helped','Next time I will','Page version',\n  'Feedback code','Teacher feedback','Claim is clear','Evidence fits','Reasoning connects','Feedback saved'];\n// Header colors follow the CER color code: Claim red, Evidence green, Reasoning yellow, Evaluation lavender.\nconst HEADER_COLORS = {14:'#ffc9c4', 15:'#c8ecb6', 16:'#fff0a6', 17:'#e6dfff', 19:'#fde7b0',\n  25:'#cdeefd', 26:'#cdeefd', 27:'#ffc9c4', 28:'#c8ecb6', 29:'#fff0a6', 30:'#cdeefd'};\nconst COL = {}; HEADERS.forEach((h, i) => COL[h] = i + 1);\nconst CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;\n\n/* ---------- Menu in the Sheet ---------- */\nfunction onOpen() {\n  SpreadsheetApp.getUi().createMenu('CER Practice')\n    .addItem('Give feedback', 'openFeedback')\n    .addToUi();\n}\n\nfunction openFeedback() {\n  const html = HtmlService.createHtmlOutput(FEEDBACK_HTML_()).setWidth(1100).setHeight(720);\n  SpreadsheetApp.getUi().showModalDialog(html, 'CER Practice: give feedback');\n}\n\n/* ---------- Student work arrives (from the CER Practice page) ---------- */\nfunction doPost(e) {\n  try {\n    save_(JSON.parse(e.postData.contents));\n    return out_({ ok: true });\n  } catch (err) {\n    return out_({ ok: false });\n  }\n}\n\n// Used only if the page is served by this script (google.script.run).\nfunction submitWork(data) { save_(data); return true; }\nfunction getFeedback(code) { return lookup_(code); }\n\n// ?code=ABC234 returns that one piece of work and its feedback (students type the code on the page).\n// Opening the link with nothing after it shows a check message (or serves the page, if you added an HTML file named Index).\nfunction doGet(e) {\n  const p = (e && e.parameter) || {};\n  if (p.code !== undefined) {\n    const cb = /^[A-Za-z_$][\\w$]{0,40}$/.test(p.callback || '') ? p.callback : '';\n    return out_(lookup_(p.code), cb);\n  }\n  try {\n    return HtmlService.createHtmlOutputFromFile('Index')\n      .setTitle('CER Practice')\n      .addMetaTag('viewport', 'width=device-width, initial-scale=1')\n      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);\n  } catch (err) {\n    return ContentService.createTextOutput('Your CER Practice link is working. Paste this page’s address into the CER Practice page under \"For teachers\".');\n  }\n}\n\n/* ---------- Sheet helpers ---------- */\nfunction sheet_() {\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n  let sh = ss.getSheetByName(SHEET_NAME);\n  let fresh = false;\n  if (!sh) {\n    sh = ss.insertSheet(SHEET_NAME);\n    sh.appendRow(HEADERS);\n    sh.setFrozenRows(1);\n    sh.setFrozenColumns(2);\n    sh.setColumnWidths(7, 13, 260);\n    fresh = true;\n  }\n  if (fresh || sh.getLastColumn() < HEADERS.length) {\n    const head = sh.getRange(1, 1, 1, HEADERS.length);\n    head.setValues([HEADERS]).setFontWeight('bold').setBackground('#e4d3f7').setWrap(true);\n    Object.keys(HEADER_COLORS).forEach(c => sh.getRange(1, Number(c)).setBackground(HEADER_COLORS[c]));\n  }\n  return sh;\n}\n\nfunction save_(d) {\n  if (!d || typeof d !== 'object') throw new Error('no data');\n  const lock = LockService.getScriptLock();\n  lock.waitLock(15000);\n  try {\n    const sh = sheet_();\n    const code = CODE_RE.test(normCode_(d.code)) ? normCode_(d.code) : '';\n    const row = [\n      new Date(),\n      c_(d.student, 80), c_(d.klass, 40), c_(d.subject, 80), c_(d.set, 400), Number(d.attempt) || 1,\n      c_(d.notice), c_(d.common), c_(d.A), c_(d.B), c_(d.C), c_(d.D), c_(d.pick, 200),\n      c_(d.tell), c_(d.find), c_(d.show), c_(d.evaluate), c_(d.scratch), c_(d.paragraph, 6000),\n      Number(d.checks) || 0, Number(d.conf) || '', c_(d.strats, 300), c_(d.next, 400), c_(d.version, 40),\n      code, '', '', '', '', ''\n    ];\n    sh.appendRow(row);\n    const r = sh.getLastRow();\n    sh.getRange(r, 1, 1, HEADERS.length).setWrap(true).setVerticalAlignment('top');\n    sh.getRange(r, 1).setNumberFormat('m/d/yyyy h:mm am/pm');\n  } finally {\n    lock.release();\n  }\n}\n\n// A student's code shows only that one piece of work and its feedback. No name is sent back.\nfunction lookup_(raw) {\n  const code = normCode_(raw);\n  if (!CODE_RE.test(code)) return { ok: false, reason: 'format' };\n  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);\n  if (!sh || sh.getLastRow() < 2) return { ok: false, reason: 'notfound' };\n  const vals = sh.getRange(2, 1, sh.getLastRow() - 1, HEADERS.length).getValues();\n  for (let i = vals.length - 1; i >= 0; i--) {\n    const v = vals[i];\n    if (String(v[COL['Feedback code'] - 1]) !== code) continue;\n    const g = h => v[COL[h] - 1];\n    return {\n      ok: true, set: String(g('Set / question')), received: fmt_(g('Received')),\n      tell: String(g('Tell (Claim)')), find: String(g('Find (Evidence)')), show: String(g('Show (Reasoning)')), evaluate: String(g('Test (Evaluation)')),\n      feedback: String(g('Teacher feedback')), claim: String(g('Claim is clear')), evidence: String(g('Evidence fits')), reasoning: String(g('Reasoning connects')),\n      saved: fmt_(g('Feedback saved'))\n    };\n  }\n  return { ok: false, reason: 'notfound' };\n}\n\n/* ---------- Feedback screen (runs inside the Sheet, for editors only) ---------- */\nfunction listWork() {\n  const sh = sheet_();\n  if (sh.getLastRow() < 2) return [];\n  const start = Math.max(2, sh.getLastRow() - 499);\n  const vals = sh.getRange(start, 1, sh.getLastRow() - start + 1, HEADERS.length).getValues();\n  return vals.map((v, i) => {\n    const g = h => v[COL[h] - 1];\n    return {\n      row: start + i, received: fmt_(g('Received')), student: String(g('Student')), klass: String(g('Class or period')),\n      subject: String(g('Subject')), set: String(g('Set / question')), attempt: Number(g('Attempt')) || 1,\n      pick: String(g('Final choice')), tell: String(g('Tell (Claim)')), find: String(g('Find (Evidence)')),\n      show: String(g('Show (Reasoning)')), evaluate: String(g('Test (Evaluation)')), paragraph: String(g('Full CER paragraph')),\n      scratch: String(g('Scratch work')), conf: String(g('Confidence (1-4)')), next: String(g('Next time I will')),\n      code: String(g('Feedback code')), feedback: String(g('Teacher feedback')),\n      claim: String(g('Claim is clear')), evidence: String(g('Evidence fits')), reasoning: String(g('Reasoning connects')),\n      saved: fmt_(g('Feedback saved'))\n    };\n  }).reverse();\n}\n\nfunction saveFeedback(row, f) {\n  const sh = sheet_();\n  row = Number(row);\n  if (!(row >= 2 && row <= sh.getLastRow())) throw new Error('That row is not in the Sheet any more.');\n  const yn = v => (v === 'Yes' || v === 'Not yet') ? v : '';\n  const now = new Date();\n  sh.getRange(row, COL['Teacher feedback'], 1, 5).setValues([[\n    c_(f && f.feedback, 3000), yn(f && f.claim), yn(f && f.evidence), yn(f && f.reasoning), now\n  ]]);\n  sh.getRange(row, COL['Feedback saved']).setNumberFormat('m/d/yyyy h:mm am/pm');\n  return fmt_(now);\n}\n\n/* ---------- Small helpers ---------- */\n// Clean one value: limit its length, and stop spreadsheet formulas (a cell that starts with = + - @).\nfunction c_(v, max) {\n  let s = String(v == null ? '' : v).slice(0, max || 3000);\n  if (/^[=+\\-@\\t\\r]/.test(s)) s = \"'\" + s;\n  return s;\n}\nfunction normCode_(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); }\nfunction fmt_(d) {\n  return d instanceof Date ? Utilities.formatDate(d, Session.getScriptTimeZone(), 'EEE, MMM d, yyyy h:mm a') : String(d || '');\n}\nfunction out_(o, callback) {\n  if (callback) return ContentService.createTextOutput(callback + '(' + JSON.stringify(o) + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction FEEDBACK_HTML_() {\n  return String.raw`<!DOCTYPE html><html><head><base target=\"_top\"><meta charset=\"utf-8\">\n<style>\n:root{--ink:#2b1a45;--c:#ef4b43;--cf:#ffc9c4;--e:#4caf3a;--ef:#c8ecb6;--r:#ffd21f;--rf:#fff0a6;--q:#5ecbf8;--qf:#cdeefd;--t:#b9a6ff;--tf:#e6dfff}\n*{box-sizing:border-box}body{margin:0;font-family:Verdana,system-ui,sans-serif;color:var(--ink);font-size:14px}\n.wrap{display:grid;grid-template-columns:290px 1fr;height:100vh}\n.list{border-right:3px solid var(--ink);overflow:auto;background:#f6f0ff}\n.filters{position:sticky;top:0;background:#4b1d7c;color:#fff;padding:8px;display:grid;gap:6px}\n.filters select,.filters input{width:100%;padding:5px 8px;border-radius:8px;border:0;font:inherit}\n.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #d8c8f0;background:none;padding:8px 10px;font:inherit;color:inherit;cursor:pointer}\n.item:hover{background:#ece3fb}.item.on{background:#ffd21f}\n.item small{display:block;opacity:.8}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#bbb}.dot.done{background:var(--e)}\n.main{overflow:auto;padding:14px 18px;display:grid;gap:10px;align-content:start}\nh2{margin:0;font-size:18px}.meta{font-size:13px;opacity:.85}\n.q{background:var(--qf);border:2px solid var(--q);border-radius:10px;padding:6px 10px}\n.part{border:3px solid var(--ink);border-radius:12px;overflow:hidden}\n.part b{display:block;padding:3px 10px;border-bottom:2px solid var(--ink)}.part div{padding:6px 10px;white-space:pre-wrap;min-height:1.6em}\n.pc b{background:var(--c)}.pc div{background:var(--cf)}.pe b{background:var(--e)}.pe div{background:var(--ef)}\n.pr b{background:var(--r)}.pr div{background:var(--rf)}.pt b{background:var(--t)}.pt div{background:var(--tf)}\n.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.checks{display:grid;gap:6px;border:2px dashed #b69ae0;border-radius:12px;padding:8px 10px}\n.ck{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ck span{min-width:200px;font-weight:bold;border-radius:999px;padding:1px 10px;border:2px solid var(--ink)}\n.ck button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:2px 12px;font:inherit;cursor:pointer}\n.ck button[aria-pressed=true]{background:#ffd21f;font-weight:bold}\n.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:2px solid #b69ae0;background:#f6f0ff;border-radius:999px;padding:2px 10px;font:inherit;font-size:13px;cursor:pointer}\n.chip.c{border-color:var(--c);background:var(--cf)}.chip.e{border-color:var(--e);background:var(--ef)}.chip.r{border-color:#d4a800;background:var(--rf)}\ntextarea{width:100%;min-height:110px;border:2px solid var(--ink);border-radius:10px;padding:8px;font:inherit}\n.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}\n.btn{border:3px solid var(--ink);background:#fff;border-radius:10px;padding:7px 14px;font:inherit;font-weight:bold;cursor:pointer}.btn.p{background:#4b1d7c;color:#fff;border-color:#4b1d7c}\n.msg{font-weight:bold}.code{font-family:monospace;font-size:15px;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:0 6px}\n.empty{padding:30px;font-size:16px}\ndetails summary{cursor:pointer;font-weight:bold}\n<\/style><\/head><body>\n<div class=\"wrap\"><div class=\"list\"><div class=\"filters\">\n<select id=\"fShow\" aria-label=\"Show\"><option value=\"todo\">Needs feedback<\/option><option value=\"all\">All work<\/option><option value=\"done\">Feedback given<\/option><\/select>\n<select id=\"fClass\" aria-label=\"Class\"><option value=\"\">All classes<\/option><\/select>\n<input id=\"fFind\" placeholder=\"Find a name or set\" aria-label=\"Find a name or set\"><\/div><div id=\"items\"><\/div><\/div>\n<div class=\"main\" id=\"main\"><div class=\"empty\">Loading student work...<\/div><\/div><\/div>\n<script>\nlet W=[],CUR=null,F={};\nconst $=s=>document.querySelector(s);\nconst esc=t=>String(t==null?'':t).replace(/[&<>\"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[m]));\nconst QUICK=[['c','Your Claim answers the question clearly.'],['c','Make your Claim one clear choice: \"I think ___.\"'],['e','Great Evidence! It is something you can see, read or count.'],['e','Add one more detail as Evidence: \"I see ___.\"'],['r','Your Reasoning connects your Evidence to your Claim.'],['r','Connect your Evidence to your Claim with \"because\" or \"this shows.\"'],['','Try another answer next time and prove it too.']];\nfunction load(){google.script.run.withSuccessHandler(w=>{W=w;fillClasses();list();pickFirst();}).withFailureHandler(e=>{$('#main').innerHTML='<div class=\"empty\">Could not load: '+esc(e.message)+'<\/div>';}).listWork();}\nfunction fillClasses(){const k=[...new Set(W.map(x=>x.klass).filter(Boolean))].sort();$('#fClass').innerHTML='<option value=\"\">All classes<\/option>'+k.map(x=>'<option>'+esc(x)+'<\/option>').join('');}\nfunction shown(){const s=$('#fShow').value,k=$('#fClass').value,f=$('#fFind').value.trim().toLowerCase();return W.filter(x=>(s==='all'||(s==='todo'?!x.saved:!!x.saved))&&(!k||x.klass===k)&&(!f||(x.student+' '+x.set).toLowerCase().includes(f)));}\nfunction list(){const L=shown();$('#items').innerHTML=L.length?L.map(x=>'<button class=\"item'+(CUR&&CUR.row===x.row?' on':'')+'\" data-r=\"'+x.row+'\"><span class=\"dot'+(x.saved?' done':'')+'\"><\/span><b>'+esc(x.student||'(no name)')+'<\/b>'+(x.klass?' ('+esc(x.klass)+')':'')+'<small>'+esc(x.set.slice(0,70))+'<\/small><small>'+esc(x.received)+'<\/small><\/button>').join(''):'<div class=\"empty\">Nothing here.<\/div>';\n document.querySelectorAll('.item').forEach(b=>b.onclick=()=>show(W.find(x=>x.row===+b.dataset.r)));}\nfunction pickFirst(){const L=shown();if(L.length)show(L[0]);else{CUR=null;$('#main').innerHTML='<div class=\"empty\">No student work '+($('#fShow').value==='todo'?'needs feedback right now.':'here yet.')+'<\/div>';list();}}\nfunction part(cls,name,txt){return '<div class=\"part '+cls+'\"><b>'+name+'<\/b><div>'+esc(txt||'(blank)')+'<\/div><\/div>';}\nfunction ck(k,label,cls){return '<div class=\"ck\"><span style=\"background:var(--'+cls+'f)\">'+label+'<\/span>'+['Yes','Not yet'].map(v=>'<button type=\"button\" data-k=\"'+k+'\" data-v=\"'+v+'\" aria-pressed=\"'+(F[k]===v)+'\">'+v+'<\/button>').join('')+'<\/div>';}\nfunction show(x){CUR=x;F={claim:x.claim,evidence:x.evidence,reasoning:x.reasoning};\n $('#main').innerHTML='<h2>'+esc(x.student||'(no name)')+(x.klass?' ('+esc(x.klass)+')':'')+'<\/h2><div class=\"meta\">'+esc(x.subject)+' &middot; '+esc(x.received)+(x.attempt>1?' &middot; try '+esc(x.attempt):'')+(x.code?' &middot; feedback code <span class=\"code\">'+esc(x.code.slice(0,3)+'-'+x.code.slice(3))+'<\/span>':' &middot; no feedback code')+'<\/div>'+\n '<div class=\"q\"><b>Question / set:<\/b> '+esc(x.set)+(x.pick?'<br><b>Final choice:<\/b> '+esc(x.pick):'')+'<\/div>'+\n '<div class=\"grid\">'+part('pc','Tell (Claim)',x.tell)+part('pe','Find (Evidence)',x.find)+part('pr','Show (Reasoning)',x.show)+part('pt','Test (Evaluation)',x.evaluate)+'<\/div>'+\n '<details><summary>Full paragraph and more<\/summary><p>'+esc(x.paragraph)+'<\/p>'+(x.scratch?'<p><b>Scratch work:<\/b> '+esc(x.scratch)+'<\/p>':'')+(x.next?'<p><b>Next time I will:<\/b> '+esc(x.next)+'<\/p>':'')+(x.conf?'<p><b>How sure (1-4):<\/b> '+esc(x.conf)+'<\/p>':'')+'<\/details>'+\n '<div class=\"checks\">'+ck('claim','Claim is clear','c')+ck('evidence','Evidence fits','e')+ck('reasoning','Reasoning connects','r')+'<\/div>'+\n '<div><b>Feedback for the student<\/b> <small>(they see it when they type their code on the CER Practice page)<\/small><\/div><div class=\"chips\">'+QUICK.map((q,i)=>'<button type=\"button\" class=\"chip '+q[0]+'\" data-q=\"'+i+'\">'+esc(q[1])+'<\/button>').join('')+'<\/div>'+\n '<textarea id=\"fb\" maxlength=\"3000\" aria-label=\"Feedback for the student\"><\/textarea><div class=\"row\"><button class=\"btn p\" id=\"save\">Save feedback<\/button><button class=\"btn\" id=\"saveNext\">Save and go to next<\/button><span class=\"msg\" id=\"msg\">'+(x.saved?'Feedback saved '+esc(x.saved):'')+'<\/span><\/div>';\n $('#fb').value=x.feedback;\n document.querySelectorAll('.ck button').forEach(b=>b.onclick=()=>{F[b.dataset.k]=F[b.dataset.k]===b.dataset.v?'':b.dataset.v;document.querySelectorAll('.ck button[data-k='+b.dataset.k+']').forEach(o=>o.setAttribute('aria-pressed',String(F[o.dataset.k]===o.dataset.v)));});\n document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const t=$('#fb');t.value=(t.value.trim()?t.value.trim()+' ':'')+QUICK[+b.dataset.q][1];t.focus();});\n $('#save').onclick=()=>save(false);$('#saveNext').onclick=()=>save(true);list();}\nfunction save(next){const x=CUR,data={feedback:$('#fb').value,claim:F.claim||'',evidence:F.evidence||'',reasoning:F.reasoning||''};$('#msg').textContent='Saving...';\n google.script.run.withSuccessHandler(when=>{Object.assign(x,data,{saved:when});if(next){const L=shown().filter(y=>y.row!==x.row);if(L.length)show(L[0]);else pickFirst();}else{show(x);$('#msg').textContent='Feedback saved '+when;}}).withFailureHandler(e=>{$('#msg').textContent='Not saved: '+e.message;}).saveFeedback(x.row,data);}\n$('#fShow').onchange=pickFirst;$('#fClass').onchange=pickFirst;$('#fFind').oninput=list;\nload();\n<\/script><\/body><\/html>`;\n}\n";
 $('#copyGs').onclick=async()=>{ const m=$('#gsMsg'); try{ await navigator.clipboard.writeText(GS_CODE); m.textContent='Copied! Now paste it into Apps Script (click in the code box, Ctrl+V once).'; }catch(e){ m.innerHTML='Your browser did not allow copying. Use Download the script instead.'; } };
@@ -1173,6 +1250,82 @@ function renderSort(){
   const own=$('#sortOwn'); if(own) own.onclick=()=>{ TAB='any'; loadSet(SETS.find(s=>s.id==='free')); };
 }
 
+/* ---------- Teacher's own reading + questions ---------- */
+function qmAdd(type,d){
+  const box=document.createElement('div'); box.className='qmitem'; box.dataset.type=type; d=d||{};
+  if(type==='mc'){
+    box.innerHTML='<div class="qmhead"><span>Multiple-choice question</span><button class="btn small" type="button" data-del>Remove</button></div><label>Question<input data-f="q" maxlength="200"></label>'+
+      [0,1,2,3].map(i=>'<div class="row"><label><input type="radio" name="'+Math.random().toString(36).slice(2)+'" data-ok="'+i+'"'+((d.a||0)===i?' checked':'')+'> right answer</label><input data-c="'+i+'" maxlength="200" placeholder="Choice '+LET[i]+(i>1?' (optional)':'')+'" style="flex:1"></div>').join('')+
+      '<label>Why it is right <span class="small">(optional; students see it after they get it right)</span><input data-f="why" maxlength="300"></label>';
+    const nm=box.querySelector('[data-ok]').name; box.querySelectorAll('[data-ok]').forEach(r=>r.name=nm);
+    box.querySelector('[data-f=q]').value=d.q||''; (d.choices||[]).forEach((c,i)=>{ box.querySelector('[data-c="'+i+'"]').value=c; });
+  } else {
+    box.innerHTML='<div class="qmhead"><span>"Claim, evidence or reasoning?" question</span><button class="btn small" type="button" data-del>Remove</button></div><label>Sentence<input data-f="quote" maxlength="300" placeholder="Example: This shows that students want a quiet place."></label><label>Right answer<select data-f="cer"><option value="c">Claim</option><option value="e">Evidence</option><option value="r">Reasoning</option></select></label><label>Why <span class="small">(optional)</span><input data-f="why" maxlength="300"></label>';
+    box.querySelector('[data-f=quote]').value=d.quote||''; box.querySelector('[data-f=cer]').value=d.cer||'c';
+  }
+  box.querySelector('[data-f=why]').value=d.why||'';
+  box.querySelector('[data-del]').onclick=()=>box.remove();
+  $('#qm-items').appendChild(box);
+}
+function qmRead(){
+  const items=[...document.querySelectorAll('#qm-items .qmitem')].map(b=>{
+    const why=b.querySelector('[data-f=why]').value.trim();
+    if(b.dataset.type==='mc'){
+      const raw=[0,1,2,3].map(i=>b.querySelector('[data-c="'+i+'"]').value.trim());
+      const okIdx=+((b.querySelector('[data-ok]:checked')||{}).dataset||{ok:0}).ok;
+      const keep=raw.map((c,i)=>[c,i]).filter(x=>x[0]); const a=keep.findIndex(x=>x[1]===okIdx);
+      return {q:b.querySelector('[data-f=q]').value.trim(),choices:keep.map(x=>x[0]),a,why};
+    }
+    return {q:'Claim, evidence or reasoning?',quote:b.querySelector('[data-f=quote]').value.trim(),cer:b.querySelector('[data-f=cer]').value,why};
+  });
+  return {title:$('#qm-title').value.trim(),reading:$('#qm-reading').value.trim(),write:$('#qm-write').value.trim(),items};
+}
+const qs=(v,n)=>String(v==null?'':v).slice(0,n);
+function qmClean(d){
+  if(!d||typeof d!=='object') return null;
+  const items=(Array.isArray(d.items)?d.items:[]).slice(0,10).map(it=>{
+    if(it&&['c','e','r'].includes(it.cer)) return {q:'Claim, evidence or reasoning?',quote:qs(it.quote,300),cer:it.cer,why:qs(it.why,300)};
+    const ch=(Array.isArray(it&&it.choices)?it.choices:[]).slice(0,4).map(c=>qs(c,200)).filter(Boolean);
+    const a=Number.isInteger(it&&it.a)?it.a:-1;
+    return {q:qs(it&&it.q,200),choices:ch,a,why:qs(it&&it.why,300)};
+  }).filter(it=>it.cer?it.quote:(it.q&&it.choices.length>=2&&it.a>=0&&it.a<it.choices.length));
+  const title=qs(d.title,80)||'My reading', reading=qs(d.reading,4000), write=qs(d.write,300);
+  if(!items.length&&!write) return null;
+  const set={id:'myquiz',subj:'mine',kind:'quiz',group:'My reading',title,items,write:write||'Write a CER answer about the reading.',mine:{title,reading,write,items}};
+  if(reading) set.reading={title,text:reading};
+  return set;
+}
+function qmProblems(d){
+  const p=[]; if(!d.items.length&&!d.write) p.push('Add at least one question or a final CER question.');
+  d.items.forEach((it,i)=>{ const n='Question '+(i+1)+': ';
+    if(it.cer){ if(!it.quote)p.push(n+'type the sentence.'); }
+    else { if(!it.q)p.push(n+'type the question.'); if(it.choices.length<2)p.push(n+'type at least two choices.'); else if(it.a<0)p.push(n+'mark a choice that has words in it as the right answer.'); } });
+  return p;
+}
+const b64u={
+  enc:b=>{ let t=''; for(let i=0;i<b.length;i+=8192) t+=String.fromCharCode(...b.subarray(i,i+8192)); return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); },
+  dec:t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
+};
+async function packQuiz(d){
+  const raw=new TextEncoder().encode(JSON.stringify(d));
+  if(window.CompressionStream){ const buf=await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'z'+b64u.enc(new Uint8Array(buf)); }
+  return 'j'+b64u.enc(raw);
+}
+async function unpackQuiz(t){
+  try{
+    const kind=t[0], bytes=b64u.dec(t.slice(1));
+    const txt=kind==='z'?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():new TextDecoder().decode(bytes);
+    return qmClean(JSON.parse(txt));
+  }catch(e){ return null; }
+}
+$('#qm-addMc').onclick=()=>qmAdd('mc'); $('#qm-addCer').onclick=()=>qmAdd('cer');
+$('#qm-try').onclick=()=>{
+  const d=qmRead(), m=$('#qm-msg'), pr=qmProblems(d);
+  if(pr.length){ m.hidden=false; m.textContent=pr.join(' '); return; }
+  m.hidden=true; const set=qmClean(d); if(!set){ m.hidden=false; m.textContent='Add at least one question.'; return; }
+  CUR=null; loadSet(set);
+};
+
 /* ---------- Quick checks ---------- */
 function renderQuiz(){
   const v=$('#sortView'), Q=S.quiz, N=CUR.items.length, rd=CUR.reading;
@@ -1215,14 +1368,19 @@ function renderQuiz(){
 })();
 
 /* ---------- Start ---------- */
-(function init(){
+(async function init(){
   const h=new URLSearchParams(location.hash.replace(/^#/,''));
+  if(h.get('set')==='myquiz'&&h.get('quiz')){ const q=await unpackQuiz(h.get('quiz')); if(q){ q.packed=h.get('quiz'); SETS.push(q); } }
   SAMPLE_OK=h.get('sample')!=='0';
+  $('#level').onchange=levelChanged;
+  const lv=h.get('level'); if(LEVELS[lv]){ LEVEL=lv; $('#level').value=lv; }
+  BANK_OFF=h.get('bank')==='0'; if(BANK_OFF){ $('#bankBox').hidden=true; $('#tNoBank').checked=true; }
   const su=(h.get('send')||'').trim(); if(SEND_RE.test(su)) SEND_URL=su;
   const sup=h.get('support'); if(['frames','starters','none'].includes(sup)) $('#support').value=sup;
   let start=SETS.find(s=>s.id===h.get('set'))||SETS[0];
   if(h.get('lock')==='1' && h.get('set') && start.id===h.get('set')){ LOCK=true; $('#picker').querySelector('.tabs').hidden=true; $('#chips').hidden=true; $('#maker').hidden=true; }
   TAB=start.subj; CUR=start; S=freshState(false); S.support=$('#support').value; if(start.kind==='mood'&&h.get('topic')) S.topic=h.get('topic').slice(0,80); if(start.kind==='free'&&h.get('q')){ S.prompt=h.get('q').slice(0,1500); S.promptLocked=true; } render();
+  if(LOCK&&LEVELS[lv]) $('#lvlRow').hidden=true;
   if(LOCK){ $('#tabs').hidden=true; $('#chips').hidden=true; $('#maker').hidden=true; }
 })();
 </script>

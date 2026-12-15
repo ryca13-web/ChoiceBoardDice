@@ -489,7 +489,7 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 <p><strong>Tip:</strong> for "Any question", type or pick a grade-level prompt first, then copy the link. The question is locked in.</p>
 <p><strong>Level (TK-2, 3-5, 6-8, 9-12):</strong> above "Check my work" there is a <strong>Level</strong> menu. It changes the wording of <strong>Check my work</strong> and <strong>Think about my thinking</strong> for early elementary, late elementary, middle school or high school. Pick it before you copy the link. The link keeps your level, and students cannot change it.</p>
 <p><strong>Hide the word bank:</strong> in <strong>For teachers</strong>, tick <strong>Hide the word bank in this student link</strong> before you copy it. Students can also fold the word bank away with its <strong>Hide word bank</strong> button.</p>
-<p><strong>Social Studies tab:</strong> <strong>Analyze the news</strong> is a current-events organizer. Students tap who, what, where, when, why and how it made them feel, then write a one-sentence summary (Claim), a detail (Evidence), what it means and why it matters (Reasoning), and a concluding sentence on how it supports their topic sentence (Evaluation). If you type the story headline before you copy the link, it goes in the link. Their picks go in the Sheet's "I notice" column.</p><h3>Your own reading and questions</h3>
+<p><strong>Social Studies tab:</strong> <strong>Analyze the news</strong> is a current-events organizer. Students tap who, what, where, when, why and how it made them feel, then write a one-sentence summary (Claim), a detail (Evidence), what it means and why it matters (Reasoning), and a concluding sentence on how it supports their topic sentence (Evaluation). If you type the story headline before you copy the link, it goes in the link. Their picks go in the Sheet's "I notice" column.</p><p><strong>Go deeper (advanced):</strong> at the bottom of <strong>Analyze the news</strong> is a folded <strong>Go deeper</strong> section: Core Democratic Values (CDV), 5 facts, vocabulary, SOAPSTONE, ethos/pathos/logos, another perspective, agree or disagree, quiz and discussion questions, and takeaway with a star rating. Tick <strong>in student link</strong> on the parts you want, then copy the student link. Students see only the parts you ticked (none if you tick none). Their answers go in the Sheet's "Scratch work" column.</p><h3>Your own reading and questions</h3>
 <ol>
 <li>Click the <strong>Make your own</strong> tab, then open <strong>📖 Reading + questions</strong>.</li>
 <li>Type a title and paste your reading passage (up to about a page).</li>
@@ -603,6 +603,13 @@ dl.cer dd{margin:0 0 6px}
 .nbtn[aria-pressed="true"]{background:#ffd21f;border-color:#2b1a45}
 .newsview textarea,.newsview input{width:100%;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit}
 .newsview .ndetail{font-size:.85rem;font-weight:700}
+.advbox summary{cursor:pointer;font-size:1.05rem}
+.advpart{border-top:2px dashed #b69ae0;padding-top:8px;margin-top:10px}
+.advpart h4{margin:0 0 4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.advpick input{width:auto;margin:0 4px 0 0;vertical-align:middle}
+.advpick{font-size:.8rem;font-weight:400;background:#f6f0ff;border:1px solid #b69ae0;border-radius:999px;padding:1px 8px}
+.advlist{display:grid;gap:6px}.advrow{display:flex;gap:8px;align-items:center}
+.advpairs{display:grid;grid-template-columns:1fr 2fr;gap:6px 10px;align-items:center}
 .nhead{background:var(--purple-2);color:#fff;border-radius:14px;padding:10px 14px}
 .nhead h2{margin:0;font-size:1.25rem}
 .sortq{background:var(--ask);border:3px solid var(--line);border-radius:18px;padding:10px 16px;display:grid;gap:4px}
@@ -632,7 +639,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-20",
+  version: "wodb-cer-21",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -864,7 +871,7 @@ function freshState(keepBoard){
   };
 }
 function getv(p){return p.includes('.')?p.split('.').reduce((o,k)=>o&&o[k],S):S[p]}
-function setv(p,v){ if(p.includes('.')){const a=p.split('.');S[a[0]][a[1]]=v}else S[p]=v }
+function setv(p,v){ const a=p.split('.'); let o=S; for(let i=0;i<a.length-1;i++) o=o[a[i]]; o[a[a.length-1]]=v; }
 function dirty(){return !S.sent && !!(S.notice||S.common||S.tell||S.find||S.show||S.evaluate||S.final||S.pickText||S.scratch||(!S.promptLocked&&S.prompt)||Object.values(S.notes).some(Boolean)||(S.news&&Object.values(S.news).some(v=>v.length)))}
 function syncDom(){ $$('[data-bind]').forEach(el=>{el.value=getv(el.dataset.bind)||''}); }
 
@@ -1161,13 +1168,13 @@ const showCode=c=>c?c.slice(0,3)+'-'+c.slice(3):'';
 function payload(){
   const lab=(CUR.kind==='scene'||CUR.kind==='free')?S.pickText:(S.pick?S.pick+' ('+setLabelFor(CUR,LET.indexOf(S.pick))+')':'');
   return {student:S.name.trim(),klass:S.klass.trim(),subject:SUBJ[CUR.subj]+(CUR.mkSubj?' / '+CUR.mkSubj:''),set:CUR.title+(CUR.kind==='scene'?' - '+CUR.question:'')+(CUR.kind==='mood'?' - '+S.topic.trim():'')+(CUR.kind==='free'?' - '+S.prompt.trim().slice(0,300):'')+(CUR.kind==='news'?' - Story '+S.story+(S.news.headline.trim()?': '+S.news.headline.trim():''):''),attempt:S.attempt,
-    notice:CUR.kind==='news'?newsText():S.notice,common:CUR.kind==='news'?newsDetails():S.common,A:S.notes.A,B:S.notes.B,C:S.notes.C,D:S.notes.D,pick:lab,tell:S.tell,find:S.find,show:S.show,evaluate:S.evaluate,scratch:S.scratch,
+    notice:CUR.kind==='news'?newsText():S.notice,common:CUR.kind==='news'?newsDetails():S.common,A:S.notes.A,B:S.notes.B,C:S.notes.C,D:S.notes.D,pick:lab,tell:S.tell,find:S.find,show:S.show,evaluate:S.evaluate,scratch:CUR.kind==='news'?advText():S.scratch,
     code:S.code||'',paragraph:(S.final.trim()||[S.tell,S.find,S.show,...(CUR.kind==='news'?[S.evaluate]:[])].map(x=>x.trim()).filter(Boolean).join(' ')),checks:S.checks.length,conf:S.conf,strats:S.strats.join('; '),next:S.next,version:CONFIG.version};
 }
 function workText(){
   const p=payload(); const L=[];
   L.push('Name: '+p.student+(p.klass?'  ('+p.klass+')':'')+'   Date: '+new Date().toLocaleDateString()); L.push('Set: '+p.set); L.push('');
-  if(p.scratch)L.push('Scratch work: '+p.scratch); const nw=CUR.kind==='news'; if(p.notice)L.push((nw?'My news picks: ':'I notice: ')+p.notice); if(p.common)L.push((nw?'My details: ':'In common: ')+p.common);
+  if(p.scratch)L.push((CUR.kind==='news'?'Go deeper: ':'Scratch work: ')+p.scratch); const nw=CUR.kind==='news'; if(p.notice)L.push((nw?'My news picks: ':'I notice: ')+p.notice); if(p.common)L.push((nw?'My details: ':'In common: ')+p.common);
   ['A','B','C','D'].forEach(l=>{ if(p[l])L.push('Corner '+l+': '+p[l]); });
   if(p.pick)L.push('My final choice: '+p.pick); L.push('');
   L.push('TELL (claim): '+p.tell); L.push('FIND (evidence): '+p.find); L.push('SHOW (reasoning): '+p.show); if(p.evaluate)L.push('TEST (evaluation): '+p.evaluate); L.push('');
@@ -1185,7 +1192,7 @@ window.addEventListener('beforeprint',()=>{
   const row=(h,t)=>t?'<p class="pv-h">'+h+'</p><p>'+esc(t)+'</p>':'';
   pv.innerHTML='<h1>CER Practice</h1><p>'+esc(p.student)+(p.klass?' ('+esc(p.klass)+')':'')+'   '+new Date().toLocaleDateString()+'</p><p>'+esc(p.set)+'</p>'+
     row(CUR.kind==='news'?'My news picks':'I notice',p.notice)+row(CUR.kind==='news'?'My details':'In common',p.common)+row('Corner A',p.A)+row('Corner B',p.B)+row('Corner C',p.C)+row('Corner D',p.D)+row('My final choice',p.pick)+
-    row('Tell (claim)',p.tell)+row('Find (evidence)',p.find)+row('Show (reasoning)',p.show)+row('Test (evaluation)',p.evaluate)+row('Scratch work',p.scratch);
+    row('Tell (claim)',p.tell)+row('Find (evidence)',p.find)+row('Show (reasoning)',p.show)+row('Test (evaluation)',p.evaluate)+row(CUR.kind==='news'?'Go deeper':'Scratch work',p.scratch);
 });
 $('#sendBtn').onclick=()=>{
   const m=$('#sendMsg'); m.hidden=false;
@@ -1223,7 +1230,7 @@ $('#fbCode').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#fbGo').clic
 $('#again').onclick=()=>{ if(CUR.kind==='news') return newsNext(); S=freshState(true); S.support=$('#support').value; renderStage(); renderCER(); syncDom(); update(); const mm=$('#sendMsg'); mm.hidden=false; mm.className='msg info'; mm.textContent='Try a different answer. Your notes about the options are still here.'; window.scrollTo({top:0,behavior:'smooth'}); };
 $('#nextset').onclick=()=>{ const pool=SETS.filter(s=>s.subj===CUR.subj&&s!==CUR); loadSet((pool.length?pool:SETS)[Math.floor(Math.random()*(pool.length||SETS.length))]); };
 function linkFor(noSample){
-  const base=location.href.split('#')[0]; let h='#set='+CUR.id+'&lock=1&support='+S.support; if(CUR.id==='myquiz'&&CUR.packed)h+='&quiz='+CUR.packed; if(SEND_URL)h+='&send='+encodeURIComponent(SEND_URL); if(CUR.kind==='free'&&S.prompt.trim())h+='&q='+encodeURIComponent(S.prompt.trim().slice(0,1500)); if(CUR.kind==='mood'&&S.topic.trim())h+='&topic='+encodeURIComponent(S.topic.trim().slice(0,80)); if(CUR.kind==='news'&&S.news.headline.trim())h+='&topic='+encodeURIComponent(S.news.headline.trim().slice(0,120)); if(noSample)h+='&sample=0'; h+='&level='+LEVEL; if($('#tNoBank').checked)h+='&bank=0'; return base+h;
+  const base=location.href.split('#')[0]; let h='#set='+CUR.id+'&lock=1&support='+S.support; if(CUR.id==='myquiz'&&CUR.packed)h+='&quiz='+CUR.packed; if(SEND_URL)h+='&send='+encodeURIComponent(SEND_URL); if(CUR.kind==='free'&&S.prompt.trim())h+='&q='+encodeURIComponent(S.prompt.trim().slice(0,1500)); if(CUR.kind==='mood'&&S.topic.trim())h+='&topic='+encodeURIComponent(S.topic.trim().slice(0,80)); if(CUR.kind==='news'&&ADV.size)h+='&adv='+[...ADV].join(','); if(CUR.kind==='news'&&S.news.headline.trim())h+='&topic='+encodeURIComponent(S.news.headline.trim().slice(0,120)); if(noSample)h+='&sample=0'; h+='&level='+LEVEL; if($('#tNoBank').checked)h+='&bank=0'; return base+h;
 }
 async function copyLink(noSample){
   const m=$('#linkMsg'); m.hidden=false;
@@ -1385,7 +1392,9 @@ const NEWS=[
  {k:'feel',h:'How did it impact the world, or make you feel?',tag:'t',items:[['\u{1F602}','Joyous','amused'],['\u{1F600}','Happy','pleased'],['\u{1F622}','Sad','disappointed'],['\u{1F620}','Mad','upset'],['\u{1F631}','Shocked','scared'],['\u{1F929}','Excited','hopeful'],['\u{1F610}','Bored','neutral'],['\u{270F}\u{FE0F}','Other','explain below']]}
 ];
 const NEWS_PHRASE={where:{'My community':'in my community',Local:'in California',National:'in the United States',International:'in another part of the world',Online:'online',Extraterrestrial:'in space'},when:{Past:'in the past',Present:'recently',Ongoing:'and is still going on',Future:'in the future'}};
-function newsFresh(){ const n={headline:''}; NEWS.forEach(g=>{ n[g.k]=[]; n['d'+g.k]=''; }); return n; }
+function newsFresh(){ const n={headline:''}; NEWS.forEach(g=>{ n[g.k]=[]; n['d'+g.k]=''; });
+  n.adv={cdv:[],cdvWhy:'',facts:['','','','',''],words:[{w:'',m:''},{w:'',m:''},{w:'',m:''}],soap:{s:'',o:'',a:'',p:'',s2:'',t:''},epl:[],eplWhere:'',persp:'',side:[],sideWhy:'',qs:[{q:'',a:''},{q:'',a:''},{q:'',a:''}],still:'',takeaway:'',adj:'',stars:[]};
+  return n; }
 function newsJoin(a){ return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
 const NEWS_LBL={src:'Watched',who:'Who',what:'What',where:'Where',cont:'Continent',when:'When',why:'Why',feel:'Impact'};
 function newsText(){ const n=S.news; return [n.headline.trim()?'Story: '+n.headline.trim():'',...NEWS.map(g=>n[g.k].length?NEWS_LBL[g.k]+': '+n[g.k].join(', '):'')].filter(Boolean).join(' | '); }
@@ -1400,6 +1409,48 @@ function fitNews(){
   $$('#newsView .nbtn').forEach(b=>{ b.style.fontSize=''; let f=100; while(f>65 && over(b)){ f-=5; b.style.fontSize=(0.86*f/100)+'rem'; } });
 }
 addEventListener('resize',()=>{ if(!$('#newsView').hidden) fitNews(); });
+/* ---------- Go deeper (advanced): parts the teacher picks for the student link ---------- */
+const CDV=[['\u{2764}\u{FE0F}','Life','safety, health'],['\u{1F5FD}','Liberty','free speech, beliefs'],['\u{1F308}','Pursuit of Happiness','goals, chances'],['\u{1F91D}','Common Good','helping everyone'],['\u{2696}\u{FE0F}','Justice','fair under the law'],['\u{1F7F0}','Equality','same rights for all'],
+ ['\u{1F30E}','Diversity','differences are a strength'],['\u{1F50E}','Truth','honest government'],['\u{1F5F3}\u{FE0F}','Popular Sovereignty','power from the people'],['\u{1F4DC}','Rule of Law','no one is above it'],['\u{1F1FA}\u{1F1F8}','Patriotism','love of country'],['\u{270F}\u{FE0F}','Other','explain below']];
+const ADV_PARTS=[['cdv','\u{1F5FD} Core Democratic Values (CDV)'],['facts','\u{1F4DD} 5 facts I learned'],['words','\u{1F4A1} Vocabulary'],['soap','\u{1F9FC} SOAPSTONE'],['epl','\u{1F3A4} Ethos, Pathos, Logos'],['persp','\u{1F465} Another perspective'],['side','\u{1F44D} Agree or disagree?'],['qs','\u{2753} Quiz and discussion questions'],['takeaway','\u{2B50} Takeaway and rating']];
+let ADV=new Set();
+function advHTML(){
+  const A=S.news.adv, on=k=>!LOCK||ADV.has(k);
+  const ta=(b,ph,r)=>'<textarea rows="'+(r||2)+'" maxlength="500" data-bind="news.adv.'+b+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'></textarea>';
+  const inp=(b,ph)=>'<input maxlength="200" data-bind="news.adv.'+b+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'>';
+  const btns=(g,items,c)=>'<div class="ngrid" style="--c:'+(c||items.length)+'">'+items.map(it=>'<button type="button" class="nbtn" data-a="'+g+'" data-v="'+esc(it[1])+'" aria-pressed="'+A[g].includes(it[1])+'"><span class="em" aria-hidden="true">'+it[0]+'</span><span class="nl">'+esc(it[1])+'</span>'+(it[2]?'<small>'+esc(it[2])+'</small>':'')+'</button>').join('')+'</div>';
+  const body={
+    cdv:'<p class="small">Which Core Democratic Value does this story connect to? (pick any)</p>'+btns('cdv',CDV,6)+'<label class="ndetail">How does the story show this value? '+tags('r')+ta('cdvWhy')+'</label>',
+    facts:'<p class="small">Write 5 facts you learned from the story. '+tags('e')+'</p><div class="advlist">'+A.facts.map((_,i)=>'<label class="advrow"><b>'+(i+1)+'.</b>'+inp('facts.'+i)+'</label>').join('')+'</div>',
+    words:'<p class="small">Pick difficult or interesting words. Write what each means in your own words.</p><div class="advpairs"><b>Word</b><b>What it means</b>'+A.words.map((_,i)=>inp('words.'+i+'.w')+inp('words.'+i+'.m')).join('')+'</div>',
+    soap:'<div class="advpairs soap">'+[['s','S: Speaker','Who is telling the story?'],['o','O: Occasion','What event or time is it about?'],['a','A: Audience','Who is it made for?'],['p','P: Purpose','Why was it made? (inform, persuade, entertain)'],['s2','S: Subject','What is it about?'],['t','Tone','What is the attitude? (serious, hopeful, worried...)']].map(x=>'<b>'+x[1]+'</b>'+inp('soap.'+x[0],x[2])).join('')+'</div>',
+    epl:'<p class="small">How does the story try to convince you? (pick any)</p>'+btns('epl',[['\u{1F393}','Ethos','trust: experts, leaders'],['\u{1F496}','Pathos','feelings: sad, happy, scary'],['\u{1F4CA}','Logos','logic: facts, numbers']])+'<label class="ndetail">Where did you see it? '+tags('e')+ta('eplWhere')+'</label>',
+    persp:'<label class="ndetail">Relate something in the story to your life, or put yourself in someone else\'s place. What would you think or feel? '+tags('t')+ta('persp','',3)+'</label>',
+    side:'<p class="small">The story may show different sides. What is your take on it?</p>'+btns('side',[['\u{1F44D}','Agree',''],['\u{1F914}','Not sure',''],['\u{1F44E}','Disagree','']])+'<label class="ndetail">Why? '+tags('r')+ta('sideWhy')+'</label>',
+    qs:'<p class="small">Write 3 questions that could be on a quiz or start a discussion. Then answer them.</p><div class="advpairs"><b>Question</b><b>Answer</b>'+A.qs.map((_,i)=>inp('qs.'+i+'.q')+inp('qs.'+i+'.a')).join('')+'</div><label class="ndetail">What questions do you still have?'+ta('still')+'</label>',
+    takeaway:'<label class="ndetail">What was the most important takeaway? '+tags('t')+ta('takeaway')+'</label><label class="ndetail">One adjective to describe the story'+inp('adj','interesting, surprising, sad...')+'</label><p class="small" style="margin-bottom:2px"><b>Rate the story</b></p>'+btns('stars',[1,2,3,4,5].map(n=>['\u{2B50}',n+(n>1?' stars':' star'),'']))
+  };
+  const parts=ADV_PARTS.filter(x=>on(x[0]));
+  if(!parts.length) return '';
+  return '<details class="card advbox"'+(LOCK?' open':'')+'><summary><b>\u{1F680} Go deeper (advanced)</b> <span class="small">'+(LOCK?'Your teacher added these parts.':'Optional. Tick the parts you want in the student link (For teachers > Copy student link).')+'</span></summary>'+
+    parts.map(x=>'<section class="advpart"><h4>'+x[1]+(LOCK?'':'<label class="advpick"><input type="checkbox" data-adv="'+x[0]+'"'+(ADV.has(x[0])?' checked':'')+'> in student link</label>')+'</h4>'+body[x[0]]+'</section>').join('')+'</details>';
+}
+function advText(){
+  const A=S.news.adv, L=[], j=a=>a.filter(Boolean).join('; ');
+  if(A.cdv.length||A.cdvWhy.trim()) L.push('CDV: '+A.cdv.join(', ')+(A.cdvWhy.trim()?' - '+A.cdvWhy.trim():''));
+  if(j(A.facts.map(x=>x.trim()))) L.push('Facts: '+j(A.facts.map(x=>x.trim())));
+  const w=A.words.filter(x=>x.w.trim()).map(x=>x.w.trim()+(x.m.trim()?' = '+x.m.trim():'')); if(w.length) L.push('Words: '+w.join('; '));
+  const so=[['s','Speaker'],['o','Occasion'],['a','Audience'],['p','Purpose'],['s2','Subject'],['t','Tone']].filter(x=>A.soap[x[0]].trim()).map(x=>x[1]+': '+A.soap[x[0]].trim()); if(so.length) L.push('SOAPSTONE: '+so.join('; '));
+  if(A.epl.length||A.eplWhere.trim()) L.push('Ethos/Pathos/Logos: '+A.epl.join(', ')+(A.eplWhere.trim()?' - '+A.eplWhere.trim():''));
+  if(A.persp.trim()) L.push('Perspective: '+A.persp.trim());
+  if(A.side.length||A.sideWhy.trim()) L.push('My take: '+A.side.join(', ')+(A.sideWhy.trim()?' - '+A.sideWhy.trim():''));
+  const q=A.qs.filter(x=>x.q.trim()).map(x=>x.q.trim()+(x.a.trim()?' (Answer: '+x.a.trim()+')':'')); if(q.length) L.push('My questions: '+q.join('; '));
+  if(A.still.trim()) L.push('Still wondering: '+A.still.trim());
+  if(A.takeaway.trim()) L.push('Takeaway: '+A.takeaway.trim());
+  if(A.adj.trim()) L.push('Adjective: '+A.adj.trim());
+  if(A.stars.length) L.push('Rating: '+A.stars[0]);
+  return L.join(' | ');
+}
 function renderNews(){
   const v=$('#newsView'), n=S.news;
   const nGrid=g=>'<div class="ngrid" style="--c:'+(g.items.length>8?Math.ceil(g.items.length/2):g.items.length)+'">'+
@@ -1408,10 +1459,15 @@ function renderNews(){
   v.innerHTML='<div class="nhead"><h2>\u{1F4F0} Comprehending current events: writing our analysis of the news <span id="storyNo" style="background:#ffd21f;color:#2b1a45;border-radius:999px;padding:0 10px;font-size:1rem">Story '+S.story+'</span></h2><div class="small">Today is '+esc(new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}))+'. Tap every picture that fits (you can pick more than one). Then write your Claim, Evidence, Reasoning and Evaluation below. Watched more than one story? Do one story at a time: send it, then press <b>Start the next story</b>.</div></div>'+
    '<section class="card"><label class="ndetail" for="nHead">Story headline or title (optional)</label><input id="nHead" data-bind="news.headline" maxlength="120" placeholder="What was the story called?"></section>'+
    NEWS.filter(g=>!g.inside).map(g=>'<section class="card"><h3>'+esc(g.h)+(g.tag?' '+tags(g.tag):'')+'<button class="say" data-say="nh-'+g.k+'" type="button">Read</button><span id="nh-'+g.k+'" hidden>'+esc(g.h)+'</span></h3>'+nGrid(g)+nSub(g.k)+(g.nod?'':'<label class="ndetail">Add any details, thoughts, questions or opinions <span class="ctag e">Evidence</span><textarea rows="2" maxlength="400" data-bind="news.d'+g.k+'"></textarea></label>')+'</section>').join('')+
+   advHTML()+
    '<section class="card"><div class="row"><button class="btn primary" type="button" id="newsStart">Start my summary (Claim) from my picks</button><button class="btn primary" type="button" id="newsEv">Use my details as Evidence</button><button class="btn" type="button" id="newsNext">Start the next story</button></div><p class="small">Then go down to Tell, Find, Show and Test: <span class="ctag c">Claim</span> one sentence to summarize the story, <span class="ctag e">Evidence</span> one detail (or more; your detail boxes can start it), <span class="ctag r">Reasoning</span> what that detail means and why it matters, <span class="ctag t">Evaluation</span> your concluding sentence: how this supports your topic sentence.</p><div id="newsMsg" class="msg info small" hidden></div></section>';
   $$('#newsView .nbtn').forEach(b=>b.onclick=()=>{ const g=b.dataset.g, val=b.dataset.v, a=S.news[g]; const on=a.includes(val); S.news[g]=on?a.filter(x=>x!==val):[...a,val]; b.setAttribute('aria-pressed',String(!on)); S.sent=false; update(); });
   $$('#newsView .say').forEach(b=>b.onclick=()=>say($('#'+b.dataset.say).textContent));
   $('#newsNext').onclick=newsNext;
+  $$('#newsView [data-a]').forEach(b=>b.onclick=()=>{ const g=b.dataset.a, v=b.dataset.v, A=S.news.adv, single=g==='side'||g==='stars';
+    const on=A[g].includes(v); A[g]=on?A[g].filter(x=>x!==v):(single?[v]:[...A[g],v]);
+    $$('#newsView [data-a="'+g+'"]').forEach(x=>x.setAttribute('aria-pressed',String(A[g].includes(x.dataset.v)))); S.sent=false; update(); });
+  $$('#newsView [data-adv]').forEach(c=>c.onchange=()=>{ c.checked?ADV.add(c.dataset.adv):ADV.delete(c.dataset.adv); });
   $('#newsEv').onclick=()=>{
     const m=$('#newsMsg'); m.hidden=false;
     const parts=NEWS.filter(g=>!g.inside).map(g=>n['d'+g.k].trim()).filter(Boolean).map(t=>/[.!?]$/.test(t)?t:t+'.');
@@ -1478,6 +1534,7 @@ function renderQuiz(){
   if(h.get('set')==='myquiz'&&h.get('quiz')){ const q=await unpackQuiz(h.get('quiz')); if(q){ q.packed=h.get('quiz'); SETS.push(q); } }
   SAMPLE_OK=h.get('sample')!=='0';
   $('#level').onchange=levelChanged;
+  (h.get('adv')||'').split(',').forEach(k=>{ if(ADV_PARTS.some(x=>x[0]===k)) ADV.add(k); });
   const lv=h.get('level'); if(LEVELS[lv]){ LEVEL=lv; $('#level').value=lv; }
   BANK_OFF=h.get('bank')==='0'; if(BANK_OFF){ $('#bankBox').hidden=true; $('#tNoBank').checked=true; }
   const su=(h.get('send')||'').trim(); if(SEND_RE.test(su)){ SEND_URL=su; if(h.get('lock')!=='1'){ $('#tSend').value=su; tMsg('ok','Your Google Sheet is connected (from your saved teacher page link). Pick a set, then copy the student link.'); } }

@@ -624,7 +624,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-9",
+  version: "wodb-cer-10",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -852,7 +852,7 @@ function freshState(keepBoard){
     notice:keepBoard?old.notice:'', common:keepBoard?old.common:'',
     notes:{A:'',B:'',C:'',D:''}, pickText:'', pick:'', tell:'', find:'', show:'', evaluate:'', final:'', sort:{placed:{},msg:''}, quiz:{i:0,ans:{},first:{},read:true}, news:newsFresh(), topic:keepBoard?(old.topic||''):'', prompt:keepBoard?(old.prompt||''):'', scratch:'', promptLocked:keepBoard?!!old.promptLocked:false,
     checks:[], conf:0, strats:[], next:'', name:old.name||'', klass:old.klass||'',
-    attempt:keepBoard?(old.attempt||1)+1:1, sent:false, support:(old.support||'frames'), last:'find'
+    attempt:keepBoard?(old.attempt||1)+1:1, story:1, sent:false, support:(old.support||'frames'), last:'find'
   };
 }
 function getv(p){return p.includes('.')?p.split('.').reduce((o,k)=>o&&o[k],S):S[p]}
@@ -1152,7 +1152,7 @@ function newCode(){ const a=new Uint32Array(6); crypto.getRandomValues(a); retur
 const showCode=c=>c?c.slice(0,3)+'-'+c.slice(3):'';
 function payload(){
   const lab=(CUR.kind==='scene'||CUR.kind==='free')?S.pickText:(S.pick?S.pick+' ('+setLabelFor(CUR,LET.indexOf(S.pick))+')':'');
-  return {student:S.name.trim(),klass:S.klass.trim(),subject:SUBJ[CUR.subj]+(CUR.mkSubj?' / '+CUR.mkSubj:''),set:CUR.title+(CUR.kind==='scene'?' - '+CUR.question:'')+(CUR.kind==='mood'?' - '+S.topic.trim():'')+(CUR.kind==='free'?' - '+S.prompt.trim().slice(0,300):'')+(CUR.kind==='news'&&S.news.headline.trim()?' - '+S.news.headline.trim():''),attempt:S.attempt,
+  return {student:S.name.trim(),klass:S.klass.trim(),subject:SUBJ[CUR.subj]+(CUR.mkSubj?' / '+CUR.mkSubj:''),set:CUR.title+(CUR.kind==='scene'?' - '+CUR.question:'')+(CUR.kind==='mood'?' - '+S.topic.trim():'')+(CUR.kind==='free'?' - '+S.prompt.trim().slice(0,300):'')+(CUR.kind==='news'?' - Story '+S.story+(S.news.headline.trim()?': '+S.news.headline.trim():''):''),attempt:S.attempt,
     notice:CUR.kind==='news'?newsText():S.notice,common:CUR.kind==='news'?newsDetails():S.common,A:S.notes.A,B:S.notes.B,C:S.notes.C,D:S.notes.D,pick:lab,tell:S.tell,find:S.find,show:S.show,evaluate:S.evaluate,scratch:S.scratch,
     code:S.code||'',paragraph:(S.final.trim()||[S.tell,S.find,S.show].map(x=>x.trim()).filter(Boolean).join(' ')),checks:S.checks.length,conf:S.conf,strats:S.strats.join('; '),next:S.next,version:CONFIG.version};
 }
@@ -1184,7 +1184,7 @@ $('#sendBtn').onclick=()=>{
   if(!S.name.trim()){ m.className='msg bad'; m.textContent='Type your name first, then press Send.'; $('#sname').focus(); return; }
   if(!(S.tell.trim()||S.find.trim()||S.show.trim())){ m.className='msg bad'; m.textContent='Write your Tell (Claim), Find (Evidence) and Show (Reasoning) first.'; return; }
   S.code=newCode(); const data=payload(); $('#sendBtn').disabled=true; m.className='msg info'; m.textContent='Sending...';
-  const done=(confirmed)=>{ S.sent=true; update(); m.className='msg ok'; m.textContent=confirmed?'Sent! Your teacher can read it.':'Sent. If your teacher says it did not arrive, press Copy my work and give it to them.'; $('#again').hidden=false; $('#nextset').hidden=false; $('#sendBtn').disabled=false; $('#myCode').textContent=showCode(S.code); $('#codeBox').hidden=false; $('#fbCode').value=showCode(S.code); };
+  const done=(confirmed)=>{ S.sent=true; update(); m.className='msg ok'; m.textContent=confirmed?'Sent! Your teacher can read it.':'Sent. If your teacher says it did not arrive, press Copy my work and give it to them.'; $('#again').hidden=false; $('#nextset').hidden=CUR.kind==='news'; $('#again').textContent=CUR.kind==='news'?'Start the next story':'Prove it a different way'; $('#sendBtn').disabled=false; $('#myCode').textContent=showCode(S.code); $('#codeBox').hidden=false; $('#fbCode').value=showCode(S.code); };
   const fail=()=>{ S.code=''; m.className='msg bad'; m.textContent='It did not send. Press Copy my work and give it to your teacher.'; $('#sendBtn').disabled=false; };
   try{
     if(window.google&&google.script&&google.script.run){ google.script.run.withSuccessHandler(()=>done(true)).withFailureHandler(fail).submitWork(data); }
@@ -1212,7 +1212,7 @@ $('#fbGo').onclick=()=>{
   sc.src=SEND_URL+'?code='+code+'&callback='+cb; document.body.appendChild(sc);
 };
 $('#fbCode').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#fbGo').click(); });
-$('#again').onclick=()=>{ S=freshState(true); S.support=$('#support').value; renderStage(); renderCER(); syncDom(); update(); const mm=$('#sendMsg'); mm.hidden=false; mm.className='msg info'; mm.textContent='Try a different answer. Your notes about the options are still here.'; window.scrollTo({top:0,behavior:'smooth'}); };
+$('#again').onclick=()=>{ if(CUR.kind==='news') return newsNext(); S=freshState(true); S.support=$('#support').value; renderStage(); renderCER(); syncDom(); update(); const mm=$('#sendMsg'); mm.hidden=false; mm.className='msg info'; mm.textContent='Try a different answer. Your notes about the options are still here.'; window.scrollTo({top:0,behavior:'smooth'}); };
 $('#nextset').onclick=()=>{ const pool=SETS.filter(s=>s.subj===CUR.subj&&s!==CUR); loadSet((pool.length?pool:SETS)[Math.floor(Math.random()*(pool.length||SETS.length))]); };
 function linkFor(noSample){
   const base=location.href.split('#')[0]; let h='#set='+CUR.id+'&lock=1&support='+S.support; if(CUR.id==='myquiz'&&CUR.packed)h+='&quiz='+CUR.packed; if(SEND_URL)h+='&send='+encodeURIComponent(SEND_URL); if(CUR.kind==='free'&&S.prompt.trim())h+='&q='+encodeURIComponent(S.prompt.trim().slice(0,1500)); if(CUR.kind==='mood'&&S.topic.trim())h+='&topic='+encodeURIComponent(S.topic.trim().slice(0,80)); if(CUR.kind==='news'&&S.news.headline.trim())h+='&topic='+encodeURIComponent(S.news.headline.trim().slice(0,120)); if(noSample)h+='&sample=0'; h+='&level='+LEVEL; if($('#tNoBank').checked)h+='&bank=0'; return base+h;
@@ -1375,16 +1375,22 @@ function newsJoin(a){ return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' an
 const NEWS_LBL={src:'Watched',who:'Who',what:'What',where:'Where',when:'When',why:'Why',feel:'Impact'};
 function newsText(){ const n=S.news; return [n.headline.trim()?'Story: '+n.headline.trim():'',...NEWS.map(g=>n[g.k].length?NEWS_LBL[g.k]+': '+n[g.k].join(', '):'')].filter(Boolean).join(' | '); }
 function newsDetails(){ const n=S.news; return NEWS.map(g=>n['d'+g.k].trim()?NEWS_LBL[g.k]+': '+n['d'+g.k].trim():'').filter(Boolean).join(' | '); }
+function newsNext(){
+  const go=()=>{ const n=S.story+1, src=S.news.src.slice(), dsrc=S.news.dsrc; S=freshState(false); S.support=$('#support').value; S.story=n; S.news.src=src; S.news.dsrc=dsrc; render(); const m=$('#newsMsg'); m.hidden=false; m.className='msg ok small'; m.textContent='Story '+n+'. What you watched is still picked. Fill in the rest for this story.'; window.scrollTo({top:0,behavior:'smooth'}); };
+  const has=S.tell.trim()||S.find.trim()||S.show.trim()||S.evaluate.trim()||NEWS.some(g=>g.k!=='src'&&S.news[g.k].length);
+  if(has&&!S.sent) confirmDlg('Start story '+(S.story+1)+'? This story is not sent yet. Press Keep working, then Send my work (or Copy my work) first, or it will be cleared.',go,false,'Yes, start the next story'); else go();
+}
 function renderNews(){
   const v=$('#newsView'), n=S.news;
-  v.innerHTML='<div class="nhead"><h2>\u{1F4F0} Comprehending current events: writing our analysis of the news</h2><div class="small">Today is '+esc(new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}))+'. Tap every picture that fits (you can pick more than one). Then write your Claim, Evidence, Reasoning and Evaluation below.</div></div>'+
+  v.innerHTML='<div class="nhead"><h2>\u{1F4F0} Comprehending current events: writing our analysis of the news <span id="storyNo" style="background:#ffd21f;color:#2b1a45;border-radius:999px;padding:0 10px;font-size:1rem">Story '+S.story+'</span></h2><div class="small">Today is '+esc(new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}))+'. Tap every picture that fits (you can pick more than one). Then write your Claim, Evidence, Reasoning and Evaluation below. Watched more than one story? Do one story at a time: send it, then press <b>Start the next story</b>.</div></div>'+
    '<section class="card"><label class="ndetail" for="nHead">Story headline or title (optional)</label><input id="nHead" data-bind="news.headline" maxlength="120" placeholder="What was the story called?"></section>'+
    NEWS.map(g=>'<section class="card"><h3>'+esc(g.h)+(g.tag?' '+tags(g.tag):'')+'<button class="say" data-say="nh-'+g.k+'" type="button">Read</button><span id="nh-'+g.k+'" hidden>'+esc(g.h)+'</span></h3><div class="ngrid">'+
      g.items.map(it=>'<button type="button" class="nbtn" data-g="'+g.k+'" data-v="'+esc(it[1])+'" aria-pressed="'+n[g.k].includes(it[1])+'"><span class="em" aria-hidden="true">'+it[0]+'</span>'+esc(it[1])+(it[2]?'<small>'+esc(it[2])+'</small>':'')+'</button>').join('')+
      '</div><label class="ndetail">Add any details, thoughts, questions or opinions<textarea rows="2" maxlength="400" data-bind="news.d'+g.k+'"></textarea></label></section>').join('')+
-   '<section class="card"><div class="row"><button class="btn primary" type="button" id="newsStart">Start my summary (Claim) from my picks</button></div><p class="small">Then go down to Tell, Find, Show and Test: <span class="ctag c">Claim</span> one sentence to summarize the story, <span class="ctag e">Evidence</span> one detail (or more), <span class="ctag r">Reasoning</span> what that detail means and why it matters, <span class="ctag t">Evaluation</span> how this supports your topic sentence.</p><div id="newsMsg" class="msg info small" hidden></div></section>';
+   '<section class="card"><div class="row"><button class="btn primary" type="button" id="newsStart">Start my summary (Claim) from my picks</button><button class="btn" type="button" id="newsNext">Start the next story</button></div><p class="small">Then go down to Tell, Find, Show and Test: <span class="ctag c">Claim</span> one sentence to summarize the story, <span class="ctag e">Evidence</span> one detail (or more), <span class="ctag r">Reasoning</span> what that detail means and why it matters, <span class="ctag t">Evaluation</span> how this supports your topic sentence.</p><div id="newsMsg" class="msg info small" hidden></div></section>';
   $$('#newsView .nbtn').forEach(b=>b.onclick=()=>{ const g=b.dataset.g, val=b.dataset.v, a=S.news[g]; const on=a.includes(val); S.news[g]=on?a.filter(x=>x!==val):[...a,val]; b.setAttribute('aria-pressed',String(!on)); S.sent=false; update(); });
   $$('#newsView .say').forEach(b=>b.onclick=()=>say($('#'+b.dataset.say).textContent));
+  $('#newsNext').onclick=newsNext;
   $('#newsStart').onclick=()=>{
     const m=$('#newsMsg'); m.hidden=false;
     if(!n.who.length&&!n.what.length){ m.className='msg bad small'; m.textContent='Pick who or what the news was about first.'; return; }

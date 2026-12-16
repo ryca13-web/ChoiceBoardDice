@@ -1,0 +1,146 @@
+<!DOCTYPE html><html><head><base target="_blank"><meta charset="utf-8"><title>CER Practice teacher tools</title>
+<!-- CER Practice teacher tools. Loaded by the CER Practice Apps Script inside a teacher's own Google Sheet.
+     No AI. It reads and writes only that teacher's spreadsheet, through the script's api(). -->
+<style>
+:root{--ink:#2b1a45;--c:#ef4b43;--cf:#ffc9c4;--e:#4caf3a;--ef:#c8ecb6;--r:#ffd21f;--rf:#fff0a6;--q:#5ecbf8;--qf:#cdeefd;--t:#b9a6ff;--tf:#e6dfff}
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,system-ui,sans-serif;color:var(--ink);font-size:14px}
+nav{display:flex;gap:6px;padding:6px 10px;background:#4b1d7c;flex-wrap:wrap}nav button{border:0;border-radius:999px;padding:5px 14px;font:inherit;cursor:pointer;background:#e9dcfa;color:var(--ink)}nav button[aria-pressed=true]{background:#ffd21f;font-weight:bold}
+.view{display:none}.view.on{display:block}
+.wrap{display:grid;grid-template-columns:290px 1fr;height:calc(100vh - 40px)}
+.list{border-right:3px solid var(--ink);overflow:auto;background:#f6f0ff}
+.filters{position:sticky;top:0;background:#4b1d7c;color:#fff;padding:8px;display:grid;gap:6px}
+.filters select,.filters input{width:100%;padding:5px 8px;border-radius:8px;border:0;font:inherit}
+.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #d8c8f0;background:none;padding:8px 10px;font:inherit;color:inherit;cursor:pointer}
+.item:hover{background:#ece3fb}.item.on{background:#ffd21f}.item small{display:block;opacity:.8}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#bbb}.dot.ok{background:var(--e)}
+.main{overflow:auto;padding:14px 18px;display:grid;gap:10px;align-content:start}
+h2{margin:0;font-size:18px}h3{margin:6px 0 2px;font-size:16px}.meta{font-size:13px;opacity:.85}
+.q{background:var(--qf);border:2px solid var(--q);border-radius:10px;padding:6px 10px}
+.part{border:3px solid var(--ink);border-radius:12px;overflow:hidden}.part b{display:block;padding:3px 10px;border-bottom:2px solid var(--ink)}.part div{padding:6px 10px;white-space:pre-wrap;min-height:1.6em}
+.pc b{background:var(--c)}.pc div{background:var(--cf)}.pe b{background:var(--e)}.pe div{background:var(--ef)}.pr b{background:var(--r)}.pr div{background:var(--rf)}.pt b{background:var(--t)}.pt div{background:var(--tf)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checks{display:grid;gap:6px;border:2px dashed #b69ae0;border-radius:12px;padding:8px 10px}
+.ck{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ck span{min-width:200px;font-weight:bold;border-radius:999px;padding:1px 10px;border:2px solid var(--ink)}
+.ck button,.yn{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:2px 12px;font:inherit;cursor:pointer}.ck button[aria-pressed=true]{background:#ffd21f;font-weight:bold}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:2px solid #b69ae0;background:#f6f0ff;border-radius:999px;padding:2px 10px;font:inherit;font-size:13px;cursor:pointer}
+.chip.c{border-color:var(--c);background:var(--cf)}.chip.e{border-color:var(--e);background:var(--ef)}.chip.r{border-color:#d4a800;background:var(--rf)}
+textarea{width:100%;min-height:100px;border:2px solid var(--ink);border-radius:10px;padding:8px;font:inherit}
+input.t{border:2px solid var(--ink);border-radius:8px;padding:4px 8px;font:inherit}input.num{width:5em}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:3px solid var(--ink);background:#fff;border-radius:10px;padding:7px 14px;font:inherit;font-weight:bold;cursor:pointer}.btn.p{background:#4b1d7c;color:#fff;border-color:#4b1d7c}
+.msg{font-weight:bold}.code{font-family:monospace;font-size:15px;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:0 6px}
+.empty{padding:30px;font-size:16px}.pad{padding:14px 18px}
+.pdone{background:#e9f7e3;border:2px solid #4caf3a;border-radius:10px;padding:6px 10px}.pdone.miss{background:#fff4d6;border-color:#e0a400}
+.goal{border:2px solid #b69ae0;border-radius:12px;padding:8px 10px;display:grid;gap:6px;background:#faf7ff}
+details summary{cursor:pointer;font-weight:bold}
+table{border-collapse:collapse;width:100%;margin-top:4px}td,th{border:1px solid #d8c8f0;padding:4px 6px;text-align:left;vertical-align:top}th{background:#f1e9fc}
+.bar{height:12px;background:#4caf3a;border-radius:6px}.sum{background:#f6f0ff;border-radius:10px;padding:6px 10px;margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}.tile{border:3px solid var(--ink);border-radius:14px;padding:12px;background:#fff;cursor:pointer;text-align:left;font:inherit}.tile b{display:block;font-size:16px;margin-bottom:4px}
+</style></head><body>
+<nav id="nav"><button data-v="home">&#127968; Tools</button><button data-v="feedback">&#9997;&#65039; Give feedback</button><button data-v="goals">&#127919; Goal progress and work samples</button><button data-v="olddocs">&#128196; Docs for older work</button></nav>
+<section class="view" id="v-home"><div class="pad"><h2>CER Practice teacher tools</h2><p>These tools load from the CER Practice page each time, so they are always the newest. They read and write only this spreadsheet.</p>
+<div class="tiles"><button class="tile" data-go="feedback"><b>&#9997;&#65039; Give feedback</b>Read each student's CER, check Claim, Evidence and Reasoning, write feedback, log goal progress and star work samples.</button>
+<button class="tile" data-go="goals"><b>&#127919; Goal progress and work samples</b>See each student's goal scores over time and make a Google Doc of their work samples.</button>
+<button class="tile" data-go="olddocs"><b>&#128196; Docs for older work</b>Make color-coded Google Docs for work that came in before Docs were turned on.</button></div>
+<p class="meta" id="info"></p></div></section>
+<section class="view" id="v-feedback"><div class="wrap"><div class="list"><div class="filters">
+<select id="fShow" aria-label="Show"><option value="todo">Needs feedback</option><option value="all">All work</option><option value="done">Feedback given</option></select>
+<select id="fClass" aria-label="Class"><option value="">All classes</option></select>
+<input id="fFind" placeholder="Find a name or set" aria-label="Find a name or set"></div><div id="items"></div></div>
+<div class="main" id="main"><div class="empty">Loading student work...</div></div></div></section>
+<section class="view" id="v-goals"><div class="pad"><div class="row"><b>Student</b><select id="st"></select><button class="btn p" id="mk">Make work samples Doc</button><span id="gmsg" class="msg"></span></div><div id="gout"><div class="empty">Loading...</div></div></div></section>
+<section class="view" id="v-olddocs"><div class="pad"><h2>Docs for older work</h2><p>Makes a color-coded Google Doc for each row in Student Work that has no Doc yet (up to 40 at a time), in the folder "CER Practice - Student Docs".</p><div class="row"><button class="btn p" id="odGo">Make the Docs</button><span id="odMsg" class="msg"></span></div></div></section>
+<script>
+const VIEW='__CER_VIEW__';
+const GOAL_TAB='Goal Progress', WORK_TAB='Student Work';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function api(action,args){return new Promise((ok,bad)=>google.script.run.withSuccessHandler(ok).withFailureHandler(bad).api(action,args||{}));}
+function table(res){const H=res.headers;return res.rows.map((r,i)=>{const o={_row:res.start+i};H.forEach((h,j)=>{const v=r[j];o[h]=v&&typeof v==='object'&&'text' in v?v.text:v;if(v&&typeof v==='object'&&v.date)o['_t_'+h]=v.date;});return o;});}
+const sv=v=>String(v==null?'':v);
+
+/* ---------- views ---------- */
+function show(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));if(v==='feedback'&&!W)loadWork();if(v==='goals')loadGoals();}
+$$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));$$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+/* ---------- give feedback ---------- */
+let W=null,CUR=null,F={},G=[];
+const QUICK=[['c','Your Claim answers the question clearly.'],['c','Make your Claim one clear answer: "___ is the answer because ___."'],['e','Great Evidence! It is something you can see, read or count.'],['e','Add one more detail as Evidence, such as a quote, a number or something you can see.'],['r','Your Reasoning connects your Evidence to your Claim.'],['r','Connect your Evidence to your Claim with "because" or "this shows."'],['','Try another answer next time and prove it too.']];
+async function loadWork(){try{const [w,g]=await Promise.all([api('rows',{sheet:WORK_TAB,limit:600}),api('rows',{sheet:GOAL_TAB,limit:2000})]);W=table(w).reverse();G=table(g);fillClasses();list();pickFirst();}catch(e){$('#main').innerHTML='<div class="empty">Could not load: '+esc(e.message)+'</div>';}}
+function fillClasses(){const k=[...new Set(W.map(x=>sv(x['Class or period'])).filter(Boolean))].sort();$('#fClass').innerHTML='<option value="">All classes</option>'+k.map(x=>'<option>'+esc(x)+'</option>').join('');}
+function shown(){const s=$('#fShow').value,k=$('#fClass').value,f=$('#fFind').value.trim().toLowerCase();return W.filter(x=>{const saved=!!sv(x['Feedback saved']);return (s==='all'||(s==='todo'?!saved:saved))&&(!k||sv(x['Class or period'])===k)&&(!f||(sv(x.Student)+' '+sv(x['Set / question'])).toLowerCase().includes(f));});}
+function list(){const L=shown();$('#items').innerHTML=L.length?L.map(x=>'<button class="item'+(CUR&&CUR._row===x._row?' on':'')+'" data-r="'+x._row+'"><span class="dot'+(sv(x['Feedback saved'])?' ok':'')+'"></span><b>'+esc(sv(x.Student)||'(no name)')+'</b>'+(sv(x['Class or period'])?' ('+esc(x['Class or period'])+')':'')+'<small>'+esc(sv(x['Set / question']).slice(0,70))+'</small><small>'+esc(sv(x.Received))+'</small></button>').join(''):'<div class="empty">Nothing here.</div>';
+ $$('.item').forEach(b=>b.onclick=()=>open1(W.find(x=>x._row===+b.dataset.r)));}
+function pickFirst(){const L=shown();if(L.length)open1(L[0]);else{CUR=null;$('#main').innerHTML='<div class="empty">No student work '+($('#fShow').value==='todo'?'needs feedback right now.':'here yet.')+'</div>';list();}}
+function part(cls,name,txt){return '<div class="part '+cls+'"><b>'+name+'</b><div>'+esc(sv(txt)||'(blank)')+'</div></div>';}
+function ck(k,label,cls){return '<div class="ck"><span style="background:var(--'+cls+'f)">'+label+'</span>'+['Yes','Not yet'].map(v=>'<button type="button" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(F[k]===v)+'">'+v+'</button>').join('')+'</div>';}
+function goalFor(x){return G.filter(g=>+g['Student Work row']===x._row).slice(-1)[0];}
+function goalsOf(name){return [...new Set(G.filter(g=>sv(g.Student)===name).map(g=>sv(g.Goal)))].filter(Boolean);}
+function open1(x){CUR=x;F={claim:sv(x['Claim is clear']),evidence:sv(x['Evidence fits']),reasoning:sv(x['Reasoning connects'])};const code=sv(x['Feedback code']),done=sv(x['Parts done']),gl=goalFor(x)||{},opts=goalsOf(sv(x.Student));
+ const known=['_row','Received','Student','Class or period','Subject','Set / question','Attempt','Final choice','Tell (Claim)','Find (Evidence)','Show (Reasoning)','Test (Evaluation)','Full CER paragraph','Scratch work','Next time I will','Confidence (1-4)','Feedback code','Teacher feedback','Claim is clear','Evidence fits','Reasoning connects','Feedback saved','Google Doc','Parts done'];
+ const more=Object.keys(x).filter(k=>!k.startsWith('_')&&!known.includes(k)&&sv(x[k]).trim());
+ $('#main').innerHTML='<h2>'+esc(sv(x.Student)||'(no name)')+(sv(x['Class or period'])?' ('+esc(x['Class or period'])+')':'')+'</h2><div class="meta">'+esc(sv(x.Subject))+' &middot; '+esc(sv(x.Received))+(+x.Attempt>1?' &middot; try '+esc(x.Attempt):'')+(code?' &middot; feedback code <span class="code">'+esc(code.slice(0,3)+'-'+code.slice(3))+'</span>':' &middot; no feedback code')+(sv(x['Google Doc']).startsWith('http')?' &middot; <a href="'+esc(x['Google Doc'])+'">Google Doc</a>':'')+'</div>'+
+ '<div class="q"><b>Question / set:</b> '+esc(sv(x['Set / question']))+(sv(x['Final choice'])?'<br><b>Final choice:</b> '+esc(x['Final choice']):'')+'</div>'+
+ (done?'<div class="pdone'+(/Not done yet/.test(done)?' miss':'')+'"><b>Parts done (completion):</b> '+esc(done)+'</div>':'')+'<div class="grid">'+part('pc','Tell (Claim)',x['Tell (Claim)'])+part('pe','Find (Evidence)',x['Find (Evidence)'])+part('pr','Show (Reasoning)',x['Show (Reasoning)'])+part('pt','Test (Evaluation)',x['Test (Evaluation)'])+'</div>'+
+ '<details><summary>Full paragraph and more</summary><p>'+esc(sv(x['Full CER paragraph']))+'</p>'+(sv(x['Scratch work'])?'<p><b>Scratch work:</b> '+esc(x['Scratch work'])+'</p>':'')+more.map(k=>'<p><b>'+esc(k)+':</b> '+esc(x[k])+'</p>').join('')+(sv(x['Next time I will'])?'<p><b>Next time I will:</b> '+esc(x['Next time I will'])+'</p>':'')+(sv(x['Confidence (1-4)'])?'<p><b>How sure (1-4):</b> '+esc(x['Confidence (1-4)'])+'</p>':'')+'</details>'+
+ '<div class="checks">'+ck('claim','Claim is clear','c')+ck('evidence','Evidence fits','e')+ck('reasoning','Reasoning connects','r')+'</div>'+
+ '<details class="goal"'+(gl.Goal||gl['Work sample']?' open':'')+'><summary>&#127919; Goal progress and work sample (optional)</summary><label>Goal <input class="t" id="gGoal" list="gList" maxlength="300" placeholder="Example: Writing: CER paragraph with a claim, 2 pieces of evidence and reasoning" style="width:100%"></label><datalist id="gList">'+opts.map(o=>'<option value="'+esc(o)+'">').join('')+'</datalist>'+
+ '<div class="row">Score <input class="t num" id="gScore" type="number" min="0" step="any"> out of <input class="t num" id="gOut" type="number" min="1" step="any"><button type="button" class="chip gq" id="gCer">Use the 3 checks</button><button type="button" class="chip gq" id="gR4">Rubric out of 4</button><button type="button" class="chip gq" id="gPct">Percent (out of 100)</button></div>'+
+ '<label class="row"><input type="checkbox" id="gStar"> &#11088; Save as a work sample</label><label>Note (for you, not the student) <input class="t" id="gNote" maxlength="500" style="width:100%"></label><small>Saved in the Goal Progress tab when you save feedback.</small></details>'+
+ '<div><b>Feedback for the student</b> <small>(they see it when they type their code on the CER Practice page)</small></div><div class="chips">'+QUICK.map((q,i)=>'<button type="button" class="chip '+q[0]+'" data-q="'+i+'">'+esc(q[1])+'</button>').join('')+'</div>'+
+ '<textarea id="fb" maxlength="3000" aria-label="Feedback for the student"></textarea><div class="row"><button class="btn p" id="save">Save feedback</button><button class="btn" id="saveNext">Save and go to next</button><span class="msg" id="msg">'+(sv(x['Feedback saved'])?'Feedback saved '+esc(x['Feedback saved']):'')+'</span></div>';
+ $('#fb').value=sv(x['Teacher feedback']);
+ $('#gGoal').value=sv(gl.Goal)||opts.slice(-1)[0]||'';$('#gScore').value=sv(gl.Score);$('#gOut').value=sv(gl['Out of']);$('#gStar').checked=sv(gl['Work sample'])==='Yes';$('#gNote').value=sv(gl.Note);
+ $('#gCer').onclick=()=>{$('#gScore').value=['claim','evidence','reasoning'].filter(k=>F[k]==='Yes').length;$('#gOut').value=3;};$('#gR4').onclick=()=>{$('#gOut').value=4;$('#gScore').focus();};$('#gPct').onclick=()=>{$('#gOut').value=100;$('#gScore').focus();};
+ $$('.ck button').forEach(b=>b.onclick=()=>{F[b.dataset.k]=F[b.dataset.k]===b.dataset.v?'':b.dataset.v;$$('.ck button[data-k='+b.dataset.k+']').forEach(o=>o.setAttribute('aria-pressed',String(F[o.dataset.k]===o.dataset.v)));});
+ $$('.chips .chip').forEach(b=>b.onclick=()=>{const t=$('#fb');t.value=(t.value.trim()?t.value.trim()+' ':'')+QUICK[+b.dataset.q][1];t.focus();});
+ $('#save').onclick=()=>save(false);$('#saveNext').onclick=()=>save(true);list();}
+async function save(next){const x=CUR;$('#msg').textContent='Saving...';
+ const vals={'Teacher feedback':$('#fb').value,'Claim is clear':F.claim||'','Evidence fits':F.evidence||'','Reasoning connects':F.reasoning||'','Feedback saved':{date:Date.now()}};
+ const goal=$('#gGoal').value.trim(),star=$('#gStar').checked,score=$('#gScore').value,out=$('#gOut').value,note=$('#gNote').value;
+ try{const r=await api('set',{sheet:WORK_TAB,row:x._row,values:vals});
+  Object.assign(x,{'Teacher feedback':vals['Teacher feedback'],'Claim is clear':vals['Claim is clear'],'Evidence fits':vals['Evidence fits'],'Reasoning connects':vals['Reasoning connects'],'Feedback saved':r.saved});
+  if(goal||star){const pct=score!==''&&+out>0?Math.round(+score/+out*100):'';const gv={'Date':{date:Date.now()},'Student':sv(x.Student),'Class or period':sv(x['Class or period']),'Goal':goal||'(no goal named)','Score':score===''?'':+score,'Out of':out===''?'':+out,'Percent':pct,'Work sample':star?'Yes':'','Set / question':sv(x['Set / question']),'Google Doc':sv(x['Google Doc']),'Note':note,'Student Work row':x._row};
+   const old=G.find(g=>+g['Student Work row']===x._row&&sv(g.Goal)===gv.Goal);
+   if(old){await api('set',{sheet:GOAL_TAB,row:old._row,values:gv});Object.assign(old,gv,{Date:r.saved});}else{const a=await api('append',{sheet:GOAL_TAB,values:gv});G.push(Object.assign({},gv,{_row:a.row,Date:r.saved,_t_Date:Date.now()}));}}
+  if(next){const L=shown().filter(y=>y._row!==x._row);if(L.length)open1(L[0]);else pickFirst();}else{open1(x);$('#msg').textContent='Feedback saved '+r.saved;}
+ }catch(e){$('#msg').textContent='Not saved: '+e.message;}}
+$('#fShow').onchange=pickFirst;$('#fClass').onchange=pickFirst;$('#fFind').oninput=list;
+
+/* ---------- goal progress and work samples ---------- */
+let GR=[];
+async function loadGoals(){try{GR=table(await api('rows',{sheet:GOAL_TAB,limit:2000}));const s=[...new Set(GR.map(x=>sv(x.Student)))].filter(Boolean).sort();const cur=$('#st').value;$('#st').innerHTML=s.map(x=>'<option>'+esc(x)+'</option>').join('');if(s.includes(cur))$('#st').value=cur;drawGoals();}catch(e){$('#gout').innerHTML='<div class="empty">Could not load: '+esc(e.message)+'</div>';}}
+const pctOf=r=>r.Percent===''||r.Percent==null?null:+r.Percent;
+function drawGoals(){const st=$('#st').value,mine=GR.filter(r=>sv(r.Student)===st);if(!mine.length){$('#gout').innerHTML='<div class="empty">No goal entries yet. Add them on the Give feedback screen.</div>';return;}
+ $('#gout').innerHTML=[...new Set(mine.map(r=>sv(r.Goal)))].map(g=>{const L=mine.filter(r=>sv(r.Goal)===g).sort((a,b)=>(a._t_Date||0)-(b._t_Date||0)),S=L.filter(r=>pctOf(r)!==null),avg=S.length?Math.round(S.reduce((t,r)=>t+pctOf(r),0)/S.length):null,last=S.slice(-3),la=last.length?Math.round(last.reduce((t,r)=>t+pctOf(r),0)/last.length):null;
+  return '<h3>'+esc(g)+'</h3><div class="sum">'+(S.length?S.length+' scores &middot; average '+avg+'% &middot; last '+last.length+': '+la+'%':'No scores yet')+' &middot; '+L.filter(r=>sv(r['Work sample'])==='Yes').length+' work sample(s)</div><table><tr><th>Date</th><th>Score</th><th style="width:30%">Percent</th><th>Sample</th><th>Set</th><th>Note</th></tr>'+
+  L.map(r=>'<tr><td>'+esc(sv(r.Date).replace(/ \d+:\d+ [AP]M$/,''))+'</td><td>'+(sv(r.Score)===''?'':esc(r.Score)+' / '+esc(r['Out of']))+'</td><td>'+(pctOf(r)===null?'':'<div class="bar" style="width:'+Math.min(100,pctOf(r))+'%"></div>'+pctOf(r)+'%')+'</td><td>'+(sv(r['Work sample'])==='Yes'?'&#11088;':'')+'</td><td>'+esc(sv(r['Set / question']).slice(0,80))+(sv(r['Google Doc']).startsWith('http')?' <a href="'+esc(r['Google Doc'])+'">Doc</a>':'')+'</td><td>'+esc(sv(r.Note))+'</td></tr>').join('')+'</table>';}).join('');}
+$('#st').onchange=drawGoals;
+function workBlocks(x,extra){const B=[];[['Claim','Tell (Claim)'],['Evidence','Find (Evidence)'],['Reasoning','Show (Reasoning)'],['Evaluation','Test (Evaluation)']].forEach(k=>{if(sv(x[k[1]]).trim())B.push({k:'box',kind:k[0],label:k[0],text:sv(x[k[1]])});});
+ if(sv(x['Full CER paragraph']).trim())B.push({k:'p',text:'Paragraph: '+sv(x['Full CER paragraph'])});if(extra)return B;return B;}
+$('#mk').onclick=async()=>{const st=$('#st').value;if(!st)return;$('#gmsg').textContent='Making the Doc...';
+ try{const work=table(await api('rows',{sheet:WORK_TAB,limit:2000})),byRow={};work.forEach(w=>byRow[w._row]=w);
+  const mine=GR.filter(r=>sv(r.Student)===st).sort((a,b)=>(a._t_Date||0)-(b._t_Date||0));
+  const B=[{k:'h1',text:'Work samples and goal progress: '+st},{k:'p',text:'Made '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' from CER Practice. Scores are the teacher\'s own.'},{k:'h2',text:'Goal progress'}];
+  [...new Set(mine.map(r=>sv(r.Goal)))].forEach(g=>{const L=mine.filter(r=>sv(r.Goal)===g&&pctOf(r)!==null);B.push({k:'h3',text:g});if(!L.length){B.push({k:'p',text:'No scores yet.'});return;}
+   const avg=Math.round(L.reduce((t,r)=>t+pctOf(r),0)/L.length),last=L.slice(-3),la=Math.round(last.reduce((t,r)=>t+pctOf(r),0)/last.length);
+   B.push({k:'p',text:L.length+' scores. Average '+avg+'%. Last '+last.length+': '+la+'%.'},{k:'table',rows:[['Date','Score','Percent','Set']].concat(L.map(r=>[sv(r.Date).replace(/ \d+:\d+ [AP]M$/,''),r.Score+' / '+r['Out of'],pctOf(r)+'%',sv(r['Set / question']).slice(0,80)]))});});
+  B.push({k:'h2',text:'Starred work samples'});const stars=mine.filter(r=>sv(r['Work sample'])==='Yes');if(!stars.length)B.push({k:'p',text:'No work starred as a sample yet.'});
+  stars.forEach(r=>{const x=byRow[+r['Student Work row']]||{};B.push({k:'h3',text:sv(r.Date).replace(/ \d+:\d+ [AP]M$/,'')+': '+sv(r['Set / question']).slice(0,120)});if(sv(r.Goal))B.push({k:'p',text:'Goal: '+sv(r.Goal)+(pctOf(r)!==null?' (score '+r.Score+' / '+r['Out of']+')':'')});B.push(...workBlocks(x));
+   if(sv(x['Teacher feedback']).trim())B.push({k:'p',text:'Teacher feedback: '+sv(x['Teacher feedback']),color:'#4b1d7c'});if(sv(r.Note))B.push({k:'p',text:'Note: '+sv(r.Note)});if(sv(x['Google Doc']).startsWith('http'))B.push({k:'p',text:'Full Doc: '+sv(x['Google Doc'])});});
+  const d=await api('doc',{name:'Work samples - '+st+' - '+new Date().toLocaleDateString('en-US'),folder:'CER Practice - Work Samples',blocks:B});
+  $('#gmsg').innerHTML='<a href="'+esc(d.url)+'">Open the work samples Doc</a>';}catch(e){$('#gmsg').textContent='Not made: '+e.message;}};
+
+/* ---------- docs for older work ---------- */
+$('#odGo').onclick=async()=>{const m=$('#odMsg');m.textContent='Looking...';
+ try{const rows=table(await api('rows',{sheet:WORK_TAB,limit:2000})).filter(x=>!sv(x['Google Doc']).trim()&&!sv(x.Student).startsWith('TEST'));let made=0;const todo=rows.slice(0,40);
+  for(const x of todo){m.textContent='Making Doc '+(made+1)+' of '+todo.length+'...';
+   const B=[{k:'h1',text:sv(x['Set / question']).slice(0,200)||'CER Practice'},{k:'p',text:[x.Student,x['Class or period'],x.Subject,x.Received].map(sv).filter(Boolean).join(' · ')}];
+   const notes=[['I notice',''],['In common',''],['Corner A','Corner A: '],['Corner B','Corner B: '],['Corner C','Corner C: '],['Corner D','Corner D: '],['Final choice','My choice: ']].map(k=>sv(x[k[0]]).trim()?k[1]+sv(x[k[0]]):'').filter(Boolean).join('\n');
+   if(notes)B.push({k:'box',kind:'Notes',label:'My notes and picks',text:notes});B.push(...workBlocks(x));if(sv(x['Scratch work']).trim())B.push({k:'box',kind:'Notes',label:'Scratch work and go deeper',text:sv(x['Scratch work'])});if(sv(x['Parts done']).trim())B.push({k:'p',text:'Parts done: '+sv(x['Parts done']),color:'#2e7d32'});
+   const d=await api('doc',{name:['CER',sv(x.Student)||'Student',sv(x['Set / question']).slice(0,80)].join(' - '),folder:'CER Practice - Student Docs',blocks:B});await api('set',{sheet:WORK_TAB,row:x._row,values:{'Google Doc':d.url}});made++;}
+  m.textContent='Made '+made+' Doc(s).'+(rows.length>40?' '+(rows.length-40)+' more to go: click again.':'');W=null;}catch(e){m.textContent='Stopped: '+e.message;}};
+
+api('info').then(i=>{$('#info').textContent='Script version '+i.version+' · '+i.name;}).catch(()=>{});
+show(/^(home|feedback|goals|olddocs)$/.test(VIEW)?VIEW:'home');
+</script></body></html>

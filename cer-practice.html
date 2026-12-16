@@ -1771,7 +1771,7 @@ const ORG={
   gq:{tell:'Answer the question in one sentence. This is your topic sentence.',find:'Find evidence in the text. Use a quote in quotation marks, or a detail. Say where it is.',show:'Explain how your evidence proves your claim. What does it show? Why does it matter?',test:'Concluding sentence: Say your claim again in new words and tell why your evidence proves it. This is the last sentence of your paragraph.'},
   startBtn:'Start my topic sentence (Claim) from my picks',
   hint:'<span class="ctag c">Claim</span> your topic sentence that answers the question, <span class="ctag e">Evidence</span> a quote or detail from the text (your detail boxes can start it), <span class="ctag r">Reasoning</span> how the evidence proves your claim, <span class="ctag t">Evaluation</span> your concluding sentence.',
-  adv:['words','figlang','quote','swbst','plot','structure','predict','tconn','persp','epl','qs','takeaway','sketch','lookfor','dw'],
+  adv:['words','figlang','quote','swbst','plot','structure','predict','tconn','persp','epl','soap','qs','takeaway','sketch','lookfor','dw'],
   steps:N=>[['Read',!!(N.src.length||N.dsrc.trim())],['Characters and setting '+tags('e'),!!(N.traits.length||N.setting.length||N.time.length)],['Problem and theme '+tags('er'),!!(N.conflict.length||N.theme.length)]]}
 };
 ORG.lab={g:()=>[],noun:'lab',Noun:'Lab',head:'\u{1F52C} Lab write-up: read it like a scientist (CUBES), then write your CER',
@@ -1929,7 +1929,7 @@ ORG.carp={g:()=>CARPG,noun:'reading log',Noun:'Log',head:'\u{1F41F} Reading inte
   gq:{tell:'What was the author\'s purpose or message? Why would this author bother to write it? Answer in one sentence.',find:'Give your best quote (or two) from your log, in quotation marks, with the page number.',show:'Explain how your quote shows the message. Use your CARP thinking: what you noticed, felt or predicted.',test:'Concluding sentence: say your Claim in new words. How does what we read relate to our essential question?'},
   startBtn:'',evBtn:'Use my quotes as Evidence',
   hint:'<span class="ctag c">Claim</span> the author\'s purpose or message, <span class="ctag e">Evidence</span> your best quote with the page, <span class="ctag r">Reasoning</span> how it shows the message, <span class="ctag t">Evaluation</span> your concluding sentence.',
-  adv:['words','figlang','quote','swbst','plot','structure','predict','tconn','persp','epl','qs','takeaway','sketch','lookfor','dw'],
+  adv:['words','figlang','quote','swbst','plot','structure','predict','tconn','persp','epl','soap','qs','takeaway','sketch','lookfor','dw'],
   steps:N=>{ const C=N.carp, k=C.ent.filter(e=>e.quote.trim()&&carpResp(e)).length; return [['What I read',!!(N.headline.trim()||N.csrc.length)],['CARP entries ('+k+' of '+C.ent.length+') '+tags('er'),k>0],['Books are... '+tags('r'),C.books.length>0]]; }};
 function carpText(){ const n=S.news, C=n.carp, v=x=>x.trim();
   return [v(n.headline)?'Read: '+v(n.headline):'', n.csrc.length?'Type: '+n.csrc.join(', '):'', ...C.ent.map((e,i)=>{ const t=CARP.find(x=>x[0]===e.type); const b=[v(e.sum)?'Summary: '+v(e.sum):'', v(e.quote)?'Quote: '+v(e.quote)+(v(e.page)?' ('+(/^p/i.test(v(e.page))?'':'p. ')+v(e.page)+')':''):'', carpMega(e)?(carpResp(e)?'Mega-CARP: '+carpResp(e):''):v(e.resp)?'Me'+(t?' ('+t[1]+')':'')+': '+v(e.resp):''].filter(Boolean); return b.length?'Entry '+(i+1)+': '+b.join('; '):''; })].filter(Boolean).join(' | '); }

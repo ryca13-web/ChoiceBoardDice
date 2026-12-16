@@ -51,11 +51,15 @@ table{border-collapse:collapse;width:100%;margin-top:4px}td,th{border:1px solid 
 <section class="view" id="v-goals"><div class="pad"><div class="row"><b>Student</b><select id="st"></select><button class="btn p" id="mk">Make work samples Doc</button><span id="gmsg" class="msg"></span></div><div id="gout"><div class="empty">Loading...</div></div></div></section>
 <section class="view" id="v-olddocs"><div class="pad"><h2>Docs for older work</h2><p>Makes a color-coded Google Doc for each row in Student Work that has no Doc yet (up to 40 at a time), in the folder "CER Practice - Student Docs".</p><div class="row"><label style="font-weight:600"><input type="checkbox" id="odTest"> Include TEST rows</label> <button class="btn p" id="odGo">Make the Docs</button><span id="odMsg" class="msg"></span></div></div></section>
 <script>
-const VIEW='__CER_VIEW__';
+const VIEW=(()=>{ const v='__CER_VIEW__'; if(!v.startsWith('__')) return v; const m=location.hash.match(/view=(\w+)/); return m?m[1]:'home'; })();
 const GOAL_TAB='Goal Progress', WORK_TAB='Student Work';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-function api(action,args){return new Promise((ok,bad)=>google.script.run.withSuccessHandler(ok).withFailureHandler(bad).api(action,args||{}));}
+const BR={n:0,w:{}};
+window.addEventListener('message',e=>{ if(e.source!==window.parent) return; const m=e.data||{}; if(m.cer!==1||!BR.w[m.id]) return; const p=BR.w[m.id]; delete BR.w[m.id]; m.ok?p[0](m.r):p[1](new Error(m.e||'Something went wrong.')); });
+if(window.parent!==window) window.parent.postMessage({cer:1,ready:1},'*');
+function api(action,args){ if(window.google&&google.script&&google.script.run) return new Promise((ok,bad)=>google.script.run.withSuccessHandler(ok).withFailureHandler(bad).api(action,args||{}));
+  return new Promise((ok,bad)=>{ if(window.parent===window){ bad(new Error('Open this from your Sheet: CER Practice menu.')); return; } const id=++BR.n; BR.w[id]=[ok,bad]; window.parent.postMessage({cer:1,id:id,action:action,args:args||{}},'*'); setTimeout(()=>{ if(BR.w[id]){ delete BR.w[id]; bad(new Error('No answer from the Sheet. Close this box and try again.')); } },60000); }); }
 function table(res){const H=res.headers;return res.rows.map((r,i)=>{const o={_row:res.start+i};H.forEach((h,j)=>{const v=r[j];o[h]=v&&typeof v==='object'&&'text' in v?v.text:v;if(v&&typeof v==='object'&&v.date)o['_t_'+h]=v.date;});return o;});}
 const sv=v=>String(v==null?'':v);
 

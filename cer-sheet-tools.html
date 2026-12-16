@@ -41,7 +41,7 @@ table{border-collapse:collapse;width:100%;margin-top:4px}td,th{border:1px solid 
 <section class="view" id="v-home"><div class="pad"><h2>CER Practice teacher tools</h2><p>These tools load from the CER Practice page each time, so they are always the newest. They read and write only this spreadsheet.</p>
 <div class="tiles"><button class="tile" data-go="feedback"><b>&#9997;&#65039; Give feedback</b>Read each student's CER, check Claim, Evidence and Reasoning, write feedback, log goal progress and star work samples.</button>
 <button class="tile" data-go="goals"><b>&#127919; Goal progress and work samples</b>See each student's goal scores over time and make a Google Doc of their work samples.</button>
-<button class="tile" data-go="olddocs"><b>&#128196; Docs for older work</b>Make color-coded Google Docs for work that came in before Docs were turned on.</button></div>
+<button class="tile" data-go="olddocs"><b>&#128196; Docs for older work</b>Make color-coded Google Docs for work that came in before Docs were turned on.</button></div><div class="row" style="margin-top:14px"><button class="btn" id="chkDocs">&#129658; Check Google Docs</button><span id="chkMsg" class="msg"></span></div>
 <p class="meta" id="info"></p></div></section>
 <section class="view" id="v-feedback"><div class="wrap"><div class="list"><div class="filters">
 <select id="fShow" aria-label="Show"><option value="todo">Needs feedback</option><option value="all">All work</option><option value="done">Feedback given</option></select>
@@ -49,7 +49,7 @@ table{border-collapse:collapse;width:100%;margin-top:4px}td,th{border:1px solid 
 <input id="fFind" placeholder="Find a name or set" aria-label="Find a name or set"></div><div id="items"></div></div>
 <div class="main" id="main"><div class="empty">Loading student work...</div></div></div></section>
 <section class="view" id="v-goals"><div class="pad"><div class="row"><b>Student</b><select id="st"></select><button class="btn p" id="mk">Make work samples Doc</button><span id="gmsg" class="msg"></span></div><div id="gout"><div class="empty">Loading...</div></div></div></section>
-<section class="view" id="v-olddocs"><div class="pad"><h2>Docs for older work</h2><p>Makes a color-coded Google Doc for each row in Student Work that has no Doc yet (up to 40 at a time), in the folder "CER Practice - Student Docs".</p><div class="row"><button class="btn p" id="odGo">Make the Docs</button><span id="odMsg" class="msg"></span></div></div></section>
+<section class="view" id="v-olddocs"><div class="pad"><h2>Docs for older work</h2><p>Makes a color-coded Google Doc for each row in Student Work that has no Doc yet (up to 40 at a time), in the folder "CER Practice - Student Docs".</p><div class="row"><label style="font-weight:600"><input type="checkbox" id="odTest"> Include TEST rows</label> <button class="btn p" id="odGo">Make the Docs</button><span id="odMsg" class="msg"></span></div></div></section>
 <script>
 const VIEW='__CER_VIEW__';
 const GOAL_TAB='Goal Progress', WORK_TAB='Student Work';
@@ -133,7 +133,7 @@ $('#mk').onclick=async()=>{const st=$('#st').value;if(!st)return;$('#gmsg').text
 
 /* ---------- docs for older work ---------- */
 $('#odGo').onclick=async()=>{const m=$('#odMsg');m.textContent='Looking...';
- try{const rows=table(await api('rows',{sheet:WORK_TAB,limit:2000})).filter(x=>!sv(x['Google Doc']).trim()&&!sv(x.Student).startsWith('TEST'));let made=0;const todo=rows.slice(0,40);
+ try{const rows=table(await api('rows',{sheet:WORK_TAB,limit:2000})).filter(x=>!sv(x['Google Doc']).trim()&&($('#odTest').checked||!sv(x.Student).startsWith('TEST')));let made=0;const todo=rows.slice(0,40);
   for(const x of todo){m.textContent='Making Doc '+(made+1)+' of '+todo.length+'...';
    const B=[{k:'h1',text:sv(x['Set / question']).slice(0,200)||'CER Practice'},{k:'p',text:[x.Student,x['Class or period'],x.Subject,x.Received].map(sv).filter(Boolean).join(' · ')}];
    const notes=[['I notice',''],['In common',''],['Corner A','Corner A: '],['Corner B','Corner B: '],['Corner C','Corner C: '],['Corner D','Corner D: '],['Final choice','My choice: ']].map(k=>sv(x[k[0]]).trim()?k[1]+sv(x[k[0]]):'').filter(Boolean).join('\n');
@@ -141,6 +141,11 @@ $('#odGo').onclick=async()=>{const m=$('#odMsg');m.textContent='Looking...';
    const d=await api('doc',{name:['CER',sv(x.Student)||'Student',sv(x['Set / question']).slice(0,80)].join(' - '),folder:'CER Practice - Student Docs',blocks:B});await api('set',{sheet:WORK_TAB,row:x._row,values:{'Google Doc':d.url}});made++;}
   m.textContent='Made '+made+' Doc(s).'+(rows.length>40?' '+(rows.length-40)+' more to go: click again.':'');W=null;}catch(e){m.textContent='Stopped: '+e.message;}};
 
+$('#chkDocs').onclick=async()=>{const m=$('#chkMsg');m.textContent='Checking...';
+ try{const i=await api('info');const t=await api('rows',{sheet:WORK_TAB,limit:1});const dh=(t.headers||[]).map((h,j)=>[h,j]).filter(x=>/doc/i.test(x[0]));
+  const d=await api('doc',{name:'CER Practice - setup check',folder:'CER Practice - Student Docs',blocks:[{k:'h1',text:'CER Practice setup check'},{k:'p',text:'If you can open this, Google Docs work. You can delete this Doc.'}]});
+  m.innerHTML='Docs work. <a href="'+esc(d.url)+'" target="_blank">Open the test Doc</a>. Script version '+esc(String(i.version))+'. Doc columns: '+esc(dh.map(x=>'"'+x[0]+'" (col '+(x[1]+1)+')').join(', ')||'none');}
+ catch(e){m.textContent='Not working: '+(e&&e.message||e);}};
 api('info').then(i=>{$('#info').textContent='Script version '+i.version+' · '+i.name;}).catch(()=>{});
 show(/^(home|feedback|goals|olddocs)$/.test(VIEW)?VIEW:'home');
 </script></body></html>

@@ -251,7 +251,7 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 <p><strong>Parts done (completion check):</strong> above the Turn in button, students see every part the page gave them with a checkmark or an empty box, and can tap a part to jump to it. The same list goes to your Sheet (new <strong>Parts done</strong> column, after you re-paste the script and make a New version), into the Google Doc, and to the top of the <strong>Give feedback</strong> screen (green = all done, yellow = something left blank). It counts completion only; it does not grade.</p>
 <p><strong>Printing:</strong> under My CER paragraph, <strong>Whole assignment</strong> has <strong>Print my completed assignment</strong> (every part on the page, with the student's answers and the colors) and <strong>Print a blank copy</strong>. Teachers also have <strong>Print blank assignment</strong> in For teachers: it opens the student version (your text, question and chosen parts, all blank) in a new tab and starts printing. The posters (one-page CER organizers) are still there too.</p>
 <p><strong>Page header:</strong> In For teachers, type a <strong>Page header</strong> (for example, <em>Room 12 Vocabulary, Week 3</em>). It replaces "CER Practice" at the top of the page, rides in the student link, and prints at the top of every printout and poster.</p>
-<p><strong>Print options:</strong> Printing is made for paper: tap-button choices print as one compact line of ☐ boxes (only the picked ones on a completed copy), and reference folds (sentence starters, examples, guides) are left out, so an Analyze a text assignment is about 4 pages instead of 12. Next to Whole assignment, pick a <strong>Size</strong>: Regular, <strong>Ink saver</strong> (smaller print, no hints, fewest pages) or <strong>Poster</strong> (big print; pick 11 x 17 in the Poster row's Paper menu). Tick <strong>Black and white</strong> to print with no color fills; the Claim, Evidence, Reasoning and Evaluation labels still show, with different border styles. Teachers' <strong>Print blank assignment</strong> uses the same choices.</p>
+<p><strong>Print options:</strong> Printing is made for paper: tap-button choices print as one compact line of ☐ boxes (only the picked ones on a completed copy), and reference folds (sentence starters, examples, guides) are left out, so an Analyze a text assignment is about 4 pages instead of 12. Next to Whole assignment, pick a <strong>Size</strong>: Regular, <strong>Ink saver</strong> (smaller print, no hints, fewest pages) or <strong>Poster</strong> (big print; pick 11 x 17 in the Poster row's Paper menu). Tick <strong>Black and white</strong> to print with no color fills. Tick <strong>Include the essay frame</strong> to add the 2-chunk Schaffer essay frame (intro, body paragraphs, conclusion; about 2 extra pages; it is ticked for you when an essay type is set); the Claim, Evidence, Reasoning and Evaluation labels still show, with different border styles. Teachers' <strong>Print blank assignment</strong> uses the same choices.</p>
 <p><strong>Goal progress and work samples:</strong> On the <strong>Give feedback</strong> screen in your Sheet, open <strong>Goal progress and work sample</strong>. Type or pick the goal, enter a score out of a number (or tap Use the 3 checks, Rubric out of 4 or Percent), and tick <strong>Save as a work sample</strong> to star it. It saves with your feedback into a <strong>Goal Progress</strong> tab. <strong>CER Practice &gt; Goal progress and work samples</strong> shows each student's scores over time (average and last 3), and <strong>Make work samples Doc</strong> makes a Google Doc of their goal scores and starred work (folder CER Practice - Work Samples).</p>
 <p><strong>One-time script (version 3):</strong> Paste the script one more time, choose New version and approve. Version 3 shows the teacher tools from the CER Practice page inside your Sheet without fetching web pages, so it works even where the school blocks scripts from connecting to outside services. Any problem with saving work or making Docs is written to a <strong>CER Log</strong> tab. After that you never update it again: new columns, new Doc layouts and new teacher tools (Give feedback, Goal progress and work samples, More tools) come from the page by themselves. The tools can read and write only your spreadsheet and make Docs in your Drive.</p>
 <p><strong>Printing with Ctrl+P:</strong> Ctrl+P (or the browser's Print) now prints the whole assignment formatted for paper: no buttons or menus, the pictures first, and no box split across two pages. In the print window, untick Headers and footers to drop the web address and date lines.</p>
@@ -721,6 +721,7 @@ dialog dd{margin:0}
       <button class="btn" id="printWholeBlank" type="button">Print a blank copy</button>
       <label class="small">Size <select id="pSize"><option value="">Regular</option><option value="compact">Ink saver (smaller, fewer pages)</option><option value="big">Poster (big print)</option></select></label>
       <label class="small"><input type="checkbox" id="pBW"> Black and white</label>
+      <label class="small" title="The 2-chunk Schaffer essay frame (intro, body paragraphs, conclusion)"><input type="checkbox" id="pEssay"> Include the essay frame</label>
       <span class="small">Every part on this page. Paper size comes from the Poster row (pick 11 x 17 for a wall poster).</span>
     </div>
     <div id="copyMsg" class="msg info small" hidden></div>
@@ -886,6 +887,16 @@ dl.cer dd{margin:0 0 6px}
  body.pblank.pcompact:not(.pfill) textarea{min-height:.32in!important;height:.32in!important}
  body.pblank:not(.pbig) input{padding:1pt 4pt!important;min-height:0!important}
  body.pblank .nbtn .nsub,body.pblank .nbtn small{display:none!important}
+ body.pblank.pnoessay #essayCard{display:none!important}
+ body.pblank:not(.pfill) #essayCard .card:has(>#essayOut){display:none!important}
+ body.pblank:not(.pbig) #essayCard .eq{padding:2pt 5pt!important;margin:2pt 0!important;border-left-width:3pt!important}
+ body.pblank:not(.pbig) #essayCard .eq label{font-size:8.5pt!important;display:inline!important}
+ body.pblank:not(.pbig) #essayCard .eq .fr{font-size:8pt!important;display:block}
+ body.pblank:not(.pbig):not(.pfill) #essayCard textarea{min-height:.3in!important;height:.3in!important}
+ body.pblank:not(.pbig) #essayCard .chunk{display:grid!important;grid-template-columns:repeat(3,1fr);gap:3pt;padding:2pt!important;margin:2pt 0!important}
+ body.pblank:not(.pbig) #essayCard .chunk>b{grid-column:1/-1}
+ body.pblank:not(.pbig) #essayCard .epart{padding:3pt!important;margin:3pt 0!important}
+ body.pblank #essayCard .ectl,body.pblank #essayCard .equote,body.pblank #essayCard .rhet,body.pblank #essayCard .cerref,body.pblank #essayCard #apmBox{display:none!important}
  body.pblank .pnoprint,body.pblank #newsView .pnoprint,body.pblank:not(.pbig) #newsView>.card.pnoprint,body.pblank #newsView>.card.pnoprint{display:none!important}
  body.pblank #newsView details:not(:has(textarea,input,[aria-pressed])),body.pblank #cer details:not(:has(textarea,input,[aria-pressed])){display:none!important}
  body.pblank:not(.pbig) .card,body.pblank:not(.pbig) section.card{break-inside:auto!important;page-break-inside:auto!important}
@@ -1763,11 +1774,15 @@ async function packAll(){
 }
 function printBlankMode(filled){ printPrep(filled); setTimeout(()=>window.print(),400); }
 function printPrep(filled){ document.body.classList.add('pblank'); { const ws=$('#workspace'), st=ws&&ws.querySelector(':scope>.stage'), ra=ws&&ws.querySelector(':scope>.rail'); if(st&&ra&&ra.nextElementSibling===st) ws.insertBefore(st,ra); } POSTER=''; const old=$('.pbtop'); if(old) old.remove();
-  const z=($('#pSize')||{}).value||'', bw=!!($('#pBW')||{}).checked, pk=($('#paper')||{}).value||'letter'; document.body.classList.toggle('pcompact',z==='compact'); document.body.classList.toggle('pfill',!!filled); document.body.classList.toggle('pbig',z==='big'); document.body.classList.toggle('pbw',bw); $('#pageSize').textContent='@page{size:'+(PAPER[pk]||PAPER.letter)[0]+';margin:'+(z==='compact'?'.3in':z==='big'?'.5in':'.4in')+'}';
+  const z=($('#pSize')||{}).value||'', bw=!!($('#pBW')||{}).checked, pk=($('#paper')||{}).value||'letter'; document.body.classList.toggle('pcompact',z==='compact'); document.body.classList.toggle('pfill',!!filled);
+  { const pe=$('#pEssay'), want=pe?(pe.dataset.touched?pe.checked:!!ESSAY_TYPE):!!ESSAY_TYPE; document.body.classList.toggle('pnoessay',!want);
+    if(want&&(!ESSAY_TYPE||$('#essayCard').hidden)){ const t0=ESSAY_TYPE; PESSAY_FORCE=true; if(!ESSAY_TYPE) ESSAY_TYPE='arg'; renderEssay(); syncDom(); const eb=$('#essayBox'); if(eb) eb.open=true;
+      const undo=()=>{ PESSAY_FORCE=false; ESSAY_TYPE=t0; renderEssay(); syncDom(); window.removeEventListener('afterprint',undo); }; window.addEventListener('afterprint',undo); } } document.body.classList.toggle('pbig',z==='big'); document.body.classList.toggle('pbw',bw); $('#pageSize').textContent='@page{size:'+(PAPER[pk]||PAPER.letter)[0]+';margin:'+(z==='compact'?'.3in':z==='big'?'.5in':'.4in')+'}';
   $$('#newsView details, #cer details, #essayCard details').forEach(d=>{ const t=(d.querySelector('summary')||{}).textContent||''; if(!/teachers|stronger and weaker|Voice check|Peer feedback/i.test(t)) d.open=true; d.classList.toggle('pnoprint',/sentence starters|stronger and weaker|discussion starters|how a socratic|SOLVE:|key words|justification|word bank|teachers/i.test(t)); });
   const q=qText(), top=document.createElement('div'); top.className='pbtop'; top.innerHTML=(HEAD?'<div class="pbhd">'+esc(HEAD)+'</div>':'')+'<h1>'+esc(CUR.kind==='news'&&S.news.headline.trim()?S.news.headline.trim():CUR.title)+'</h1><div>'+(filled?'Name: '+esc(S.name.trim()||'__________')+(S.klass.trim()?' &nbsp; Class: '+esc(S.klass.trim()):'')+' &nbsp; Date: '+esc(new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})):'Name: ______________________ &nbsp; Class: __________ &nbsp; Date: __________')+'</div>'+(q?'<div class="pbq"><b>Question:</b> '+esc(q)+'</div>':'');
-  document.body.prepend(top); if(filled){ const done=()=>{ { const ws=$('#workspace'), st=ws&&ws.querySelector(':scope>.stage'), ra=ws&&ws.querySelector(':scope>.rail'); if(st&&ra&&st.nextElementSibling===ra) ws.insertBefore(ra,st); } document.body.classList.remove('pblank','pcompact','pbig','pbw','pfill'); $('#pageSize').textContent=''; top.remove(); window.removeEventListener('afterprint',done); }; window.addEventListener('afterprint',done); } }
-function printOpts(){ const z=$('#pSize'),bw=$('#pBW'),pp=$('#paper'); return (z&&z.value?'&pmode='+z.value:'')+(bw&&bw.checked?'&pbw=1':'')+(pp&&pp.value!=='letter'?'&paper='+pp.value:''); }
+  document.body.prepend(top); if(filled){ const done=()=>{ { const ws=$('#workspace'), st=ws&&ws.querySelector(':scope>.stage'), ra=ws&&ws.querySelector(':scope>.rail'); if(st&&ra&&st.nextElementSibling===ra) ws.insertBefore(ra,st); } document.body.classList.remove('pblank','pcompact','pbig','pbw','pfill','pnoessay'); $('#pageSize').textContent=''; top.remove(); window.removeEventListener('afterprint',done); }; window.addEventListener('afterprint',done); } }
+document.addEventListener('change',e=>{ if(e.target&&e.target.id==='pEssay') e.target.dataset.touched='1'; });
+function printOpts(){ const z=$('#pSize'),bw=$('#pBW'),pp=$('#paper'),pe=$('#pEssay'); return (z&&z.value?'&pmode='+z.value:'')+(bw&&bw.checked?'&pbw=1':'')+(pe&&pe.checked?'&pessay=1':'')+(pp&&pp.value!=='letter'?'&paper='+pp.value:''); }
 async function printAssign(){ await packAll(); const w=window.open(linkFor(true)+printOpts()+'&printblank=1','_blank'); if(!w){ const m=$('#linkMsg'); m.hidden=false; m.className='msg bad small'; m.textContent='Your browser blocked the new tab. Allow pop-ups for this page, then try again.'; } }
 async function copyLink(noSample){
   const m=$('#linkMsg'); m.hidden=false;
@@ -3197,7 +3212,7 @@ function renderQuiz(){
 
 
 /* ---------- 2-chunk Schaffer essay (grades 6-12): intro, 2 body paragraphs with 2 chunks each (CD + 2 CM), optional counterclaim, conclusion ---------- */
-let ESSAY_TYPE='';
+let ESSAY_TYPE='', PESSAY_FORCE=false;
 const ESSAY_TYPES={
  arg:{name:'Argumentative',thesis:'Although some people believe ___, ___ because ___ and ___.',hook:'Ask a question, share a surprising fact, or describe a quick scene.',cc:true,why:'Take a side and prove it with evidence. Admit the other side, then show why your side is stronger.'},
  pers:{name:'Persuasive',thesis:'___ should ___ because ___ and ___.',hook:'Speak to your reader: a question, a "picture this", or a bold statement.',cc:true,why:'Convince your reader to think or do something. Use strong reasons and a call to action.'},
@@ -3250,7 +3265,7 @@ function printTree(blank){ const w=window.open('','_blank'); if(!w){ const m=$('
   w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Essay tree</title><style>@page{size:letter landscape;margin:.4in}body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+TREE_CSS+'.etree .bx{min-height:'+(blank?'54px':'30px')+'}</style></head><body>'+(blank?'':'<p style="font-family:Lexend,Arial;font-size:12px;margin:0 0 4px">'+esc([S.name.trim(),S.klass.trim(),new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})].filter(Boolean).join(' · '))+'</p>')+essayTreeHTML(blank)+'<script>onload=()=>{print();}<\/script></body></html>'); w.document.close(); }
 function renderEssay(){
   const tc=$('#treeCss'); if(tc&&!tc.textContent) tc.textContent=TREE_CSS;
-  const card=$('#essayCard'); if(!card) return; const lvOk=LEVEL==='68'||LEVEL==='912';
+  const card=$('#essayCard'); if(!card) return; const lvOk=LEVEL==='68'||LEVEL==='912'||PESSAY_FORCE;
   card.hidden=!lvOk||(LOCK&&!ESSAY_TYPE)||CUR.kind==='sort'||CUR.kind==='quiz'; if(card.hidden) return;
   const T=ESSAY_TYPES[ESSAY_TYPE]||null, hi=LEVEL==='912';
   const q=(cls,lab,bind,fr,rows)=>'<div class="eq '+cls+'"><label for="es-'+bind.replace(/\./g,'-')+'">'+lab+'</label>'+(fr&&S.support!=='none'?'<span class="fr">'+esc(fr)+'</span>':'')+'<textarea id="es-'+bind.replace(/\./g,'-')+'" data-bind="essay.'+bind+'" rows="'+(rows||2)+'" maxlength="900"></textarea></div>';
@@ -3365,7 +3380,7 @@ function renderReview(d){
   const sup=h.get('support'); if(['frames','starters','none'].includes(sup)) $('#support').value=sup;
   let start=SETS.find(s=>s.id===h.get('set'))||SETS.find(s=>s.subj==='math');
   if(h.get('hd')){ HEAD=String(h.get('hd')).slice(0,80); applyHead(); }
-  if(h.get('pmode')&&$('#pSize')) $('#pSize').value=['compact','big'].includes(h.get('pmode'))?h.get('pmode'):''; if(h.get('pbw')==='1'&&$('#pBW')) $('#pBW').checked=true; if(h.get('paper')&&PAPER[h.get('paper')]) $('#paper').value=h.get('paper');
+  if(h.get('pmode')&&$('#pSize')) $('#pSize').value=['compact','big'].includes(h.get('pmode'))?h.get('pmode'):''; if(h.get('pbw')==='1'&&$('#pBW')) $('#pBW').checked=true; if(h.get('pessay')==='1'&&$('#pEssay')){ $('#pEssay').checked=true; $('#pEssay').dataset.touched='1'; } if(h.get('paper')&&PAPER[h.get('paper')]) $('#paper').value=h.get('paper');
   if(h.get('printblank')==='1') setTimeout(printBlankMode,900);
   if(h.get('lock')==='1' && h.get('set') && start.id===h.get('set')){ LOCK=true; $('#picker').querySelector('.tabs').hidden=true; $('#chips').hidden=true; $('#maker').hidden=true; }
   TAB=start.subj; CUR=start; S=freshState(false); S.support=$('#support').value; if(start.kind==='mood'&&h.get('topic')) S.topic=h.get('topic').slice(0,80); if(start.kind==='news'&&h.get('topic')){ S.news.headline=h.get('topic').slice(0,120); TOPIC_SET=true; } if(start.kind==='free'&&h.get('q')){ S.prompt=h.get('q').slice(0,1500); S.promptLocked=true; } render();

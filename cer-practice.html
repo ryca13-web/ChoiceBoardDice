@@ -421,6 +421,7 @@ dialog dd{margin:0}
 .rhet{margin:10px 0}.rhet summary{cursor:pointer}.rhgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:6px}
 .rhcard{border:3px solid #2b1a45;border-radius:14px;padding:8px 12px;background:#f4fbff}.rhcard:nth-child(2){background:#fff2f7}.rhcard:nth-child(3){background:#f6f0ff}.rhh{font-size:1.1rem}.rhcard p{margin:4px 0}.rhcard ul{margin:4px 0;padding-left:1.2em;font-size:.92rem}
 .essay .yn{border:2px solid #2b1a45;background:#fff;border-radius:999px;padding:4px 14px;font-weight:700}.essay .yn[aria-pressed="true"]{background:#ffd21f}.essay .pchips{display:flex;gap:6px;flex-wrap:wrap}
+.themechk{margin-top:6px}.themebar{background:#fff6c9;border-color:#e0b400}.carpent .yn{border:2px solid #2b1a45;background:#fff;border-radius:999px;padding:3px 12px;font-weight:700;margin-left:6px}.carpent .yn[aria-pressed="true"]{background:#ffd21f}
 </style>
 <main class="wrap cer" id="cer" aria-label="Prove it with Tell, Find, Show">
   <div class="askbar"><span class="qm" aria-hidden="true">?</span><span class="qtag">Question</span><h2 id="askq">Which one does not belong?</h2><button class="say" data-say="askq">Read</button></div>
@@ -589,6 +590,8 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 <p><strong>ELA: Reading response (mix and match):</strong> a third reading set that combines Analyze a text and Reading log (CARP). Tap which parts students see (source, traits, setting, conflict, theme, purpose, feelings, CARP reference, CARP entries, Books are..., log checklist). Your ticks go in the student link.</p>
 <p><strong>Make your own Which One Doesn&#39;t Belong (any subject):</strong> open <strong>Make your own Which One Doesn&#39;t Belong</strong> under the set buttons. Give each of the 4 options a word or number, a picture, or both. For a picture, paste a picture link (https://...) or press <strong>Upload a picture</strong> (it is shrunk and rides inside the student link, so the link gets longer). Add a title and your own question if you like, press <strong>Try it</strong>, then copy the student link in <strong>For teachers</strong>. Use pictures you are allowed to share.</p>
 <p><strong>Reading assignment name:</strong> in Analyze a text, Reading log and Mix and match, type the assignment in <strong>Reading assignment</strong> (for example, Inside Out and Back Again, chapters 3-6) before you copy the link. Students see it filled in and cannot change it. In Mix and match, tap the icon buttons in <strong>Choose the parts</strong> (or <strong>All parts</strong>).</p>
+<p><strong>Figurative language:</strong> the Figurative language Go deeper part has 23 kinds plus Other (TK-5 sees the 11 most common plus Other) and a folded guide with what each one is, a made-up example, and how to spot it.</p>
+<p><strong>CARP theme check (rules, no AI):</strong> in Reading log (and Mix and match with CARP entries), open <strong>Theme to look for</strong>, pick a theme (or type your own) and add extra words if you like. Students see your theme at the top. Under each entry, a theme check lists the theme words they used, or suggests how to connect to the theme, and students tap whether the entry connects (Yes, A little, Not yet). Your Sheet gets the theme words found for each entry.</p>
 <p><strong>Go deeper in Analyze a text and Reading log:</strong> both have the same 15 parts, including Choosing passages (what to look for), Outside the story or inside it (Doylist and Watsonian), and the full plot mountain (exposition, inciting incident, rising action, climax, falling action, resolution, dénouement, twist).</p>
 <p><strong>Stronger and weaker examples:</strong> in the reading sets, open <strong>See stronger and weaker examples</strong>. Each row shows a stronger and a weaker Claim, Evidence, Reasoning, Evaluation, quote or response, and why. It also lists higher-level and basic-level responses and what a strong log has. <strong>Sample sentence starters</strong> (by grade level) are in their own fold.</p><h3>Your own reading and questions</h3>
 <ol>
@@ -750,7 +753,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-37",
+  version: "wodb-cer-38",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -1267,7 +1270,7 @@ function render(){
   pickButtons($('#picks1')); update();
 }
 function update(){
-  essayPreview();
+  essayPreview(); themeRefresh();
   const p=$('#para'); p.textContent=''; const segs=paraSegs().filter(x=>x[1].trim()); const lt=$('#legT'); if(lt) lt.hidden=CUR.kind!=='news';
   if(!segs.length){ p.textContent='Your Claim, Evidence and Reasoning will join here.'; p.classList.add('empty'); }
   else { p.classList.remove('empty'); segs.forEach((s,i)=>{ const sp=document.createElement('span'); sp.className='seg '+s[0]; sp.textContent=s[1].trim(); p.appendChild(sp); if(i<segs.length-1)p.appendChild(document.createTextNode(' ')); }); }
@@ -1510,7 +1513,7 @@ async function copyLink(noSample){
   const m=$('#linkMsg'); m.hidden=false;
   if(CUR.id==='mywodb'&&!CUR.packed) CUR.packed=await packQuiz(CUR.mine);
   if(CUR.id==='myquiz'&&!CUR.packed) CUR.packed=await packQuiz(CUR.mine);
-  if(CUR.kind==='news') CUR.artPacked=(STORY.u||STORY.t||STORY.q||STORY.qs)?await packQuiz(STORY.list?{u:STORY.u,q:STORY.q,l:STORY.list}:{u:STORY.u,t:STORY.t,q:STORY.q,qs:STORY.qs?1:0}):'';
+  if(CUR.kind==='news') CUR.artPacked=(STORY.u||STORY.t||STORY.q||STORY.qs||STORY.th)?await packQuiz(STORY.list?{u:STORY.u,q:STORY.q,l:STORY.list}:{u:STORY.u,t:STORY.t,q:STORY.q,qs:STORY.qs?1:0,th:STORY.th||'',tk:STORY.tk||''}):'';
   if(!SEND_URL){ m.className='msg bad small'; m.textContent='Heads up: sending is not turned on, so students will need to Download, Copy or Print. Paste your Sheet link in step 1 first if you want work to come to your Sheet.'; } else m.className='msg info small';
   const url=linkFor(noSample);
   const pre=m.textContent&&!SEND_URL?m.textContent+' ':''; try{ await navigator.clipboard.writeText(url); m.textContent=pre+'Copied! Paste it into your assignment.'; }catch(e){ m.textContent=pre+'Copy this link: '+url; }
@@ -1801,17 +1804,40 @@ ORG.carp={g:()=>CARPG,noun:'reading log',Noun:'Log',head:'\u{1F41F} Reading inte
   steps:N=>{ const C=N.carp, k=C.ent.filter(e=>e.quote.trim()&&e.resp.trim()).length; return [['What I read',!!(N.headline.trim()||N.csrc.length)],['CARP entries ('+k+' of 4) '+tags('er'),k>0],['Books are... '+tags('r'),C.books.length>0]]; }};
 function carpText(){ const n=S.news, C=n.carp, v=x=>x.trim();
   return [v(n.headline)?'Read: '+v(n.headline):'', n.csrc.length?'Type: '+n.csrc.join(', '):'', ...C.ent.map((e,i)=>{ const t=CARP.find(x=>x[0]===e.type); const b=[v(e.sum)?'Summary: '+v(e.sum):'', v(e.quote)?'Quote: '+v(e.quote)+(v(e.page)?' ('+(/^p/i.test(v(e.page))?'':'p. ')+v(e.page)+')':''):'', v(e.resp)?'Me'+(t?' ('+t[1]+')':'')+': '+v(e.resp):''].filter(Boolean); return b.length?'Entry '+(i+1)+': '+b.join('; '):''; })].filter(Boolean).join(' | '); }
-function carpDetails(){ const C=S.news.carp; return [C.books.length?'Books are: '+C.books.join(', '):'', C.qc.length?'Quality checks: '+C.qc.length+' of 6':'', S.news.dcsrc.trim()?'Notes: '+S.news.dcsrc.trim():''].filter(Boolean).join(' | '); }
+function carpDetails(){ const C=S.news.carp; return [STORY.th?'Theme: '+STORY.th+' ('+C.ent.map((e,i)=>e.resp.trim()?'entry '+(i+1)+': '+(themeHits(e.quote+' '+e.resp).join(', ')||'no theme words')+(e.thm?', I said '+e.thm:''):'').filter(Boolean).join('; ')+')':'', C.books.length?'Books are: '+C.books.join(', '):'', C.qc.length?'Quality checks: '+C.qc.length+' of 6':'', S.news.dcsrc.trim()?'Notes: '+S.news.dcsrc.trim():''].filter(Boolean).join(' | '); }
+/* ---------- CARP theme check (rules, no AI): does each entry connect to the teacher's theme? Word-list match + student self-check ---------- */
+const THEME_WORDS={Friendship:['friend','together','loyal','trust','help','share','support','buddy','companion'],Courage:['brave','courage','fear','afraid','scared','risk','bold','dare','face','hero'],Honesty:['honest','truth','true','lie','lying','admit','confess','trust','secret'],Kindness:['kind','care','help','gentle','generous','nice','compassion','share'],Family:['family','mother','father','mom','dad','parent','brother','sister','home','grand'],Perseverance:['keep','try','again','never give up','persever','determin','struggle','effort','work hard','continue'],'Being yourself':['yourself','myself','true to','different','unique','accept','proud','who I am','fit in'],'Growing up':['grow','learn','change','older','mature','responsib','childhood','realize'],Teamwork:['team','together','help','cooperat','share','group','each other','depend'],Fairness:['fair','unfair','equal','rule','right','wrong','justice','share'],Responsibility:['responsib','duty','choice','consequence','promise','trust','care for','job'],'Good vs. evil':['good','evil','villain','hero','wicked','dark','light','right','wrong'],Love:['love','care','heart','miss','cherish','adore','family','friend'],'Loss and grief':['loss','lost','grief','sad','miss','died','death','mourn','cry','gone','remember'],Belonging:['belong','home','fit in','accept','alone','outsider','community','welcome','lonely'],Hope:['hope','dream','wish','believe','future','someday','light','optimis'],Forgiveness:['forgive','sorry','apolog','mistake','second chance','let go','mercy'],Change:['change','different','new','transform','grow','become','move','adapt'],Freedom:['free','freedom','escape','trapped','choice','rights','cage','independ'],Justice:['justice','fair','law','right','wrong','punish','equal','court'],Power:['power','control','rule','strong','weak','leader','force','command'],Survival:['surviv','alive','danger','food','shelter','hunger','storm','wild','escape'],Greed:['greed','money','more','want','selfish','rich','gold','take'],'Respect for nature':['nature','earth','animal','land','tree','ocean','protect','environment'],Identity:['identity','who I am','culture','name','language','belong','heritage','myself'],Sacrifice:['sacrific','give up','for others','cost','lose','instead','trade']};
+function themeWords(){ return [...(THEME_WORDS[STORY.th]||[]),...String(STORY.tk||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean),String(STORY.th||'').toLowerCase()].filter(Boolean); }
+function themeHits(t){ const s=' '+String(t||'').toLowerCase().replace(/[^a-z' ]/g,' ')+' '; return [...new Set(themeWords().filter(w=>w.length>2&&s.includes(w.length<5?' '+w:w)))]; }
+function themeLine(i){ const e=S.news.carp.ent[i], t=e.quote+' '+e.resp, h=themeHits(t); if(!STORY.th) return '';
+  if(!e.resp.trim()) return '\u{1F3AF} When you write "From me," connect it to the theme: <b>'+esc(STORY.th)+'</b>.';
+  return h.length?'✅ Connects to <b>'+esc(STORY.th)+'</b>: you used '+h.map(esc).join(', ')+'. Explain HOW it shows '+esc(STORY.th.toLowerCase())+'.':'\u{1F331} No <b>'+esc(STORY.th)+'</b> words yet. Try: "This shows '+esc(STORY.th.toLowerCase())+' because ..." Words like '+(THEME_WORDS[STORY.th]||themeWords()).slice(0,4).map(esc).join(', ')+'.'; }
+function themeRefresh(){ if(!STORY.th) return; S.news.carp.ent.forEach((e,i)=>{ const el=$('#carpth'+i); if(el) el.innerHTML=themeLine(i); }); }
+function themePickHTML(){
+  if(LOCK) return STORY.th?'<section class="card themebar"><b>\u{1F3AF} Your teacher\'s theme: '+esc(STORY.th)+'</b><p class="small">Connect each CARP response to this theme. The theme check under each entry shows which theme words you used.</p></section>':'';
+  const T=TEXTG.find(g=>g.k==='theme').items.map(x=>x[1]).filter(x=>x!=='Other'), own=STORY.th&&!T.includes(STORY.th);
+  return '<details class="card"'+(STORY.th?' open':'')+'><summary><b>\u{1F3AF} Theme to look for (teachers, optional)</b> <span class="small">Students see it, and each CARP entry checks if the response connects to it (rules, no AI).</span></summary>'+
+   '<div class="row"><label class="small">Theme <select id="thPick"><option value="">No theme</option>'+T.map(t=>'<option'+(t===STORY.th?' selected':'')+'>'+esc(t)+'</option>').join('')+'<option value="*"'+(own?' selected':'')+'>Other (type it)</option></select></label>'+
+   '<input id="thOwn" maxlength="40" placeholder="Your theme" value="'+esc(own?STORY.th:'')+'"'+(own?'':' hidden')+'>'+
+   '<label class="small" style="flex:1">Extra words to look for <span class="small">(comma between)</span><input id="thWords" maxlength="200" placeholder="Example: refugee, home, change" value="'+esc(STORY.tk||'')+'"></label></div></details>';
+}
+function bindTheme(){
+  const p=$('#thPick'); if(!p) return; const o=$('#thOwn'), w=$('#thWords');
+  const set=()=>{ STORY.th=p.value==='*'?o.value.trim().slice(0,40):p.value; STORY.tk=w.value.slice(0,200); CUR.artPacked=''; o.hidden=p.value!=='*'; S.news.carp.ent.forEach((e,i)=>{ const el=$('#carpth'+i); if(el){ el.hidden=!STORY.th; el.innerHTML=themeLine(i); } }); };
+  p.onchange=set; o.oninput=set; w.oninput=set;
+}
 function carpHTML(){
   const C=S.news.carp, b=k=>'news.carp.'+k;
   const on=k=>CUR.org!=='mix'||mixOn(k);
-  let h=!on('carpref')?'':'<section class="card"><h3>CARP: four ways to respond (use a different one each time)</h3><div class="carpref">'+CARP.map(c=>'<div class="carpc cp'+c[0]+'"><b>'+c[2]+' '+c[1]+'</b><p>'+esc(c[3])+'</p></div>').join('')+'</div></section>';
+  let h=(on('carpent')?themePickHTML():'')+(!on('carpref')?'':'<section class="card"><h3>CARP: four ways to respond (use a different one each time)</h3><div class="carpref">'+CARP.map(c=>'<div class="carpc cp'+c[0]+'"><b>'+c[2]+' '+c[1]+'</b><p>'+esc(c[3])+'</p></div>').join('')+'</div></section>');
   if(on('carpent')) h+=C.ent.map((e,i)=>'<section class="card carpent"><h3>CARP entry '+(i+1)+(i===0?' <span class="small">(do at least one; up to four)</span>':'')+'</h3>'+
     '<label class="ndetail">Passage summary: give context for the quote '+tags('e')+'<textarea rows="2" maxlength="500" data-bind="'+b('ent.'+i+'.sum')+'" placeholder="In Hatchet, Brian is..."></textarea></label>'+
     '<div class="carpq"><label class="ndetail">From the text: copy 1 to 4 full sentences '+tags('e')+'<textarea rows="3" maxlength="800" data-bind="'+b('ent.'+i+'.quote')+'" placeholder="&quot;Copy it exactly, in quotation marks.&quot;"></textarea></label><label class="ndetail">Page<input maxlength="12" data-bind="'+b('ent.'+i+'.page')+'" placeholder="p. 8"></label></div>'+
     '<p class="small">Pick one: which CARP is your response?</p><div class="ngrid" style="--c:4">'+CARP.map(c=>'<button type="button" class="nbtn" data-ct="'+i+'" data-v="'+c[0]+'" aria-pressed="'+(e.type===c[0])+'"><span class="em" aria-hidden="true">'+c[2]+'</span><span class="nl">'+c[1]+'</span></button>').join('')+'</div>'+
     '<div class="small carpst" id="carpst'+i+'">'+(e.type?'Try: '+CARP_START[e.type].map(esc).join(' \u00B7 '):'')+'</div>'+
-    '<label class="ndetail">From me: write 2 to 4 good complete sentences '+tags('r')+'<textarea rows="3" maxlength="900" data-bind="'+b('ent.'+i+'.resp')+'"></textarea></label></section>').join('');
+    '<label class="ndetail">From me: write 2 to 4 good complete sentences '+tags('r')+'<textarea rows="3" maxlength="900" data-bind="'+b('ent.'+i+'.resp')+'"></textarea></label>'+
+    '<div class="msg info small themechk" id="carpth'+i+'"'+(STORY.th?'':' hidden')+'>'+themeLine(i)+'</div>'+
+    (STORY.th?'<div class="row small"><b>Does this entry connect to the theme?</b>'+['Yes','A little','Not yet'].map(v=>'<button type="button" class="yn" data-cth="'+i+'" data-v="'+v+'" aria-pressed="'+(e.thm===v)+'">'+v+'</button>').join('')+'</div>':'')+'</section>').join('');
   if(on('books')) h+='<section class="card"><h3>Books are... was this text a mirror, a window or a sliding glass door? '+tags('r')+'</h3><div class="ngrid" style="--c:6">'+BOOKS_ARE.map(it=>'<button type="button" class="nbtn" data-ba="'+esc(it[1])+'" aria-pressed="'+C.books.includes(it[1])+'"><span class="em" aria-hidden="true">'+it[0]+'</span><span class="nl">'+esc(it[1])+'</span><small>'+esc(it[2])+'</small></button>').join('')+'</div></section>';
   if(on('logcheck')) h+='<section class="card"><h3>Check my log</h3>'+chkGrid(['Each quote is 1 or more full sentences.','Each quote has a page number.','I copied the quotes with no spelling errors.','Each "From me" has 2 or more complete sentences.','I used a different CARP each time.','My quotes come from the beginning, middle and end.'],'cq',C.qc)+'</section>';
   return h;
@@ -1821,6 +1847,8 @@ function bindCarp(){
   $$('#newsView [data-ct]').forEach(x=>x.onclick=()=>{ const i=+x.dataset.ct, e=C.ent[i]; e.type=e.type===x.dataset.v?'':x.dataset.v; $$('#newsView [data-ct="'+i+'"]').forEach(y=>y.setAttribute('aria-pressed',String(e.type===y.dataset.v))); $('#carpst'+i).textContent=e.type?'Try: '+CARP_START[e.type].join(' \u00B7 '):''; S.sent=false; update(); });
   $$('#newsView [data-ba]').forEach(x=>x.onclick=()=>{ const v=x.dataset.ba; C.books=C.books.includes(v)?C.books.filter(y=>y!==v):[...C.books,v]; x.setAttribute('aria-pressed',String(C.books.includes(v))); S.sent=false; update(); });
   chkBind('cq',()=>C.qc,v=>{C.qc=v;});
+  $$('#newsView [data-cth]').forEach(x=>x.onclick=()=>{ const e=C.ent[+x.dataset.cth]; e.thm=e.thm===x.dataset.v?'':x.dataset.v; $$('#newsView [data-cth="'+x.dataset.cth+'"]').forEach(y=>y.setAttribute('aria-pressed',String(e.thm===y.dataset.v))); S.sent=false; });
+  bindTheme();
 }
 ORG.pow={g:()=>[],noun:'problem',Noun:'Problem',head:'\u{1F9EE} Problem of the Week: CUBES, then a color-coded CER',
   intro:'Read the problem like a mathematician with CUBES, plan, solve and check, then explain your answer with Claim, Evidence and Reasoning.',
@@ -2054,7 +2082,7 @@ function paraSegs(){ if(CUR.kind!=='news') return [['c',S.tell],['e',S.find],['r
 const NEWS_PHRASE={where:{'My community':'in my community',Local:'in California',National:'in the United States',International:'in another part of the world',Online:'online',Extraterrestrial:'in space'},when:{Past:'in the past',Present:'recently',Ongoing:'and is still going on',Future:'in the future'}};
 function newsFresh(){ const n={headline:'',myq:''}; [...NEWS,...TEXTG,...CARPG].forEach(g=>{ n[g.k]=[]; n['d'+g.k]=''; });
   n.adv={cdv:[],cdvWhy:'',facts:['','','','',''],words:[{w:'',m:''},{w:'',m:''},{w:'',m:''}],soap:{s:'',o:'',a:'',p:'',s2:'',t:''},epl:[],eplWhere:'',persp:'',side:[],sideWhy:'',qs:[{q:'',a:''},{q:'',a:''},{q:'',a:''}],still:'',takeaway:'',adj:'',stars:[],highlight:'',place:'',placeFact:'',info:[],infoWhat:'',missing:'',conn:[],connWhy:'',headline2:'',trivia:'',pun:'',people:['','',''],health:'',steam:'',feelgood:'',best:'',sketched:false,fig:[],figEx:'',quote:'',quotePage:'',quoteWhy:'',sw:{s:'',w:'',b:'',so:'',t:''},plot:{e:'',i:'',r:'',c:'',f:'',res:'',d:'',tw:''},lf:{char:'',lit:'',arc:'',notes:'',qs:'',sym:'',theme:''},dwOut:'',dwIn:'',predict:'',tc:[],tcWhy:'',struct:[],structWhy:''};
-  n.carp={ent:[0,1,2,3].map(()=>({sum:'',quote:'',page:'',type:'',resp:''})),books:[],qc:[]};
+  n.carp={ent:[0,1,2,3].map(()=>({sum:'',quote:'',page:'',type:'',resp:'',thm:''})),books:[],qc:[]};
   n.lab={purpose:'',mk:{},elim:'',q:'',bg:'',hif:'',hthen:'',hbec:'',iv:'',dv:'',cv:'',mat:'',safe:'',proc:'',data:[0,1,2,3,4].map(()=>({t:'',m:'',o:'',n:''})),und:'',ops:[],ns:'',chk:'',pat:'',ign:'',sc:[],es:'',rs:'',ext:'',stars:''};
   return n; }
 function newsJoin(a){ return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
@@ -2109,7 +2137,7 @@ function figHTML(btns,tags,ta){
    '<label class="ndetail">Write one example from the text and what it means '+tags('e')+ta('figEx')+'</label>';
 }
 const ADV_PARTS=[['cdv','\u{1F5FD} Core Democratic Values (CDV)'],['map','\u{1F5FA}\u{FE0F} Map it out'],['info','\u{1F4CA} What kind of evidence?'],['facts','\u{1F4DD} 5 facts I learned'],['words','\u{1F4A1} Vocabulary'],['soap','\u{1F9FC} SOAPSTONE'],['epl','\u{1F3A4} Ethos, Pathos, Logos'],['persp','\u{1F465} Another perspective'],['connect','\u{1F517} Finding connections'],['side','\u{1F44D} Agree or disagree?'],['qs','\u{2753} Quiz and discussion questions'],['headline','\u{1F4F0} Make a headline'],['takeaway','\u{2B50} Takeaway and rating'],['trivia','\u{23F1}\u{FE0F} Trivia and puns'],['week','\u{1F4C5} Week in review'],['sketch','\u{1F3A8} Illustrate it'],['figlang','\u{1F308} Figurative language'],['quote','\u{1F4AC} Best quote'],['swbst','\u{1F9ED} Summary: Somebody Wanted But So Then'],['plot','\u{26F0}\u{FE0F} Plot mountain'],['structure','\u{1F3D7}\u{FE0F} Text structure'],['predict','\u{1F52E} Prediction'],['tconn','\u{1F517} Text connections'],['lookfor','\u{1F516} Choosing passages: what to look for'],['dw','\u{1F3AD} Outside the story or inside it? (Doylist and Watsonian)']];
-let TOPIC_SET=false, ADV=new Set(), SKETCH='', STORY={u:'',t:'',q:'',qs:false};
+let TOPIC_SET=false, ADV=new Set(), SKETCH='', STORY={u:'',t:'',q:'',qs:false,th:'',tk:''};
 const URL_RE=/^https:\/\/[^\s"<>]{3,480}$/;
 /* Question menu for teachers (news and reading sets): pick one, write your own, or let students write their own. */
 const QOPTS={
@@ -2433,7 +2461,7 @@ function renderReview(d){
   if(h.get('set')==='myquiz'&&h.get('quiz')){ const q=await unpackQuiz(h.get('quiz')); if(q){ q.packed=h.get('quiz'); SETS.push(q); } }
   SAMPLE_OK=h.get('sample')!=='0';
   $('#level').onchange=levelChanged;
-  if(h.get('art')){ const a=await unpackRaw(h.get('art')); if(a&&typeof a==='object'){ STORY.u=URL_RE.test(String(a.u||''))?String(a.u):''; STORY.t=String(a.t||'').slice(0,6000); STORY.q=String(a.q||'').slice(0,300); STORY.qs=a.qs===1;
+  if(h.get('art')){ const a=await unpackRaw(h.get('art')); if(a&&typeof a==='object'){ STORY.u=URL_RE.test(String(a.u||''))?String(a.u):''; STORY.t=String(a.t||'').slice(0,6000); STORY.q=String(a.q||'').slice(0,300); STORY.qs=a.qs===1; STORY.th=String(a.th||'').slice(0,40); STORY.tk=String(a.tk||'').slice(0,200);
     if(Array.isArray(a.l)&&a.l.length){ STORY.list=a.l.slice(0,5).map(x=>({title:String(x.title||'Problem').slice(0,60),std:String(x.std||'').slice(0,20),ctx:String(x.ctx||'').slice(0,120),t:String(x.t||'').slice(0,2000),q:String(x.q||'').slice(0,300),d:(x.d&&typeof x.d==='object')?x.d:null})); powUse(0); } } }
   (h.get('adv')||'').split(',').forEach(k=>{ if(ADV_PARTS.some(x=>x[0]===k)) ADV.add(k); });
   (h.get('mix')||'').split(',').forEach(k=>{ if(MIX_PARTS.some(x=>x[0]===k)) MIX.add(k); });

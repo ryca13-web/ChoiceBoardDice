@@ -157,14 +157,17 @@ header.top p{margin:2px 0 0;opacity:.9}
       </div>
     </details>
     <div class="grouplabel" id="makerLabel" hidden>Four options (Which one doesn't belong)</div>
-    <form class="maker" id="maker" hidden>
-      <label>Subject<select id="mk-subj"><option value="math">Math</option><option value="ela">ELA</option><option value="sel">SEL and study skills</option><option value="pics">Anything else</option></select></label>
-      <label>Option A<input id="mk-0" maxlength="60"></label>
-      <label>Option B<input id="mk-1" maxlength="60"></label>
-      <label>Option C<input id="mk-2" maxlength="60"></label>
-      <label>Option D<input id="mk-3" maxlength="60"></label>
-      <button class="go" type="submit">Use these four</button>
-    </form>
+    <details class="qmaker" id="maker" hidden><summary>&#9999;&#65039; Make your own Which One Doesn't Belong <span class="small">(teachers: your own words, numbers and/or pictures; then try it and copy a student link)</span></summary>
+      <form id="mkForm" class="qmgrid">
+        <div class="row"><label style="flex:1">Title <span class="small">(optional)</span><input id="mk-title" maxlength="60" placeholder="Example: Fractions that are equal"></label>
+        <label id="mkSubjRow">Subject<select id="mk-subj"><option value="math">Math</option><option value="ela">ELA</option><option value="sel">SEL and study skills</option><option value="ss">Social Studies</option><option value="sci">Science</option><option value="pics">Anything else</option></select></label></div>
+        <label>Question <span class="small">(optional; blank = "Which one does not belong?")</span><input id="mk-q" maxlength="160" placeholder="Which one does not belong?"></label>
+        <div class="mkslots"><div class="mkslot"><b>Option A</b><label>Word or number<input id="mk-0" maxlength="60"></label><label>Picture link <span class="small">(https://..., optional)</span><input id="mk-u0" maxlength="600" placeholder="https://..."></label><div class="row"><label class="btn small mkup">Upload a picture<input type="file" accept="image/*" id="mk-f0" hidden></label><button type="button" class="btn small" id="mk-x0" hidden>Remove picture</button></div><div class="mkprev" id="mk-p0"></div></div><div class="mkslot"><b>Option B</b><label>Word or number<input id="mk-1" maxlength="60"></label><label>Picture link <span class="small">(https://..., optional)</span><input id="mk-u1" maxlength="600" placeholder="https://..."></label><div class="row"><label class="btn small mkup">Upload a picture<input type="file" accept="image/*" id="mk-f1" hidden></label><button type="button" class="btn small" id="mk-x1" hidden>Remove picture</button></div><div class="mkprev" id="mk-p1"></div></div><div class="mkslot"><b>Option C</b><label>Word or number<input id="mk-2" maxlength="60"></label><label>Picture link <span class="small">(https://..., optional)</span><input id="mk-u2" maxlength="600" placeholder="https://..."></label><div class="row"><label class="btn small mkup">Upload a picture<input type="file" accept="image/*" id="mk-f2" hidden></label><button type="button" class="btn small" id="mk-x2" hidden>Remove picture</button></div><div class="mkprev" id="mk-p2"></div></div><div class="mkslot"><b>Option D</b><label>Word or number<input id="mk-3" maxlength="60"></label><label>Picture link <span class="small">(https://..., optional)</span><input id="mk-u3" maxlength="600" placeholder="https://..."></label><div class="row"><label class="btn small mkup">Upload a picture<input type="file" accept="image/*" id="mk-f3" hidden></label><button type="button" class="btn small" id="mk-x3" hidden>Remove picture</button></div><div class="mkprev" id="mk-p3"></div></div></div>
+        <p class="small">Each option can be a word, a picture, or both. Uploaded pictures are shrunk and ride inside the student link (the link gets long); a picture link keeps it short. Use pictures you are allowed to share.</p>
+        <div class="row"><button class="btn primary" type="submit">Try it</button><span class="small">Then open <b>For teachers</b> and copy the student link.</span></div>
+        <div id="mk-msg" class="msg bad small" hidden></div>
+      </form>
+    </details>
     <ol class="steps" id="steps" aria-label="Your progress"></ol>
   </div>
 </section>
@@ -198,7 +201,8 @@ main.wrap{padding-top:16px;padding-bottom:32px;display:grid;gap:20px}
 .qA.focus,.qB.focus,.qC.focus,.qD.focus{box-shadow:inset 0 0 0 4px #2b1a45}
 .tiles{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(var(--tw)*2);height:var(--cth);background:#fff;border:2px solid var(--line);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;z-index:2}
 .tile{position:relative;border:1px solid var(--line);background:#fff;padding:0;overflow:hidden;display:grid;place-items:center;min-width:0;min-height:0}
-.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}.tile .cap{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(255,255,255,.92);border-radius:8px;padding:2px 6px;font-weight:700;text-align:center;font-size:clamp(.8rem,3cqw,1.2rem)}
+.mkslots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.mkslot{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px}.mkprev img{max-width:100%;max-height:110px;border-radius:8px;display:block}.mkup{cursor:pointer}
 .tile .tt{font-family:var(--display);font-weight:700;text-align:center;padding:6px;line-height:1.15;word-break:break-word}
 .tile .tt.big{font-size:clamp(1.4rem,8cqw,3.2rem)}
 .tile .tt.mid{font-size:clamp(1rem,4.6cqw,1.9rem)}
@@ -582,7 +586,9 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 <p><strong>Cross-curricular connections chart:</strong> in <strong>What is CER?</strong> (top of the page) and in the essay section. One color-coded chart lines up the same steps under CER, TBEAR, RACES, Schaffer, PEEL, Step Up (stoplight), Hamburger, Math POW (CUBES) and Science CER, with what to write and sentence starters for each step, math and science examples side by side, and a writing checklist for any subject. Rhetorical appeals work for both writing (every essay type has <strong>Appeals I used</strong>) and analysis (the Ethos, Pathos, Logos Go deeper part).</p>
 <p><strong>Rhetorical appeals (logos, pathos, ethos):</strong> a chart in our own words of how writers persuade with logic, emotion and trust, and the tools that build each one. It is in <strong>What is CER?</strong>, in the argumentative and persuasive essay (with <strong>Appeals I used</strong> buttons), and in the <strong>Ethos, Pathos, Logos</strong> Go deeper part, which Analyze a text and Reading log now have too (15 parts each).</p>
 <p><strong>Peer feedback:</strong> in <strong>For teachers</strong>, tick <strong>Add peer feedback to this student link</strong>. Students get a <strong>Peer feedback</strong> section. If the partner is with them (or on screen share), the partner taps Yes or Not yet for Claim, Evidence and Reasoning, and writes one Glow and one Grow with starter buttons. If the partner is somewhere else, the student presses <strong>Copy a link for my partner</strong> (the link has the work but no name). The partner opens it, gives feedback, presses <strong>Copy my feedback</strong> and sends it back; the student pastes it in. Peer feedback goes to your Sheet with the work.</p>
-<p><strong>ELA: Reading response (mix and match):</strong> a third reading set that combines Analyze a text and Reading log (CARP). Tick which parts students see (source, traits, setting, conflict, theme, purpose, feelings, CARP reference, CARP entries, Books are..., log checklist). Your ticks go in the student link.</p>
+<p><strong>ELA: Reading response (mix and match):</strong> a third reading set that combines Analyze a text and Reading log (CARP). Tap which parts students see (source, traits, setting, conflict, theme, purpose, feelings, CARP reference, CARP entries, Books are..., log checklist). Your ticks go in the student link.</p>
+<p><strong>Make your own Which One Doesn&#39;t Belong (any subject):</strong> open <strong>Make your own Which One Doesn&#39;t Belong</strong> under the set buttons. Give each of the 4 options a word or number, a picture, or both. For a picture, paste a picture link (https://...) or press <strong>Upload a picture</strong> (it is shrunk and rides inside the student link, so the link gets longer). Add a title and your own question if you like, press <strong>Try it</strong>, then copy the student link in <strong>For teachers</strong>. Use pictures you are allowed to share.</p>
+<p><strong>Reading assignment name:</strong> in Analyze a text, Reading log and Mix and match, type the assignment in <strong>Reading assignment</strong> (for example, Inside Out and Back Again, chapters 3-6) before you copy the link. Students see it filled in and cannot change it. In Mix and match, tap the icon buttons in <strong>Choose the parts</strong> (or <strong>All parts</strong>).</p>
 <p><strong>Go deeper in Analyze a text and Reading log:</strong> both have the same 15 parts, including Choosing passages (what to look for), Outside the story or inside it (Doylist and Watsonian), and the full plot mountain (exposition, inciting incident, rising action, climax, falling action, resolution, dénouement, twist).</p>
 <p><strong>Stronger and weaker examples:</strong> in the reading sets, open <strong>See stronger and weaker examples</strong>. Each row shows a stronger and a weaker Claim, Evidence, Reasoning, Evaluation, quote or response, and why. It also lists higher-level and basic-level responses and what a strong log has. <strong>Sample sentence starters</strong> (by grade level) are in their own fold.</p><h3>Your own reading and questions</h3>
 <ol>
@@ -744,7 +750,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-35",
+  version: "wodb-cer-36",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -1005,7 +1011,7 @@ function syncDom(){ $$('[data-bind]').forEach(el=>{el.value=getv(el.dataset.bind
 
 /* ---------- Rendering ---------- */
 function setLabelFor(i,idx){ return CUR.cards? (CUR.cards[idx].label||CUR.cards[idx].text):(CUR.names[idx]); }
-function qText(){ if(CUR.kind==='news')return STORY.qs?(S.news.myq.trim()||'Write your own question in the "My question" box.'):(STORY.q||O().q); if(CUR.kind==='free')return S.prompt.trim()||'Type your question or problem below.'; return CUR.kind==='scene'?CUR.question:(CUR.kind==='mood'?'How do you feel about '+(S.topic.trim()||'this topic')+'?':Q_DEFAULT); }
+function qText(){ if(CUR.kind==='news')return STORY.qs?(S.news.myq.trim()||'Write your own question in the "My question" box.'):(STORY.q||O().q); if(CUR.kind==='free')return S.prompt.trim()||'Type your question or problem below.'; return CUR.kind==='scene'?CUR.question:(CUR.kind==='mood'?'How do you feel about '+(S.topic.trim()||'this topic')+'?':(CUR.q||Q_DEFAULT)); }
 const MOODBG='url("data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ff"/><stop offset="1" stop-color="#eaf5ff"/></linearGradient></defs><rect width="100" height="130" fill="url(#s)"/><ellipse cx="30" cy="22" rx="16" ry="8" fill="#fff"/><ellipse cx="42" cy="26" rx="12" ry="7" fill="#fff"/><path d="M0 95 Q30 70 60 88 T100 82 V130 H0Z" fill="#c4e86a"/><path d="M0 108 Q35 90 70 105 T100 100 V130 H0Z" fill="#8bb000"/></svg>')+'")';
 function renderTabs(){
   const tabs=$('#tabs'); tabs.innerHTML='';
@@ -1014,7 +1020,7 @@ function renderTabs(){
     b.setAttribute('aria-selected',String(k===TAB)); b.onclick=()=>{ const prev=TAB; TAB=k; renderTabs(); renderChips(); if(k==='mine'||CUR.subj===k)return; const first=k==='any'?SETS.find(s=>s.id==='free'):SETS.find(s=>s.subj===k); if(!first)return; if(CUR&&dirty()){ confirmDlg('Start a new set? What you wrote on this set will be cleared.',()=>loadSet(first),false); $('#dlgNo').onclick=()=>{ $('#dlg').close(); TAB=prev; renderTabs(); renderChips(); }; } else loadSet(first); };
     tabs.appendChild(b);
   });
-  const mk=TAB!=='mine'||LOCK; $('#maker').hidden=mk; $('#qmaker').hidden=mk; $('#makerLabel').hidden=mk;
+  const mk=TAB!=='mine'||LOCK; $('#maker').hidden=LOCK||['any','sort'].includes(TAB); $('#maker').open=TAB==='mine'; $('#mkSubjRow').hidden=TAB!=='mine'; $('#qmaker').hidden=mk; $('#makerLabel').hidden=mk;
 }
 function renderChips(){
   const box=$('#chips'); box.innerHTML='';
@@ -1037,7 +1043,7 @@ function loadSet(s){ delete s._order; CUR=s; S=freshState(false); S.support=$('#
 
 function tileHTML(c,i){
   let inner;
-  if(c.img) inner='<img alt="'+esc(c.label)+'" src="'+imgSrc(c.img)+'">';
+  if(c.img) inner='<img alt="'+esc(c.label)+'" src="'+esc(imgSrc(c.img))+'">'+(c.cap?'<span class="cap">'+esc(c.cap)+'</span>':'');
   else if(c.svg) inner='<div class="tt">'+c.svg+'</div>';
   else inner='<div class="tt '+(c.cls||'sm')+'">'+esc(c.text)+'</div>';
   const lab=c.label||c.text||'';
@@ -1307,13 +1313,27 @@ function say(t){
 }
 $('#fillFinal').onclick=()=>{ const j=paraSegs().map(x=>x[1]).map(x=>x.trim()).filter(Boolean).join(' '); const go=()=>{ S.final=j; $('#final').value=j; S.sent=false; update(); }; if(S.final.trim()) confirmDlg('Replace the paragraph you wrote with your Claim, Evidence and Reasoning joined together?',go,false,'Yes, replace it'); else go(); };
 $('#readPara').onclick=()=>{ const t=$('#para').classList.contains('empty')?'':$('#para').textContent; if(t)say(t); };
-$('#maker').onsubmit=e=>{
-  e.preventDefault();
-  const vals=[0,1,2,3].map(i=>$('#mk-'+i).value.trim());
-  if(vals.some(v=>!v)){ confirmDlg('Type all four options first.',null,true); return; }
-  const subj=$('#mk-subj').value;
-  const set={id:'custom',subj:'mine',mkSubj:subj,title:'My own set',cards:vals.map(v=>T(v,v.length<=5?'big':(v.length<=12?'mid':'sm')))};
-  loadSet(set);
+/* Make your own WODB: words and/or pictures (link or upload), in any subject. Packed into the student link (&wodb=). */
+const MKIMG=['','','',''];
+const IMG_OK=u=>/^https:\/\/[^\s"<>]{3,590}$/.test(u)||/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]{20,120000}$/.test(u);
+function mkShow(n){ const u=MKIMG[n]||$('#mk-u'+n).value.trim(); $('#mk-p'+n).innerHTML=IMG_OK(u)?'<img alt="" src="'+esc(u)+'">':''; $('#mk-x'+n).hidden=!MKIMG[n]; }
+[0,1,2,3].forEach(n=>{
+  $('#mk-u'+n).oninput=()=>mkShow(n);
+  $('#mk-x'+n).onclick=()=>{ MKIMG[n]=''; $('#mk-f'+n).value=''; mkShow(n); };
+  $('#mk-f'+n).onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{ const k=Math.min(1,320/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); MKIMG[n]=c.toDataURL('image/jpeg',.7); mkShow(n); }; im.src=r.result; }; r.readAsDataURL(f); };
+});
+function mkCard(x,i){ const t=String(x||'').trim(); return i&&IMG_OK(i)?{img:i,label:t||'Picture',cap:t}:T(t,t.length<=5?'big':(t.length<=12?'mid':'sm')); }
+function mkSet(d){ if(!d||!Array.isArray(d.c)||d.c.length!==4) return null; const c=d.c.map(o=>({x:String(o&&o.x||'').slice(0,60),i:String(o&&o.i||'')})).map(o=>({x:o.x,i:IMG_OK(o.i)?o.i:''}));
+  if(c.some(o=>!o.x.trim()&&!o.i)) return null; const subj=['math','ela','sel','ss','sci','pics'].includes(d.s)?d.s:'pics';
+  return {id:'mywodb',subj:d.tab&&SUBJ[d.tab]&&d.tab!=='mine'?d.tab:'mine',mkSubj:subj,group:'My own',title:String(d.t||'').slice(0,60)||'My own set',q:String(d.q||'').slice(0,160),cards:c.map(o=>mkCard(o.x,o.i)),mine:{t:d.t,q:d.q,s:subj,tab:d.tab,c}}; }
+$('#mkForm').onsubmit=e=>{
+  e.preventDefault(); const m=$('#mk-msg');
+  const c=[0,1,2,3].map(n=>({x:$('#mk-'+n).value.trim(),i:MKIMG[n]||$('#mk-u'+n).value.trim()}));
+  const bad=c.findIndex(o=>o.i&&!IMG_OK(o.i)); if(bad>=0){ m.hidden=false; m.textContent='The picture link for Option '+LET[bad]+' must start with https://'; return; }
+  if(c.some(o=>!o.x&&!o.i)){ m.hidden=false; m.textContent='Give every option a word, a picture, or both.'; return; }
+  m.hidden=true; const tab=TAB==='mine'?'mine':TAB, subj=TAB==='mine'?$('#mk-subj').value:(['math','ela','sel','ss','sci'].includes(TAB)?TAB:'pics');
+  const set=mkSet({t:$('#mk-title').value.trim(),q:$('#mk-q').value.trim(),s:subj,tab,c}); if(!set) return;
+  const old=SETS.findIndex(x=>x.id==='mywodb'); if(old>=0) SETS.splice(old,1); SETS.push(set); loadSet(set);
 };
 function confirmDlg(html,onYes,infoOnly,yes){
   const d=$('#dlg'); $('#dlgBody').innerHTML='<h2>'+(infoOnly?'Almost there':'Before you go on')+'</h2><p>'+html+'</p>';
@@ -1484,11 +1504,11 @@ $('#fbCode').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#fbGo').clic
 $('#again').onclick=()=>{ if(CUR.kind==='news') return newsNext(); S=freshState(true); S.support=$('#support').value; renderStage(); renderCER(); syncDom(); update(); const mm=$('#sendMsg'); mm.hidden=false; mm.className='msg info'; mm.textContent='Try a different answer. Your notes about the options are still here.'; window.scrollTo({top:0,behavior:'smooth'}); };
 $('#nextset').onclick=()=>{ const pool=SETS.filter(s=>s.subj===CUR.subj&&s!==CUR); loadSet((pool.length?pool:SETS)[Math.floor(Math.random()*(pool.length||SETS.length))]); };
 function linkFor(noSample){
-  const base=location.href.split('#')[0]; let h='#set='+CUR.id+'&lock=1&support='+S.support; if(CUR.id==='myquiz'&&CUR.packed)h+='&quiz='+CUR.packed; if(SEND_URL)h+='&send='+encodeURIComponent(SEND_URL); if(CUR.kind==='free'&&S.prompt.trim())h+='&q='+encodeURIComponent(S.prompt.trim().slice(0,1500)); if(CUR.kind==='mood'&&S.topic.trim())h+='&topic='+encodeURIComponent(S.topic.trim().slice(0,80)); if(CUR.kind==='news'&&CUR.artPacked)h+='&art='+CUR.artPacked; if(CUR.kind==='news'&&ADV.size)h+='&adv='+[...ADV].join(','); if(CUR.org==='mix'&&MIX.size)h+='&mix='+[...MIX].join(','); if(CUR.kind==='news'&&S.news.headline.trim())h+='&topic='+encodeURIComponent(S.news.headline.trim().slice(0,120)); if(noSample)h+='&sample=0'; h+='&level='+LEVEL; if($('#tNoBank').checked)h+='&bank=0'; if($('#tPeer').checked)h+='&peer=1'; if($('#tEssay').value)h+='&essay='+$('#tEssay').value; return base+h;
+  const base=location.href.split('#')[0]; let h='#set='+CUR.id+'&lock=1&support='+S.support; if(CUR.id==='myquiz'&&CUR.packed)h+='&quiz='+CUR.packed; if(CUR.id==='mywodb'&&CUR.packed)h+='&wodb='+CUR.packed; if(SEND_URL)h+='&send='+encodeURIComponent(SEND_URL); if(CUR.kind==='free'&&S.prompt.trim())h+='&q='+encodeURIComponent(S.prompt.trim().slice(0,1500)); if(CUR.kind==='mood'&&S.topic.trim())h+='&topic='+encodeURIComponent(S.topic.trim().slice(0,80)); if(CUR.kind==='news'&&CUR.artPacked)h+='&art='+CUR.artPacked; if(CUR.kind==='news'&&ADV.size)h+='&adv='+[...ADV].join(','); if(CUR.org==='mix'&&MIX.size)h+='&mix='+[...MIX].join(','); if(CUR.kind==='news'&&S.news.headline.trim())h+='&topic='+encodeURIComponent(S.news.headline.trim().slice(0,120)); if(noSample)h+='&sample=0'; h+='&level='+LEVEL; if($('#tNoBank').checked)h+='&bank=0'; if($('#tPeer').checked)h+='&peer=1'; if($('#tEssay').value)h+='&essay='+$('#tEssay').value; return base+h;
 }
 async function copyLink(noSample){
   const m=$('#linkMsg'); m.hidden=false;
-  if(CUR.id==='custom'){ m.textContent='Four-option sets you type cannot be locked. Use Reading + questions, or choose a built-in set.'; return; }
+  if(CUR.id==='mywodb'&&!CUR.packed) CUR.packed=await packQuiz(CUR.mine);
   if(CUR.id==='myquiz'&&!CUR.packed) CUR.packed=await packQuiz(CUR.mine);
   if(CUR.kind==='news') CUR.artPacked=(STORY.u||STORY.t||STORY.q||STORY.qs)?await packQuiz(STORY.list?{u:STORY.u,q:STORY.q,l:STORY.list}:{u:STORY.u,t:STORY.t,q:STORY.q,qs:STORY.qs?1:0}):'';
   if(!SEND_URL){ m.className='msg bad small'; m.textContent='Heads up: sending is not turned on, so students will need to Download, Copy or Print. Paste your Sheet link in step 1 first if you want work to come to your Sheet.'; } else m.className='msg info small';
@@ -1723,7 +1743,7 @@ const ORG={
   steps:N=>[['Watch',!!(N.src.length||N.dsrc.trim())],['Who, what, where, when '+tags('e'),!!(N.who.length||N.what.length||N.where.length||N.cont.length||N.when.length)],['Why and impact '+tags('rt'),!!(N.why.length||N.feel.length)]]},
  text:{g:()=>TEXTG,noun:'text',Noun:'Text',head:'\u{1F4DA} Reading closely: writing our analysis of a text',
   intro:'Read more than one text? Do one at a time: send it, then press <b>Start the next text</b>.',
-  titleLabel:'Title of the text (and author)',titlePh:'Example: "The Stone" by Lloyd Alexander',share:'Share the text and question',
+  titleLabel:'\u{1F4D6} Reading assignment (title, author, chapters or pages)',titlePh:'Example: Inside Out and Back Again, chapters 3-6',share:'Share the text and question',
   lbl:{src:'Read',traits:'Traits',setting:'Setting',time:'Time',conflict:'Conflict',theme:'Theme',purpose:'Purpose',pov:'Point of view',feel:'Feeling'},
   q:'What is the theme of this text, and how do you know?',
   frames:{frames:{tell:'In "______," ______ (answer the question in one sentence).',find:'The text says, "______" (page ___).',show:'This shows ______ because ______.',test:'In conclusion, ______ (say your Claim in new words) because ______.'},starters:{tell:'In this text,...',find:'The text says, "..."',show:'This shows...',test:'In conclusion,...'},none:{tell:'',find:'',show:'',test:''}},
@@ -1771,7 +1791,7 @@ const CARP_START={c:['I think the author is trying to say...','The language make
 const BOOKS_ARE=[['\u{1FA9E}','Mirror','like my life'],['\u{1FA9F}','Window','a view into another life'],['\u{1F6AA}','Sliding glass door','I stepped into its world'],['\u{1FAA8}','Stepping stone','helps me grow'],['\u{1F3C3}','Escape hatch','a break from real life'],['\u{1F6CB}\u{FE0F}','Warm blanket','comforting']];
 ORG.carp={g:()=>CARPG,noun:'reading log',Noun:'Log',head:'\u{1F41F} Reading interactions: CARP reading log',
   intro:'Good readers don\'t just read a lot, they THINK about what they read. Copy parts that are interesting, confusing, funny, strange or important, and practice CARP each time.',
-  titleLabel:'Title and author of the book, story or article',titlePh:'Example: Hatchet by Gary Paulsen',share:'Share the text and question',lbl:{csrc:'Read'},
+  titleLabel:'\u{1F4D6} Reading assignment (title, author, chapters or pages)',titlePh:'Example: Inside Out and Back Again, chapters 3-6',share:'Share the text and question',lbl:{csrc:'Read'},
   q:'What do you think the author\'s purpose or message was in writing this text? Why?',
   frames:{frames:{tell:'I think the author\'s message in ______ is ______.',find:'The text says, "______" (page ___).',show:'This shows the message because ______. It made me think ______.',test:'In conclusion, ______ (say your Claim in new words) because ______.'},starters:{tell:'I think the author\'s message is...',find:'The text says, "..." (page ...)',show:'This shows... It made me think...',test:'In conclusion,...'},none:{tell:'',find:'',show:'',test:''}},
   gq:{tell:'What was the author\'s purpose or message? Why would this author bother to write it? Answer in one sentence.',find:'Give your best quote (or two) from your log, in quotation marks, with the page number.',show:'Explain how your quote shows the message. Use your CARP thinking: what you noticed, felt or predicted.',test:'Concluding sentence: say your Claim in new words. How does what we read relate to our essential question?'},
@@ -1824,8 +1844,11 @@ ORG.mix=Object.assign({},ORG.text,{head:'\u{1F9E9} Reading response: mix and mat
     if(mixOn('conflict')||mixOn('theme')||mixOn('purpose')) out.push(['Problem, theme and purpose '+tags('er'),!!(N.conflict.length||N.theme.length||N.purpose.length)]);
     if(mixOn('carpent')) out.push(['CARP entries ('+k+' of 4) '+tags('er'),k>0]);
     return out; }});
+const MIX_ICON={src:'\u{1F4DA}',traits:'\u{1F981}',setting:'\u{1F3F0}',conflict:'\u{1F93C}',theme:'\u{1F4A1}',purpose:'\u{1F3AF}',feel:'\u{1F60A}',carpref:'\u{1F41F}',carpent:'\u{1F4AC}',books:'\u{1FA9E}',logcheck:'\u{2705}'};
 function mixPickHTML(){ if(LOCK||CUR.org!=='mix') return '';
-  return '<section class="card mixpick"><h3>\u{1F9E9} Choose the parts (teachers)</h3><p class="small">Tick the parts students should see. None ticked = all parts. Your picks go in the student link.</p><div class="chkrow">'+MIX_PARTS.map(x=>'<label><input type="checkbox" data-mix="'+x[0]+'"'+(MIX.has(x[0])?' checked':'')+'> '+esc(x[1])+'</label>').join('')+'</div></section>'; }
+  const all=MIX.size===0||MIX.size===MIX_PARTS.length, b=(k,ic,lab,on)=>'<button type="button" class="nbtn chk" data-mix="'+k+'" aria-pressed="'+on+'"><span class="em" aria-hidden="true">'+ic+'</span><span class="nl">'+esc(lab)+'</span></button>';
+  return '<section class="card mixpick"><h3>\u{1F9E9} Choose the parts (teachers)</h3><p class="small">Tap the parts students should see. Nothing picked = all parts. Your picks go in the student link.</p><div class="ngrid chkgrid" style="--c:6">'+
+   MIX_PARTS.map(x=>b(x[0],MIX_ICON[x[0]],x[1],MIX.has(x[0]))).join('')+b('*','\u{1F308}','All parts',all&&MIX.size>0)+'</div></section>'; }
 const O=()=>ORG[CUR&&ORG[CUR.org]?CUR.org:'news'];
 /* ---------- Math Problem of the Week (CUBES) + rules-based problem maker (no AI) ---------- */
 const POW_SAMPLE={title:'Snack Tables',std:'7.EE.3',ctx:'Equal groups, multi-step, extra information',t:'Ms. Lee sets up snack tables for a class party.\nEach table holds 4 snack bags. Ms. Lee sets up 5 tables.\nLater, Ms. Lee finds 3 extra snack bags in a box.\nThe class also has 18 students.\nHow many snack bags are on the tables?\nHow many snack bags are there in all?\nExplain two ways to find the answer.',q:'How many snack bags are there in all? Explain two ways to find the answer.',d:{k:'grid',r:5,c:4,e:'\u{1F6CD}\u{FE0F}',lab:'Each row is one table'}};
@@ -2051,7 +2074,7 @@ addEventListener('resize',()=>{ if(!$('#newsView').hidden) fitNews(); });
 const CDV=[['\u{2764}\u{FE0F}','Life','safety, health'],['\u{1F5FD}','Liberty','free speech, beliefs'],['\u{1F308}','Pursuit of Happiness','goals, chances'],['\u{1F91D}','Common Good','helping everyone'],['\u{2696}\u{FE0F}','Justice','fair under the law'],['\u{1F7F0}','Equality','same rights for all'],
  ['\u{1F30E}','Diversity','differences are a strength'],['\u{1F50E}','Truth','honest government'],['\u{1F5F3}\u{FE0F}','Popular Sovereignty','power from the people'],['\u{1F4DC}','Rule of Law','no one is above it'],['\u{1F1FA}\u{1F1F8}','Patriotism','love of country'],['\u{270F}\u{FE0F}','Other','explain below']];
 const ADV_PARTS=[['cdv','\u{1F5FD} Core Democratic Values (CDV)'],['map','\u{1F5FA}\u{FE0F} Map it out'],['info','\u{1F4CA} What kind of evidence?'],['facts','\u{1F4DD} 5 facts I learned'],['words','\u{1F4A1} Vocabulary'],['soap','\u{1F9FC} SOAPSTONE'],['epl','\u{1F3A4} Ethos, Pathos, Logos'],['persp','\u{1F465} Another perspective'],['connect','\u{1F517} Finding connections'],['side','\u{1F44D} Agree or disagree?'],['qs','\u{2753} Quiz and discussion questions'],['headline','\u{1F4F0} Make a headline'],['takeaway','\u{2B50} Takeaway and rating'],['trivia','\u{23F1}\u{FE0F} Trivia and puns'],['week','\u{1F4C5} Week in review'],['sketch','\u{1F3A8} Illustrate it'],['figlang','\u{1F308} Figurative language'],['quote','\u{1F4AC} Best quote'],['swbst','\u{1F9ED} Summary: Somebody Wanted But So Then'],['plot','\u{26F0}\u{FE0F} Plot mountain'],['structure','\u{1F3D7}\u{FE0F} Text structure'],['predict','\u{1F52E} Prediction'],['tconn','\u{1F517} Text connections'],['lookfor','\u{1F516} Choosing passages: what to look for'],['dw','\u{1F3AD} Outside the story or inside it? (Doylist and Watsonian)']];
-let ADV=new Set(), SKETCH='', STORY={u:'',t:'',q:'',qs:false};
+let TOPIC_SET=false, ADV=new Set(), SKETCH='', STORY={u:'',t:'',q:'',qs:false};
 const URL_RE=/^https:\/\/[^\s"<>]{3,480}$/;
 /* Question menu for teachers (news and reading sets): pick one, write your own, or let students write their own. */
 const QOPTS={
@@ -2164,13 +2187,13 @@ function renderNews(){
   const o=O(), nSub=k=>o.g().filter(x=>x.inside===k).map(x=>'<div class="nsub">'+esc(x.h)+'</div>'+nGrid(x)).join('');
   v.innerHTML='<div class="nhead"><h2>'+o.head+' <span id="storyNo" style="background:#ffd21f;color:#2b1a45;border-radius:999px;padding:0 10px;font-size:1rem">'+o.Noun+' '+S.story+'</span></h2><div class="small">Today is '+esc(new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}))+'. Tap every picture that fits (you can pick more than one). Then write your Claim, Evidence, Reasoning and Evaluation below. '+o.intro+'</div></div>'+
    qPickHTML()+storyHTML()+
-   '<section class="card"'+(CUR.org==='pow'?' hidden':'')+'><label class="ndetail" for="nHead">'+o.titleLabel+'</label><input id="nHead" data-bind="news.headline" maxlength="120" placeholder="'+esc(o.titlePh)+'"></section>'+
+   '<section class="card"'+(CUR.org==='pow'?' hidden':'')+'><label class="ndetail" for="nHead">'+o.titleLabel+(LOCK?'':' <span class="small">(teachers: type it before you copy the link, and it goes to students)</span>')+'</label><input id="nHead" data-bind="news.headline" maxlength="120" placeholder="'+esc(o.titlePh)+'"'+(LOCK&&TOPIC_SET&&S.news.headline?' readonly':'')+'></section>'+
    mixPickHTML()+(CUR.org==='lab'?labHTML():CUR.org==='pow'?powMakerHTML()+powHTML():'')+o.g().filter(g=>!g.inside).map(g=>'<section class="card"><h3>'+esc(g.h)+(g.tag?' '+tags(g.tag):'')+'<button class="say" data-say="nh-'+g.k+'" type="button">Read</button><span id="nh-'+g.k+'" hidden>'+esc(g.h)+'</span></h3>'+nGrid(g)+nSub(g.k)+(g.k==='csrc'&&CUR.org==='carp'?'</section>'+carpHTML()+'<section hidden>':'')+(g.nod?'':'<label class="ndetail">Add any details, thoughts, questions or opinions <span class="ctag e">Evidence</span><textarea rows="2" maxlength="400" data-bind="news.d'+g.k+'"></textarea></label>')+'</section>').join('')+
    (CUR.org==='mix'?carpHTML():'')+(CUR.org==='text'||CUR.org==='carp'||CUR.org==='mix'?startersHTML()+exHTML():'')+advHTML()+
    '<section class="card"><div class="row">'+(o.startBtn?'<button class="btn primary" type="button" id="newsStart">'+o.startBtn+'</button>':'')+'<button class="btn primary" type="button" id="newsEv">'+(o.evBtn||'Use my details as Evidence')+'</button><button class="btn" type="button" id="newsNext">Start the next '+o.noun+'</button></div><p class="small">Then go down to Tell, Find, Show and Test: '+o.hint+'</p><div id="newsMsg" class="msg info small" hidden></div></section>';
   $$('#newsView .nbtn').forEach(b=>b.onclick=()=>{ const g=b.dataset.g, val=b.dataset.v, a=S.news[g]; const on=a.includes(val); S.news[g]=on?a.filter(x=>x!==val):[...a,val]; b.setAttribute('aria-pressed',String(!on)); S.sent=false; update(); });
   $$('#newsView .say').forEach(b=>b.onclick=()=>say($('#'+b.dataset.say).textContent));
-  $('#newsNext').onclick=newsNext; if(CUR.org==='lab'||CUR.org==='pow') bindLab(); if(CUR.org==='pow'){ bindPow(); if(POWSET.length) powShowSet(); } if(CUR.org==='carp'||CUR.org==='mix') bindCarp(); $$('#newsView [data-mix]').forEach(c=>c.onchange=()=>{ c.checked?MIX.add(c.dataset.mix):MIX.delete(c.dataset.mix); const y=window.scrollY; renderNews(); syncDom(); update(); window.scrollTo(0,y); });
+  $('#newsNext').onclick=newsNext; if(CUR.org==='lab'||CUR.org==='pow') bindLab(); if(CUR.org==='pow'){ bindPow(); if(POWSET.length) powShowSet(); } if(CUR.org==='carp'||CUR.org==='mix') bindCarp(); $$('#newsView [data-mix]').forEach(c=>c.onclick=()=>{ const k=c.dataset.mix; if(k==='*'){ if(MIX.size===MIX_PARTS.length) MIX.clear(); else MIX_PARTS.forEach(x=>MIX.add(x[0])); } else MIX.has(k)?MIX.delete(k):MIX.add(k); const y=window.scrollY; renderNews(); syncDom(); update(); window.scrollTo(0,y); });
   bindQPick(); const su=$('#stUrl'), stt=$('#stText');
   if(su){ su.oninput=()=>{ const v=su.value.trim(); STORY.u=URL_RE.test(v)?v:''; CUR.artPacked=''; const m=$('#stMsg'); m.hidden=!v||!!STORY.u; m.className='msg bad small'; m.textContent='The link must start with https://'; }; stt.oninput=()=>{ STORY.t=stt.value.slice(0,6000); CUR.artPacked=''; if(CUR.org==='lab'||CUR.org==='pow'){ if(CUR.org==='pow'){ STORY.list=null; STORY.d=null; STORY.title=''; } S.news.lab.mk={}; const sc=$('#scen'); if(sc){ const y=window.scrollY; renderNews(); syncDom(); window.scrollTo(0,y); const t=$('#stText'); t.focus(); t.setSelectionRange(t.value.length,t.value.length); } } }; const sq=$('#stQ'); if(sq) sq.oninput=e=>{ STORY.q=e.target.value.slice(0,300); CUR.artPacked=''; $('#askq').innerHTML=cerMark(qText()); }; }
   $$('#newsView [data-a]').forEach(b=>b.onclick=()=>{ const g=b.dataset.a, v=b.dataset.v, A=S.news.adv, single=g==='side'||g==='stars';
@@ -2371,6 +2394,7 @@ function renderReview(d){
   PEER_ON=h.get('peer')==='1'; if(PEER_ON) $('#tPeer').checked=true;
   if(ESSAY_TYPES[h.get('essay')]){ ESSAY_TYPE=h.get('essay'); $('#tEssay').value=ESSAY_TYPE; }
   $('#tEssay').onchange=()=>{ ESSAY_TYPE=$('#tEssay').value; renderEssay(); syncDom(); update(); };
+  if(h.get('set')==='mywodb'&&h.get('wodb')){ const w=mkSet(await unpackRaw(h.get('wodb'))); if(w){ w.packed=h.get('wodb'); SETS.push(w); } }
   if(h.get('set')==='myquiz'&&h.get('quiz')){ const q=await unpackQuiz(h.get('quiz')); if(q){ q.packed=h.get('quiz'); SETS.push(q); } }
   SAMPLE_OK=h.get('sample')!=='0';
   $('#level').onchange=levelChanged;
@@ -2384,7 +2408,7 @@ function renderReview(d){
   const sup=h.get('support'); if(['frames','starters','none'].includes(sup)) $('#support').value=sup;
   let start=SETS.find(s=>s.id===h.get('set'))||SETS[0];
   if(h.get('lock')==='1' && h.get('set') && start.id===h.get('set')){ LOCK=true; $('#picker').querySelector('.tabs').hidden=true; $('#chips').hidden=true; $('#maker').hidden=true; }
-  TAB=start.subj; CUR=start; S=freshState(false); S.support=$('#support').value; if(start.kind==='mood'&&h.get('topic')) S.topic=h.get('topic').slice(0,80); if(start.kind==='news'&&h.get('topic')) S.news.headline=h.get('topic').slice(0,120); if(start.kind==='free'&&h.get('q')){ S.prompt=h.get('q').slice(0,1500); S.promptLocked=true; } render();
+  TAB=start.subj; CUR=start; S=freshState(false); S.support=$('#support').value; if(start.kind==='mood'&&h.get('topic')) S.topic=h.get('topic').slice(0,80); if(start.kind==='news'&&h.get('topic')){ S.news.headline=h.get('topic').slice(0,120); TOPIC_SET=true; } if(start.kind==='free'&&h.get('q')){ S.prompt=h.get('q').slice(0,1500); S.promptLocked=true; } render();
   if(LOCK&&LEVELS[lv]) $('#lvlRow').hidden=true;
   if(LOCK){ $('#teacherBox').hidden=true; $('#tabs').hidden=true; $('#chips').hidden=true; $('#maker').hidden=true; }
 })();

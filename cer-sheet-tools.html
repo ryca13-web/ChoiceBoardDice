@@ -125,7 +125,7 @@ function workBlocks(x,extra){const B=[];[['Claim','Tell (Claim)'],['Evidence','F
 $('#mk').onclick=async()=>{const st=$('#st').value;if(!st)return;$('#gmsg').textContent='Making the Doc...';
  try{const work=table(await api('rows',{sheet:WORK_TAB,limit:2000})),byRow={};work.forEach(w=>byRow[w._row]=w);
   const mine=GR.filter(r=>sv(r.Student)===st).sort((a,b)=>(a._t_Date||0)-(b._t_Date||0));
-  const B=[{k:'h1',text:'Work samples and goal progress: '+st},{k:'p',text:'Made '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' from CER Practice. Scores are the teacher\'s own.'},{k:'h2',text:'Goal progress'}];
+  const B=[{k:'p',text:''},{k:'h1',text:'Work samples and goal progress: '+st},{k:'p',text:'Made '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' from CER Practice. Scores are the teacher\'s own.'},{k:'h2',text:'Goal progress'}];
   [...new Set(mine.map(r=>sv(r.Goal)))].forEach(g=>{const L=mine.filter(r=>sv(r.Goal)===g&&pctOf(r)!==null);B.push({k:'h3',text:g});if(!L.length){B.push({k:'p',text:'No scores yet.'});return;}
    const avg=Math.round(L.reduce((t,r)=>t+pctOf(r),0)/L.length),last=L.slice(-3),la=Math.round(last.reduce((t,r)=>t+pctOf(r),0)/last.length);
    B.push({k:'p',text:L.length+' scores. Average '+avg+'%. Last '+last.length+': '+la+'%.'},{k:'table',rows:[['Date','Score','Percent','Set']].concat(L.map(r=>[sv(r.Date).replace(/ \d+:\d+ [AP]M$/,''),r.Score+' / '+r['Out of'],pctOf(r)+'%',sv(r['Set / question']).slice(0,80)]))});});
@@ -139,7 +139,7 @@ $('#mk').onclick=async()=>{const st=$('#st').value;if(!st)return;$('#gmsg').text
 $('#odGo').onclick=async()=>{const m=$('#odMsg');m.textContent='Looking...';
  try{const rows=table(await api('rows',{sheet:WORK_TAB,limit:2000})).filter(x=>!sv(x['Google Doc']).trim()&&($('#odTest').checked||!sv(x.Student).startsWith('TEST')));let made=0;const todo=rows.slice(0,40);
   for(const x of todo){m.textContent='Making Doc '+(made+1)+' of '+todo.length+'...';
-   const B=[{k:'h1',text:sv(x['Set / question']).slice(0,200)||'CER Practice'},{k:'p',text:[x.Student,x['Class or period'],x.Subject,x.Received].map(sv).filter(Boolean).join(' · ')}];
+   const B=[{k:'p',text:''},{k:'h1',text:sv(x['Set / question']).slice(0,200)||'CER Practice'},{k:'p',text:[x.Student,x['Class or period'],x.Subject,x.Received].map(sv).filter(Boolean).join(' · ')}];
    const notes=[['I notice',''],['In common',''],['Corner A','Corner A: '],['Corner B','Corner B: '],['Corner C','Corner C: '],['Corner D','Corner D: '],['Final choice','My choice: ']].map(k=>sv(x[k[0]]).trim()?k[1]+sv(x[k[0]]):'').filter(Boolean).join('\n');
    if(notes)B.push({k:'box',kind:'Notes',label:'My notes and picks',text:notes});B.push(...workBlocks(x));if(sv(x['Scratch work']).trim())B.push({k:'box',kind:'Notes',label:'Scratch work and go deeper',text:sv(x['Scratch work'])});if(sv(x['Parts done']).trim())B.push({k:'p',text:'Parts done: '+sv(x['Parts done']),color:'#2e7d32'});
    const d=await api('doc',{name:['CER',sv(x.Student)||'Student',sv(x['Set / question']).slice(0,80)].join(' - '),folder:'CER Practice - Student Docs',blocks:B});await api('set',{sheet:WORK_TAB,row:x._row,values:{'Google Doc':d.url}});made++;}
@@ -147,7 +147,7 @@ $('#odGo').onclick=async()=>{const m=$('#odMsg');m.textContent='Looking...';
 
 $('#chkDocs').onclick=async()=>{const m=$('#chkMsg');m.textContent='Checking...';
  try{const i=await api('info');const t=await api('rows',{sheet:WORK_TAB,limit:1});const dh=(t.headers||[]).map((h,j)=>[h,j]).filter(x=>/doc/i.test(x[0]));
-  const d=await api('doc',{name:'CER Practice - setup check',folder:'CER Practice - Student Docs',blocks:[{k:'h1',text:'CER Practice setup check'},{k:'p',text:'If you can open this, Google Docs work. You can delete this Doc.'}]});
+  const d=await api('doc',{name:'CER Practice - setup check',folder:'CER Practice - Student Docs',blocks:[{k:'p',text:''},{k:'h1',text:'CER Practice setup check'},{k:'p',text:'If you can open this, Google Docs work. You can delete this Doc.'}]});
   m.innerHTML='Docs work. <a href="'+esc(d.url)+'" target="_blank">Open the test Doc</a>. Script version '+esc(String(i.version))+'. Doc columns: '+esc(dh.map(x=>'"'+x[0]+'" (col '+(x[1]+1)+')').join(', ')||'none');}
  catch(e){m.textContent='Not working: '+(e&&e.message||e);}};
 api('info').then(i=>{$('#info').textContent='Script version '+i.version+' · '+i.name;}).catch(()=>{});

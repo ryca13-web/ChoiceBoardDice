@@ -750,7 +750,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-36",
+  version: "wodb-cer-37",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -2073,6 +2073,41 @@ addEventListener('resize',()=>{ if(!$('#newsView').hidden) fitNews(); });
 /* ---------- Go deeper (advanced): parts the teacher picks for the student link ---------- */
 const CDV=[['\u{2764}\u{FE0F}','Life','safety, health'],['\u{1F5FD}','Liberty','free speech, beliefs'],['\u{1F308}','Pursuit of Happiness','goals, chances'],['\u{1F91D}','Common Good','helping everyone'],['\u{2696}\u{FE0F}','Justice','fair under the law'],['\u{1F7F0}','Equality','same rights for all'],
  ['\u{1F30E}','Diversity','differences are a strength'],['\u{1F50E}','Truth','honest government'],['\u{1F5F3}\u{FE0F}','Popular Sovereignty','power from the people'],['\u{1F4DC}','Rule of Law','no one is above it'],['\u{1F1FA}\u{1F1F8}','Patriotism','love of country'],['\u{270F}\u{FE0F}','Other','explain below']];
+/* ---------- Figurative language: 23 kinds + Other, with a guide in our own words (made-up examples) ---------- */
+const FIG=[
+ ['\u{1F7F0}','Simile','compares with like or as','Her voice was as soft as a blanket.'],
+ ['\u{1F504}','Metaphor','says one thing IS another','The classroom was a zoo.'],
+ ['\u{1F5E3}\u{FE0F}','Personification','things act like people','The wind whispered through the trees.'],
+ ['\u{1F4A5}','Hyperbole','huge exaggeration','I have a million things to do.'],
+ ['\u{1F514}','Onomatopoeia','sound words','The bacon sizzled. Buzz! Crash!'],
+ ['\u{1F524}','Alliteration','same first sounds','Seven silly snakes slid south.'],
+ ['\u{1F33C}','Imagery','senses: see, hear, smell, taste, touch','The warm, buttery smell of popcorn filled the room.'],
+ ['\u{1F937}','Idiom','a saying that does not mean its words','It is raining cats and dogs.'],
+ ['\u{1F3B5}','Assonance','same vowel sounds','The light of the fire is a sight.'],
+ ['\u{1F643}','Irony','the opposite of what you expect','The fire station burned down.'],
+ ['\u{1F54A}\u{FE0F}','Symbolism','a thing stands for a big idea','A dove stands for peace.'],
+ ['\u{2753}','Rhetorical question','asked to make you think, not to answer','Who would not want a day off?'],
+ ['\u{1F338}','Euphemism','a softer way to say something','He passed away (instead of died).'],
+ ['\u{2744}\u{FE0F}','Oxymoron','two opposite words together','jumbo shrimp, deafening silence'],
+ ['\u{267E}\u{FE0F}','Paradox','seems impossible but holds a truth','The more you learn, the less you know.'],
+ ['\u{1F602}','Pun','a joke with a word\'s two meanings','I used to be a baker, but I could not make enough dough.'],
+ ['\u{1F9E9}','Synecdoche','a part stands for the whole','All hands on deck (hands = sailors).'],
+ ['\u{1F451}','Metonymy','a related thing stands for it','The crown made a new law (crown = the king).'],
+ ['\u{1F4E2}','Apostrophe','talking to someone absent, or a thing','Oh, moon, why do you follow me?'],
+ ['\u{1F501}','Anaphora','the same words start each line or sentence','Every day I try. Every day I grow. Every day I learn.'],
+ ['\u{1F90F}','Litotes','understatement by saying "not" the opposite','That test was not easy (it was hard).'],
+ ['\u{1F4DC}','Allegory','a whole story with a hidden meaning','A story about animals on a farm that is really about a government.'],
+ ['\u{1F9F5}','Extended metaphor','one comparison kept going','Life is a road: some hills, some turns, some long, flat miles.'],
+ ['\u{270F}\u{FE0F}','Other','explain below','']
+];
+function figHTML(btns,tags,ta){
+  const easy=LEVEL==='k2'||LEVEL==='35', L=easy?[...FIG.slice(0,11),FIG[FIG.length-1]]:FIG;
+  return '<p class="small">Which kinds of figurative language did you find? (pick any)</p>'+btns('fig',L.map(x=>[x[0],x[1],x[2]]),easy?6:8)+
+   '<details class="figguide"><summary><b>\u{1F308} Figurative language guide</b> <span class="small">(what each one is, with an example)</span></summary>'+
+   '<p class="small"><b>Figurative language</b> means words that say more than their exact meaning, to help the reader see, feel or think. <b>How to spot it:</b> ask "Is this really true, word for word?" If not, it may be figurative. Look for like or as, things acting like people, sound words, repeated sounds, and big exaggerations. Then ask: what does the author really mean, and why say it this way?</p>'+
+   '<div class="reftable"><table><thead><tr><th>Kind</th><th>What it is</th><th>Example</th></tr></thead><tbody>'+L.filter(x=>x[3]).map(x=>'<tr><td>'+x[0]+' <b>'+esc(x[1])+'</b></td><td>'+esc(x[2])+'</td><td><i>'+esc(x[3])+'</i></td></tr>').join('')+'</tbody></table></div></details>'+
+   '<label class="ndetail">Write one example from the text and what it means '+tags('e')+ta('figEx')+'</label>';
+}
 const ADV_PARTS=[['cdv','\u{1F5FD} Core Democratic Values (CDV)'],['map','\u{1F5FA}\u{FE0F} Map it out'],['info','\u{1F4CA} What kind of evidence?'],['facts','\u{1F4DD} 5 facts I learned'],['words','\u{1F4A1} Vocabulary'],['soap','\u{1F9FC} SOAPSTONE'],['epl','\u{1F3A4} Ethos, Pathos, Logos'],['persp','\u{1F465} Another perspective'],['connect','\u{1F517} Finding connections'],['side','\u{1F44D} Agree or disagree?'],['qs','\u{2753} Quiz and discussion questions'],['headline','\u{1F4F0} Make a headline'],['takeaway','\u{2B50} Takeaway and rating'],['trivia','\u{23F1}\u{FE0F} Trivia and puns'],['week','\u{1F4C5} Week in review'],['sketch','\u{1F3A8} Illustrate it'],['figlang','\u{1F308} Figurative language'],['quote','\u{1F4AC} Best quote'],['swbst','\u{1F9ED} Summary: Somebody Wanted But So Then'],['plot','\u{26F0}\u{FE0F} Plot mountain'],['structure','\u{1F3D7}\u{FE0F} Text structure'],['predict','\u{1F52E} Prediction'],['tconn','\u{1F517} Text connections'],['lookfor','\u{1F516} Choosing passages: what to look for'],['dw','\u{1F3AD} Outside the story or inside it? (Doylist and Watsonian)']];
 let TOPIC_SET=false, ADV=new Set(), SKETCH='', STORY={u:'',t:'',q:'',qs:false};
 const URL_RE=/^https:\/\/[^\s"<>]{3,480}$/;
@@ -2119,7 +2154,7 @@ function advHTML(){
     soap:'<div class="advpairs soap">'+[['s','S: Speaker','Who is telling the story?'],['o','O: Occasion','What event or time is it about?'],['a','A: Audience','Who is it made for?'],['p','P: Purpose','Why was it made? (inform, persuade, entertain)'],['s2','S: Subject','What is it about?'],['t','Tone','What is the attitude? (serious, hopeful, worried...)']].map(x=>'<b>'+x[1]+'</b>'+inp('soap.'+x[0],x[2])).join('')+'</div>',
     epl:rhetHTML(false)+'<p class="small">How does it try to convince you? (pick any)</p>'+btns('epl',[['\u{1F393}','Ethos','trust: experts, leaders'],['\u{1F496}','Pathos','feelings: sad, happy, scary'],['\u{1F4CA}','Logos','logic: facts, numbers']])+'<label class="ndetail">Where did you see it? '+tags('e')+ta('eplWhere')+'</label>',
     persp:'<label class="ndetail">Relate something in the story to your life, or put yourself in someone else\'s place. What would you think or feel? '+tags('t')+ta('persp','',3)+'</label><label class="ndetail">Whose perspective was missing? Who did the story not talk to, or who was left out? '+tags('t')+ta('missing')+'</label>',
-    figlang:'<p class="small">Which kinds of figurative language did you find? (pick any)</p>'+btns('fig',[['\u{1F7F0}','Simile','like or as'],['\u{1F504}','Metaphor','says one thing IS another'],['\u{1F5E3}\u{FE0F}','Personification','things act like people'],['\u{1F4A5}','Hyperbole','huge exaggeration'],['\u{1F937}','Idiom','a saying'],['\u{1F514}','Onomatopoeia','sound words'],['\u{1F524}','Alliteration','same first sounds'],['\u{1F33C}','Imagery','senses: see, hear, smell']],4)+'<label class="ndetail">Write one example from the text and what it means '+tags('e')+ta('figEx')+'</label>',
+    figlang:figHTML(btns,tags,ta),
     quote:'<div class="advpairs"><b>The quote</b>'+inp('quote','Copy it exactly, in quotation marks')+'<b>Page or paragraph</b>'+inp('quotePage','Example: page 4, paragraph 2')+'</div><label class="ndetail">Why did you pick it? What does it show? '+tags('r')+ta('quoteWhy')+'</label>',
     swbst:'<div class="advpairs">'+[['s','Somebody','Who is the main character?'],['w','Wanted','What did they want?'],['b','But','What was the problem?'],['so','So','What did they do about it?'],['t','Then','How did it end?']].map(x=>'<b>'+x[1]+'</b>'+inp('sw.'+x[0],x[2])).join('')+'</div>',
     plot:'<div class="advpairs">'+[['e','Exposition','background info, characters, setting'],['i','Inciting incident','the first conflict'],['r','Rising action','major plot points'],['c','Climax','the turning point for the main character'],['f','Falling action','events that lead to the end'],['res','Resolution','the conflict is solved'],['d','D\u00E9nouement','tying up loose ends'],['tw','A shift or twist?','was there a surprise turn?']].map(x=>'<b>'+x[1]+'</b>'+inp('plot.'+x[0],x[2])).join('')+'</div>',

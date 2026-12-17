@@ -85,9 +85,11 @@ textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:8px 
 .sortby{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin:0 0 6px;font-size:.85rem;font-weight:700;color:#6b4c99}.sortby button{border:2px solid #d9cff5;border-radius:999px;background:#fff;padding:3px 12px;font:inherit;font-weight:600;cursor:pointer;color:#2b1a45}.sortby button.on{background:#4b1d7c;border-color:#4b1d7c;color:#fff}.subjfull{grid-column:1/-1;font-size:.85rem;font-weight:700;color:#4b1d7c;margin-bottom:-2px}
 body.locked .sortby,body.locked #cats,body.locked #tabs,body.locked #chips{display:none!important}
 .autobar{margin:-4px 0 10px;padding:6px 12px;border-radius:10px;font-size:.95rem;background:#eef8ff;border:2px solid #5ecbf8}
+.livefb{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:#f3eeff;border:3px solid #b9a6ff;white-space:pre-wrap}.livefb b{display:block;margin-bottom:2px}
+.livefbnote{position:fixed;right:16px;bottom:16px;z-index:50;border:3px solid #2b1a45;background:#b9a6ff;color:#2b1a45;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}.livefbnote[hidden]{display:none}
 .autobar.warn{background:#fff4d6;border-color:#e0a800;font-weight:700}
 input.needname{border-color:#ef4b43!important;box-shadow:0 0 0 3px #ffc9c4}
-@media print{.autobar,#draftRow{display:none!important}}
+@media print{.autobar,.livefb,.livefbnote,#draftRow{display:none!important}}
 </style>
 </head>
 <body>
@@ -166,6 +168,7 @@ header.top p{margin:2px 0 0;opacity:.9}
       <label>Class or period<input id="sclass" data-bind="klass" autocomplete="off" maxlength="30"></label>
     </div>
     <div id="autoBar" class="autobar" hidden></div>
+    <div id="liveFb" class="livefb" hidden></div>
     <div class="sortby" role="group" aria-label="Sort assignments"><span>Sort by</span><button type="button" data-sortby="subj">&#128218; Subject</button><button type="button" data-sortby="type">&#128450;&#65039; Type</button></div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="cats" id="cats" hidden></div>
@@ -261,6 +264,7 @@ If "Anyone" is not in the list, your school has turned it off. Skip to Part 4: s
 <p><strong>Goal progress and work samples:</strong> On the <strong>Give feedback</strong> screen in your Sheet, open <strong>Goal progress and work sample</strong>. Type or pick the goal, enter a score out of a number (or tap Use the 3 checks, Rubric out of 4 or Percent), and tick <strong>Save as a work sample</strong> to star it. It saves with your feedback into a <strong>Goal Progress</strong> tab. <strong>CER Practice &gt; Goal progress and work samples</strong> shows each student's scores over time (average and last 3), and <strong>Make work samples Doc</strong> makes a Google Doc of their goal scores and starred work (folder CER Practice - Work Samples).</p>
 <p><strong>One-time script (version 4):</strong> Paste the script one more time, choose New version and approve. Version 4 adds <strong>auto-save</strong> and <strong>Live view</strong> (below). It shows the teacher tools from the CER Practice page inside your Sheet without fetching web pages, so it works even where the school blocks scripts from connecting to outside services. Any problem with saving work or making Docs is written to a <strong>CER Log</strong> tab. After that you never update it again: new columns, new Doc layouts and new teacher tools come from the page by themselves. The tools can read and write only your spreadsheet and make Docs in your Drive.</p>
 <p><strong>Auto-save and Live view (version 4):</strong> On a student link, the page saves each student's work about every 30 seconds into a <strong>Live Drafts</strong> tab in your Sheet (one row per student per assignment, updated in place, no Google Doc). It starts once the student types a name; if they start writing without a name, the name box turns red and a reminder asks for it. Students see a <strong>draft code</strong> at the top. If they close the tab, they type it in <strong>Save and finish later &gt; Have a draft code?</strong> to get their work back. A reload also brings work back. To watch, open <strong>CER Practice &gt; Live view</strong> in your Sheet (also in More tools): one card per student with their Claim, Evidence and Reasoning, parts done, and when it last saved. It updates by itself about every 15 seconds. Pick a class or a time (last hour, today, all). Click a card to see everything. Green = turned in, faded = no change in 5 minutes. Nothing is stored on the laptop, and students still do not sign in.</p>
+<p><strong>See all their work and give feedback on any part:</strong> in <strong>Live view</strong>, press <strong>See all and give feedback</strong> on a student's card. <strong>Give feedback</strong> shows the same view for turned-in work. Every part shows (Claim, Evidence, Reasoning, Evaluation, Frayer boxes, notes, go-deeper parts and more). Press <strong>&#128172; Feedback</strong> on any part to comment on just that part, and write feedback on the whole thing below. While a student is still working, your feedback pops up on their screen within about a minute. When they turn in, it starts their Give feedback screen, so press Save feedback to keep it with the turned-in work. No new script is needed.</p>
 <p><strong>Printing with Ctrl+P:</strong> Ctrl+P (or the browser's Print) now prints the whole assignment formatted for paper: no buttons or menus, the pictures first, and no box split across two pages. In the print window, untick Headers and footers to drop the web address and date lines.</p>
 <p><strong>Docs for older work:</strong> If the Google Doc column is empty, the web app is still on an old version: Deploy &gt; Manage deployments &gt; pencil &gt; New version &gt; Deploy, then approve. For rows that came in before that, use <strong>CER Practice &gt; More tools &gt; Docs for older work</strong> (40 at a time).</p>
 <h3>Google Docs</h3>
@@ -925,7 +929,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-57",
+  version: "wodb-cer-58",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -1907,7 +1911,12 @@ async function keepGoingLink(){ const h=new URLSearchParams(location.hash.replac
   return location.href.split('#')[0]+'#'+h.toString().replace(/%2C/g,',')+(h.toString()?'&':'')+'resume='+z; }
 /* ---------- Auto-save (script version 4+): work goes to the teacher's "Live Drafts" tab about every 30 seconds.
    Also kept in this tab's address, so a reload brings it back. Nothing is stored in the browser. ---------- */
-let AUTO_OK=false, AUTO_LAST='', AUTO_HASH='', AUTO_AT=0, AUTO_BUSY=false;
+let AUTO_OK=false, AUTO_LAST='', AUTO_HASH='', AUTO_AT=0, AUTO_BUSY=false, LIVEFB_AT=0, LIVEFB_TXT='';
+/* Feedback the teacher gives in Live view, while the student is still writing (looked up by draft code, about once a minute). */
+async function liveFbCheck(){ if(!AUTO_OK||!SEND_URL||!S||!S.dk||Date.now()-LIVEFB_AT<55000) return; LIVEFB_AT=Date.now();
+  try{ const r=await jsonp(SEND_URL+'?code='+S.dk); const t=r&&r.ok?String(r.feedback||'').trim():''; if(!t||t===LIVEFB_TXT) return; LIVEFB_TXT=t;
+    const b=$('#liveFb'); b.hidden=false; b.innerHTML='<b>\u{1F4AC} Feedback from your teacher</b>'; b.appendChild(document.createTextNode(t));
+    let n=$('#liveFbNote'); if(!n){ n=document.createElement('button'); n.id='liveFbNote'; n.type='button'; n.className='livefbnote'; n.textContent='\u{1F4AC} Your teacher left feedback. Tap to read it.'; n.onclick=()=>{ n.hidden=true; b.scrollIntoView({behavior:'smooth',block:'center'}); }; document.body.appendChild(n); } n.hidden=b.getBoundingClientRect().top>=0&&b.getBoundingClientRect().bottom<=innerHeight; }catch(e){} }
 function jsonp(url){ return new Promise((ok,bad)=>{ const cb='cerj'+Math.random().toString(36).slice(2); const sc=document.createElement('script'); const t=setTimeout(()=>{ delete window[cb]; sc.remove(); bad(new Error('timeout')); },15000);
   window[cb]=r=>{ clearTimeout(t); delete window[cb]; sc.remove(); ok(r); }; sc.onerror=()=>{ clearTimeout(t); delete window[cb]; sc.remove(); bad(new Error('load')); }; sc.src=url+(url.includes('?')?'&':'?')+'callback='+cb; document.body.appendChild(sc); }); }
 function hasWork(){ return !!(S&&(S.tell.trim()||S.find.trim()||S.show.trim()||S.evaluate.trim()||String(S.notice||'').trim()||partsInfo().done.length>0)); }
@@ -1928,7 +1937,7 @@ async function autoTick(force,status){
     const st=z.length<48000?z:'';
     await fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({draft:1,dk:S.dk,cols:d.cols,st:st,status:status||'Working'})});
     AUTO_LAST=sig; AUTO_AT=Date.now();
-  }catch(e){} finally{ AUTO_BUSY=false; autoUI(); }
+  }catch(e){} finally{ AUTO_BUSY=false; autoUI(); liveFbCheck(); }
 }
 async function autoStart(){
   if(!LOCK) return; setInterval(()=>autoTick(false),30000);

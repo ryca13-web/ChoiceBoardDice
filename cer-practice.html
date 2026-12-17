@@ -925,7 +925,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-56",
+  version: "wodb-cer-57",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -937,6 +937,8 @@ const IMG = {"c21": "data:image/webp;base64,UklGRhQXAQBXRUJQVlA4IAgXAQAwCgSdASrA
 const imgSrc=k=>IMG[k]||k;
 // Only Google Apps Script web app links are accepted as a send address.
 const SEND_RE=/^https:\/\/script\.google\.com\/(a\/macros\/[\w.\-]+|macros)\/s\/[\w\-]+\/exec$/;
+function sendShort(u){ const m=u.match(/^https:\/\/script\.google\.com\/(?:a\/macros\/([\w.\-]+)|macros)\/s\/([\w\-]+)\/exec$/); return m?(m[1]?m[1]+'~':'')+m[2]:encodeURIComponent(u); }
+function sendLong(s){ if(!s)return ''; const i=s.indexOf('~'); return 'https://script.google.com/'+(i>0?'a/macros/'+s.slice(0,i):'macros')+'/s/'+s.slice(i+1)+'/exec'; }
 let SEND_URL=SEND_RE.test(CONFIG.submitUrl||'')?CONFIG.submitUrl:'';
 
 /* ---------- Content ---------- */
@@ -1778,7 +1780,7 @@ $('#fbCode').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#fbGo').clic
 $('#again').onclick=()=>{ if(CUR.kind==='news') return newsNext(); S=freshState(true); S.support=$('#support').value; renderStage(); renderCER(); syncDom(); update(); const mm=$('#sendMsg'); mm.hidden=false; mm.className='msg info'; mm.textContent='Try a different answer. Your notes about the options are still here.'; window.scrollTo({top:0,behavior:'smooth'}); };
 $('#nextset').onclick=()=>{ const pool=SETS.filter(s=>s.subj===CUR.subj&&s!==CUR); loadSet((pool.length?pool:SETS)[Math.floor(Math.random()*(pool.length||SETS.length))]); };
 function linkFor(noSample){
-  const base=location.href.split('#')[0]; let h='#set='+CUR.id+'&lock=1&support='+S.support; if(HEAD)h+='&hd='+encodeURIComponent(HEAD); if(CUR.id==='myquiz'&&CUR.packed)h+='&quiz='+CUR.packed; if(CUR.id==='mywodb'&&CUR.packed)h+='&wodb='+CUR.packed; if(SEND_URL)h+='&send='+encodeURIComponent(SEND_URL); if(CUR.kind==='free'&&S.prompt.trim())h+='&q='+encodeURIComponent(S.prompt.trim().slice(0,1500)); if(CUR.kind==='mood'&&S.topic.trim())h+='&topic='+encodeURIComponent(S.topic.trim().slice(0,80)); if(CUR.kind==='news'&&CUR.artPacked)h+='&art='+CUR.artPacked; if(CUR.kind==='news'&&ADV.size)h+='&adv='+[...ADV].join(','); if(CUR.org==='mix'&&MIX.size)h+='&mix='+[...MIX].join(','); if(CUR.kind==='news'&&S.news.headline.trim())h+='&topic='+encodeURIComponent(S.news.headline.trim().slice(0,120)); if(noSample)h+='&sample=0'; h+='&level='+LEVEL; if($('#tNoBank').checked)h+='&bank=0'; if($('#tPeer').checked)h+='&peer=1'; if($('#tEssay').value)h+='&essay='+$('#tEssay').value+(essayNB()===3?'&eb=3':''); return base+h;
+  const base=location.href.split('#')[0]; let h='#set='+CUR.id+'&lock=1&support='+S.support; if(HEAD)h+='&hd='+encodeURIComponent(HEAD); if(CUR.id==='myquiz'&&CUR.packed)h+='&quiz='+CUR.packed; if(CUR.id==='mywodb'&&CUR.packed)h+='&wodb='+CUR.packed; if(SEND_URL)h+='&s='+sendShort(SEND_URL); if(CUR.kind==='free'&&S.prompt.trim())h+='&q='+encodeURIComponent(S.prompt.trim().slice(0,1500)); if(CUR.kind==='mood'&&S.topic.trim())h+='&topic='+encodeURIComponent(S.topic.trim().slice(0,80)); if(CUR.kind==='news'&&CUR.artPacked)h+='&art='+CUR.artPacked; if(CUR.kind==='news'&&ADV.size)h+='&adv='+[...ADV].join(','); if(CUR.org==='mix'&&MIX.size)h+='&mix='+[...MIX].join(','); if(CUR.kind==='news'&&S.news.headline.trim())h+='&topic='+encodeURIComponent(S.news.headline.trim().slice(0,120)); if(noSample)h+='&sample=0'; if(LEVEL!=='68')h+='&level='+LEVEL; if($('#tNoBank').checked)h+='&bank=0'; if($('#tPeer').checked)h+='&peer=1'; if($('#tEssay').value)h+='&essay='+$('#tEssay').value+(essayNB()===3?'&eb=3':''); return base+h;
 }
 async function packAll(){
   if(CUR.id==='mywodb'&&!CUR.packed) CUR.packed=await packQuiz(CUR.mine);
@@ -3427,7 +3429,7 @@ function renderReview(d){
   (h.get('mix')||'').split(',').forEach(k=>{ if(MIX_PARTS.some(x=>x[0]===k)) MIX.add(k); });
   const lv=h.get('level'); if(LEVELS[lv]){ LEVEL=lv; $('#level').value=lv; }
   BANK_OFF=h.get('bank')==='0'; if(BANK_OFF){ $('#bankBox').hidden=true; $('#tNoBank').checked=true; }
-  const su=(h.get('send')||'').trim(); if(SEND_RE.test(su)){ SEND_URL=su; if(h.get('lock')!=='1'){ $('#tSend').value=su; tMsg('ok','Your Google Sheet is connected (from your saved teacher page link). Pick a set, then copy the student link.'); } }
+  const su=(h.get('send')||sendLong(h.get('s')||'')).trim(); if(SEND_RE.test(su)){ SEND_URL=su; if(h.get('lock')!=='1'){ $('#tSend').value=su; tMsg('ok','Your Google Sheet is connected (from your saved teacher page link). Pick a set, then copy the student link.'); } }
   const sup=h.get('support'); if(['frames','starters','none'].includes(sup)) $('#support').value=sup;
   let start=SETS.find(s=>s.id===h.get('set'))||SETS.find(s=>s.subj==='math');
   if(h.get('hd')){ HEAD=String(h.get('hd')).slice(0,80); applyHead(); }

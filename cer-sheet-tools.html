@@ -36,13 +36,25 @@ details summary{cursor:pointer;font-weight:bold}
 table{border-collapse:collapse;width:100%;margin-top:4px}td,th{border:1px solid #d8c8f0;padding:4px 6px;text-align:left;vertical-align:top}th{background:#f1e9fc}
 .bar{height:12px;background:#4caf3a;border-radius:6px}.sum{background:#f6f0ff;border-radius:10px;padding:6px 10px;margin-top:4px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}.tile{border:3px solid var(--ink);border-radius:14px;padding:12px;background:#fff;cursor:pointer;text-align:left;font:inherit}.tile b{display:block;font-size:16px;margin-bottom:4px}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:8px}
+.lv{border:3px solid var(--ink);border-radius:14px;padding:8px 10px;background:#fff;cursor:pointer;display:grid;gap:4px;align-content:start}
+.lv.done{border-color:var(--e);background:#f3fbef}.lv.old{opacity:.6}.lv h3{margin:0;font-size:15px}
+.lv .s{font-size:13px;border-left:6px solid;padding:1px 6px;white-space:pre-wrap;max-height:4.2em;overflow:hidden}.lv.open .s{max-height:none}
+.lv .sc{border-color:var(--c)}.lv .se{border-color:var(--e)}.lv .sr{border-color:var(--r)}.lv .st{border-color:var(--t)}
+.pill{display:inline-block;border-radius:999px;padding:0 8px;font-size:12px;font-weight:bold;background:#ffd21f}.pill.ok{background:var(--e);color:#fff}
 </style></head><body>
-<nav id="nav"><button data-v="home">&#127968; Tools</button><button data-v="feedback">&#9997;&#65039; Give feedback</button><button data-v="goals">&#127919; Goal progress and work samples</button><button data-v="olddocs">&#128196; Docs for older work</button></nav>
+<nav id="nav"><button data-v="home">&#127968; Tools</button><button data-v="live">&#128308; Live view</button><button data-v="feedback">&#9997;&#65039; Give feedback</button><button data-v="goals">&#127919; Goal progress and work samples</button><button data-v="olddocs">&#128196; Docs for older work</button></nav>
 <section class="view" id="v-home"><div class="pad"><h2>CER Practice teacher tools</h2><p>These tools load from the CER Practice page each time, so they are always the newest. They read and write only this spreadsheet.</p>
-<div class="tiles"><button class="tile" data-go="feedback"><b>&#9997;&#65039; Give feedback</b>Read each student's CER, check Claim, Evidence and Reasoning, write feedback, log goal progress and star work samples.</button>
+<div class="tiles"><button class="tile" data-go="live"><b>&#128308; Live view</b>See what each student is writing right now. Updates by itself about every 15 seconds.</button><button class="tile" data-go="feedback"><b>&#9997;&#65039; Give feedback</b>Read each student's CER, check Claim, Evidence and Reasoning, write feedback, log goal progress and star work samples.</button>
 <button class="tile" data-go="goals"><b>&#127919; Goal progress and work samples</b>See each student's goal scores over time and make a Google Doc of their work samples.</button>
 <button class="tile" data-go="olddocs"><b>&#128196; Docs for older work</b>Make color-coded Google Docs for work that came in before Docs were turned on.</button></div><div class="row" style="margin-top:14px"><button class="btn" id="chkDocs">&#129658; Check Google Docs</button><span id="chkMsg" class="msg"></span></div>
 <p class="meta" id="info"></p></div></section>
+<section class="view" id="v-live"><div class="pad"><div class="row"><h2>&#128308; Live view</h2>
+<select id="lvClass" aria-label="Class"><option value="">All classes</option></select>
+<select id="lvWhen" aria-label="Time"><option value="60">Last hour</option><option value="720" selected>Today</option><option value="0">All</option></select>
+<label><input type="checkbox" id="lvAuto" checked> Update by itself</label><button class="btn" id="lvNow">Update now</button><span id="lvMsg" class="meta"></span></div>
+<p class="meta">Student work saves here about every 30 seconds while they write (script version 4 or newer). Green = turned in. Faded = no change in 5 minutes. Click a card to see all of it.</p>
+<div id="lvOut" class="lvgrid"><div class="empty">Loading...</div></div></div></section>
 <section class="view" id="v-feedback"><div class="wrap"><div class="list"><div class="filters">
 <select id="fShow" aria-label="Show"><option value="todo">Needs feedback</option><option value="all">All work</option><option value="done">Feedback given</option></select>
 <select id="fClass" aria-label="Class"><option value="">All classes</option></select>
@@ -64,7 +76,29 @@ function table(res){const H=res.headers;return res.rows.map((r,i)=>{const o={_ro
 const sv=v=>String(v==null?'':v);
 
 /* ---------- views ---------- */
-function show(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));if(v==='feedback'&&!W)loadWork();if(v==='goals')loadGoals();}
+/* ---------- Live view ---------- */
+const DRAFT_TAB='Live Drafts'; let LV_T=null; const LV_OPEN=new Set();
+const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<60?s+' sec ago':s<3600?Math.round(s/60)+' min ago':new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});};
+async function loadLive(){ const o=$('#lvOut'), m=$('#lvMsg');
+  try{ const res=await api('rows',{sheet:DRAFT_TAB,limit:400}); const R=table(res);
+    if(!R.length){ o.innerHTML='<div class="empty">No live work yet. When students write on a student link, their work shows up here. (Your script must be version 4 or newer.)</div>'; m.textContent=''; return; }
+    const cl=$('#lvClass'), cur=cl.value, classes=[...new Set(R.map(x=>sv(x['Class or period']).trim()).filter(Boolean))].sort();
+    cl.innerHTML='<option value="">All classes</option>'+classes.map(c=>'<option'+(c===cur?' selected':'')+'>'+esc(c)+'</option>').join('');
+    const win=Number($('#lvWhen').value)*60000, now=Date.now();
+    const L=R.map(x=>Object.assign(x,{_t:x['_t_Last saved']||Date.parse(x['Last saved'])||0})).filter(x=>(!cur||sv(x['Class or period']).trim()===cur)&&(!win||now-x._t<=win)).sort((a,b)=>b._t-a._t);
+    const part=(cls,lab,v)=>sv(v).trim()?'<div class="s '+cls+'"><b>'+lab+':</b> '+esc(sv(v))+'</div>':'';
+    o.innerHTML=L.length?L.map(x=>{const done=/^Turned in/.test(sv(x.Status)), k=sv(x['Draft code']), op=LV_OPEN.has(k);
+      return '<div class="lv'+(done?' done':'')+(now-x._t>5*60000&&!done?' old':'')+(op?' open':'')+'" data-k="'+esc(k)+'"><h3>'+esc(sv(x.Student)||'(no name)')+' <span class="meta">'+esc(sv(x['Class or period']))+'</span></h3>'+
+      '<div class="meta">'+esc(sv(x['Set / question']).slice(0,120))+'</div><div><span class="pill'+(done?' ok':'')+'">'+esc(sv(x.Status)||'Working')+'</span> <span class="meta">saved '+ago(x._t)+'</span></div>'+
+      (sv(x['Parts done'])?'<div class="meta">'+esc(sv(x['Parts done']).split('. ')[0])+'</div>':'')+
+      part('sc','Claim',x['Tell (Claim)'])+part('se','Evidence',x['Find (Evidence)'])+part('sr','Reasoning',x['Show (Reasoning)'])+part('st','Evaluation',x['Test (Evaluation)'])+
+      (op?part('st','Paragraph',x['Full CER paragraph'])+part('se','Notes',x['I notice'])+part('se','Details',x['In common'])+part('st','Scratch work',x['Scratch work'])+(sv(x['Parts done'])?'<div class="meta">'+esc(sv(x['Parts done']))+'</div>':''):'')+'</div>';}).join(''):'<div class="empty">No work in this time and class.</div>';
+    $$('#lvOut .lv').forEach(d=>d.onclick=()=>{const k=d.dataset.k; if(LV_OPEN.has(k)) LV_OPEN.delete(k); else LV_OPEN.add(k); loadLive();});
+    m.textContent=L.length+' student'+(L.length===1?'':'s')+' · updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'});
+  }catch(e){ m.textContent='Could not update: '+(e&&e.message||e); } }
+function liveTimer(on){ clearInterval(LV_T); LV_T=null; if(on&&$('#lvAuto').checked) LV_T=setInterval(()=>{ if(!document.hidden) loadLive(); },15000); }
+$('#lvNow').onclick=loadLive; $('#lvClass').onchange=loadLive; $('#lvWhen').onchange=loadLive; $('#lvAuto').onchange=()=>liveTimer(true);
+function show(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));if(v==='feedback'&&!W)loadWork();if(v==='goals')loadGoals();if(v==='live'){loadLive();liveTimer(true);}else liveTimer(false);}
 $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));$$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 
 /* ---------- give feedback ---------- */
@@ -151,5 +185,5 @@ $('#chkDocs').onclick=async()=>{const m=$('#chkMsg');m.textContent='Checking...'
   m.innerHTML='Docs work. <a href="'+esc(d.url)+'" target="_blank">Open the test Doc</a>. Script version '+esc(String(i.version))+'. Doc columns: '+esc(dh.map(x=>'"'+x[0]+'" (col '+(x[1]+1)+')').join(', ')||'none');}
  catch(e){m.textContent='Not working: '+(e&&e.message||e);}};
 api('info').then(i=>{$('#info').textContent='Script version '+i.version+' · '+i.name;}).catch(()=>{});
-show(/^(home|feedback|goals|olddocs)$/.test(VIEW)?VIEW:'home');
+show(/^(home|live|feedback|goals|olddocs)$/.test(VIEW)?VIEW:'home');
 </script></body></html>

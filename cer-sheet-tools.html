@@ -41,6 +41,11 @@ table{border-collapse:collapse;width:100%;margin-top:4px}td,th{border:1px solid 
 .lv.done{border-color:var(--e);background:#f3fbef}.lv.old{opacity:.6}.lv h3{margin:0;font-size:15px}
 .lv .s{font-size:13px;border-left:6px solid;padding:1px 6px;white-space:pre-wrap;max-height:4.2em;overflow:hidden}.lv.open .s{max-height:none}
 .lv .sc{border-color:var(--c)}.lv .se{border-color:var(--e)}.lv .sr{border-color:var(--r)}.lv .st{border-color:var(--t)}
+.part b{display:flex;justify-content:space-between;align-items:center;gap:6px}.px b{background:#e9dcfa}.px div{background:#faf7ff}.part.wide{grid-column:1/-1}
+.pfb{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:0 8px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}.pfb.has{background:#ffd21f;font-weight:bold}
+textarea.pcom[hidden]{display:none}textarea.pcom{display:block;min-height:54px;border:0;border-top:2px dashed var(--ink);border-radius:0;background:#fffbe6}
+.lvgo{border:2px solid var(--ink);background:#4b1d7c;color:#fff;border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;font-weight:bold;cursor:pointer;justify-self:start}
+.draftnote{background:#fff4d6;border:2px solid #e0a400;border-radius:10px;padding:6px 10px}
 .pill{display:inline-block;border-radius:999px;padding:0 8px;font-size:12px;font-weight:bold;background:#ffd21f}.pill.ok{background:var(--e);color:#fff}
 </style></head><body>
 <nav id="nav"><button data-v="home">&#127968; Tools</button><button data-v="live">&#128308; Live view</button><button data-v="feedback">&#9997;&#65039; Give feedback</button><button data-v="goals">&#127919; Goal progress and work samples</button><button data-v="olddocs">&#128196; Docs for older work</button></nav>
@@ -53,7 +58,7 @@ table{border-collapse:collapse;width:100%;margin-top:4px}td,th{border:1px solid 
 <select id="lvClass" aria-label="Class"><option value="">All classes</option></select>
 <select id="lvWhen" aria-label="Time"><option value="60">Last hour</option><option value="720" selected>Today</option><option value="0">All</option></select>
 <label><input type="checkbox" id="lvAuto" checked> Update by itself</label><button class="btn" id="lvNow">Update now</button><span id="lvMsg" class="meta"></span></div>
-<p class="meta">Student work saves here about every 30 seconds while they write (script version 4 or newer). Green = turned in. Faded = no change in 5 minutes. Click a card to see all of it.</p>
+<p class="meta">Student work saves here about every 30 seconds while they write (script version 4 or newer). Green = turned in. Faded = no change in 5 minutes. Click a card to see more, or press <b>See all and give feedback</b> to read every part and comment on any of it. Students see your feedback on their screen within about a minute, and it stays with their work when they turn it in.</p>
 <div id="lvOut" class="lvgrid"><div class="empty">Loading...</div></div></div></section>
 <section class="view" id="v-feedback"><div class="wrap"><div class="list"><div class="filters">
 <select id="fShow" aria-label="Show"><option value="todo">Needs feedback</option><option value="all">All work</option><option value="done">Feedback given</option></select>
@@ -77,7 +82,7 @@ const sv=v=>String(v==null?'':v);
 
 /* ---------- views ---------- */
 /* ---------- Live view ---------- */
-const DRAFT_TAB='Live Drafts'; let LV_T=null; const LV_OPEN=new Set();
+const DRAFT_TAB='Live Drafts'; let LV_T=null, LV_ROWS=[]; const LV_OPEN=new Set();
 const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<60?s+' sec ago':s<3600?Math.round(s/60)+' min ago':new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});};
 async function loadLive(){ const o=$('#lvOut'), m=$('#lvMsg');
   try{ const res=await api('rows',{sheet:DRAFT_TAB,limit:400}); const R=table(res);
@@ -90,9 +95,10 @@ async function loadLive(){ const o=$('#lvOut'), m=$('#lvMsg');
     o.innerHTML=L.length?L.map(x=>{const done=/^Turned in/.test(sv(x.Status)), k=sv(x['Draft code']), op=LV_OPEN.has(k);
       return '<div class="lv'+(done?' done':'')+(now-x._t>5*60000&&!done?' old':'')+(op?' open':'')+'" data-k="'+esc(k)+'"><h3>'+esc(sv(x.Student)||'(no name)')+' <span class="meta">'+esc(sv(x['Class or period']))+'</span></h3>'+
       '<div class="meta">'+esc(sv(x['Set / question']).slice(0,120))+'</div><div><span class="pill'+(done?' ok':'')+'">'+esc(sv(x.Status)||'Working')+'</span> <span class="meta">saved '+ago(x._t)+'</span></div>'+
-      (sv(x['Parts done'])?'<div class="meta">'+esc(sv(x['Parts done']).split('. ')[0])+'</div>':'')+
+      (sv(x['Parts done'])?'<div class="meta">'+esc(sv(x['Parts done']).split('. ')[0])+'</div>':'')+'<button type="button" class="lvgo" data-go="'+esc(k)+'">&#128065;&#65039; See all and give feedback</button>'+(sv(x['Teacher feedback']).trim()?'<div class="meta">&#128172; You gave feedback '+esc(sv(x['Feedback saved']))+'</div>':'')+
       part('sc','Claim',x['Tell (Claim)'])+part('se','Evidence',x['Find (Evidence)'])+part('sr','Reasoning',x['Show (Reasoning)'])+part('st','Evaluation',x['Test (Evaluation)'])+
       (op?part('st','Paragraph',x['Full CER paragraph'])+part('se','Notes',x['I notice'])+part('se','Details',x['In common'])+part('st','Scratch work',x['Scratch work'])+(sv(x['Parts done'])?'<div class="meta">'+esc(sv(x['Parts done']))+'</div>':''):'')+'</div>';}).join(''):'<div class="empty">No work in this time and class.</div>';
+    LV_ROWS=L; $$('#lvOut .lvgo').forEach(b=>b.onclick=e=>{e.stopPropagation(); openDraft(b.dataset.go);});
     $$('#lvOut .lv').forEach(d=>d.onclick=()=>{const k=d.dataset.k; if(LV_OPEN.has(k)) LV_OPEN.delete(k); else LV_OPEN.add(k); loadLive();});
     m.textContent=L.length+' student'+(L.length===1?'':'s')+' · updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'});
   }catch(e){ m.textContent='Could not update: '+(e&&e.message||e); } }
@@ -102,46 +108,77 @@ function show(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
 $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));$$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 
 /* ---------- give feedback ---------- */
-let W=null,CUR=null,F={},G=[];
+let W=null,WALL=[],DR=[],CUR=null,F={},G=[],PF={},PL=[];
 const QUICK=[['c','Your Claim answers the question clearly.'],['c','Make your Claim one clear answer: "___ is the answer because ___."'],['e','Great Evidence! It is something you can see, read or count.'],['e','Add one more detail as Evidence, such as a quote, a number or something you can see.'],['r','Your Reasoning connects your Evidence to your Claim.'],['r','Connect your Evidence to your Claim with "because" or "this shows."'],['','Try another answer next time and prove it too.']];
-async function loadWork(){try{const [w,g]=await Promise.all([api('rows',{sheet:WORK_TAB,limit:600}),api('rows',{sheet:GOAL_TAB,limit:2000})]);W=table(w).reverse();G=table(g);fillClasses();list();pickFirst();}catch(e){$('#main').innerHTML='<div class="empty">Could not load: '+esc(e.message)+'</div>';}}
+async function loadWork(){try{const [w,g]=await Promise.all([api('rows',{sheet:WORK_TAB,limit:600}),api('rows',{sheet:GOAL_TAB,limit:2000})]);WALL=table(w);W=WALL.filter(x=>sv(x['Live feedback'])!=='Yes').reverse();G=table(g);try{DR=table(await api('rows',{sheet:DRAFT_TAB,limit:600}));}catch(e){DR=[];}fillClasses();list();pickFirst();}catch(e){$('#main').innerHTML='<div class="empty">Could not load: '+esc(e.message)+'</div>';}}
 function fillClasses(){const k=[...new Set(W.map(x=>sv(x['Class or period'])).filter(Boolean))].sort();$('#fClass').innerHTML='<option value="">All classes</option>'+k.map(x=>'<option>'+esc(x)+'</option>').join('');}
 function shown(){const s=$('#fShow').value,k=$('#fClass').value,f=$('#fFind').value.trim().toLowerCase();return W.filter(x=>{const saved=!!sv(x['Feedback saved']);return (s==='all'||(s==='todo'?!saved:saved))&&(!k||sv(x['Class or period'])===k)&&(!f||(sv(x.Student)+' '+sv(x['Set / question'])).toLowerCase().includes(f));});}
-function list(){const L=shown();$('#items').innerHTML=L.length?L.map(x=>'<button class="item'+(CUR&&CUR._row===x._row?' on':'')+'" data-r="'+x._row+'"><span class="dot'+(sv(x['Feedback saved'])?' ok':'')+'"></span><b>'+esc(sv(x.Student)||'(no name)')+'</b>'+(sv(x['Class or period'])?' ('+esc(x['Class or period'])+')':'')+'<small>'+esc(sv(x['Set / question']).slice(0,70))+'</small><small>'+esc(sv(x.Received))+'</small></button>').join(''):'<div class="empty">Nothing here.</div>';
+function list(){const L=shown();$('#items').innerHTML=L.length?L.map(x=>'<button class="item'+(CUR===x?' on':'')+'" data-r="'+x._row+'"><span class="dot'+(sv(x['Feedback saved'])?' ok':'')+'"></span><b>'+esc(sv(x.Student)||'(no name)')+'</b>'+(sv(x['Class or period'])?' ('+esc(x['Class or period'])+')':'')+'<small>'+esc(sv(x['Set / question']).slice(0,70))+'</small><small>'+esc(sv(x.Received))+'</small></button>').join(''):'<div class="empty">Nothing here.</div>';
  $$('.item').forEach(b=>b.onclick=()=>open1(W.find(x=>x._row===+b.dataset.r)));}
 function pickFirst(){const L=shown();if(L.length)open1(L[0]);else{CUR=null;$('#main').innerHTML='<div class="empty">No student work '+($('#fShow').value==='todo'?'needs feedback right now.':'here yet.')+'</div>';list();}}
 function part(cls,name,txt){return '<div class="part '+cls+'"><b>'+name+'</b><div>'+esc(sv(txt)||'(blank)')+'</div></div>';}
 function ck(k,label,cls){return '<div class="ck"><span style="background:var(--'+cls+'f)">'+label+'</span>'+['Yes','Not yet'].map(v=>'<button type="button" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(F[k]===v)+'">'+v+'</button>').join('')+'</div>';}
 function goalFor(x){return G.filter(g=>+g['Student Work row']===x._row).slice(-1)[0];}
 function goalsOf(name){return [...new Set(G.filter(g=>sv(g.Student)===name).map(g=>sv(g.Goal)))].filter(Boolean);}
-function open1(x){CUR=x;F={claim:sv(x['Claim is clear']),evidence:sv(x['Evidence fits']),reasoning:sv(x['Reasoning connects'])};const code=sv(x['Feedback code']),done=sv(x['Parts done']),gl=goalFor(x)||{},opts=goalsOf(sv(x.Student));
+/* Every part of a student's work, in order. Scratch work holds the other parts as "Label: text | Label: text". */
+const SKIP=['_row','Received','Student','Class or period','Subject','Set / question','Attempt','Feedback code','Teacher feedback','Claim is clear','Evidence fits','Reasoning connects','Feedback saved','Google Doc','Parts done','Draft code','Status','Last saved','Saved work','Live feedback','Part feedback'];
+function allParts(x){const P=[],seen={};const add=(label,text,cls,always)=>{text=sv(text);if(!always&&!text.trim())return;let l=label.trim()||'Part';if(seen[l]){seen[l]++;l+=' ('+seen[l]+')';}else seen[l]=1;P.push({label:l,text:text,cls:cls});};
+ add('Tell (Claim)',x['Tell (Claim)'],'pc',1);add('Find (Evidence)',x['Find (Evidence)'],'pe',1);add('Show (Reasoning)',x['Show (Reasoning)'],'pr',1);add('Test (Evaluation)',x['Test (Evaluation)'],'pt',1);
+ add('Final choice',x['Final choice'],'px');add('I notice',x['I notice'],'px');add('In common',x['In common'],'px');['A','B','C','D'].forEach(l=>add('Corner '+l,x['Corner '+l],'px'));
+ sv(x['Scratch work']).split(' | ').forEach(s=>{const i=s.indexOf(': ');if(i>0&&i<70)add(s.slice(0,i),s.slice(i+2),'px');else add('Scratch work',s,'px');});
+ Object.keys(x).filter(k=>!k.startsWith('_')&&!SKIP.includes(k)&&!/^(Tell|Find|Show|Test) \(|^(Final choice|I notice|In common|Scratch work|Full CER paragraph|Next time I will|Confidence \(1-4\)|Corner [A-D])$/.test(k)).forEach(k=>add(k,x[k],'px'));
+ add('Full CER paragraph',x['Full CER paragraph'],'pt');add('Next time I will',x['Next time I will'],'px');add('How sure (1-4)',x['Confidence (1-4)'],'px');return P;}
+const FB_SPLIT='\n\nOn each part:\n';
+const pfParse=t=>{const o={};sv(t).split('\n').forEach(l=>{const i=l.indexOf(': ');if(i>0)o[l.slice(0,i)]=l.slice(i+2);});return o;};
+const pfText=o=>Object.keys(o).filter(k=>sv(o[k]).trim()).map(k=>k+': '+sv(o[k]).replace(/\s*\n\s*/g,' ').trim()).join('\n');
+const fbFull=(gen,o)=>{const t=pfText(o);return gen.trim()+(t?(gen.trim()?FB_SPLIT:'On each part:\n')+t.split('\n').map(l=>'\u2022 '+l).join('\n'):'');};
+const fbGeneral=t=>{t=sv(t);const i=t.indexOf('On each part:\n');return i<0?t:t.slice(0,i).trim();};
+const draftFor=code=>code?DR.find(d=>sv(d.Status).toUpperCase().replace(/[^A-Z0-9]/g,'').includes(code)):null;
+async function openDraft(k){try{if(!W)await loadWork();else DR=table(await api('rows',{sheet:DRAFT_TAB,limit:600}));}catch(e){}
+ const d=DR.find(x=>sv(x['Draft code'])===k)||LV_ROWS.find(x=>sv(x['Draft code'])===k);if(!d)return;d._draft=1;show('feedback');open1(d);}
+function partsHtml(x){PL=allParts(x);return '<h3>All their work</h3><div class="grid">'+PL.map((p,i)=>{const c=sv(PF[p.label]).trim();return '<div class="part '+p.cls+(p.text.length>220||p.cls==='px'&&i>3&&p.text.length>90?' wide':'')+'"><b>'+esc(p.label)+'<button type="button" class="pfb'+(c?' has':'')+'" data-i="'+i+'" title="Feedback on this part">&#128172; '+(c?'Edit feedback':'Feedback')+'</button></b><div>'+esc(p.text.trim()?p.text:'(blank)')+'</div><textarea class="pcom" data-i="'+i+'" maxlength="600" placeholder="Feedback on '+esc(p.label)+'"'+(c?'':' hidden')+'>'+esc(sv(PF[p.label]))+'</textarea></div>';}).join('')+'</div>';}
+function open1(x){CUR=x;const dr=x._draft?x:null;let src=x,carried=false;const code=sv(x['Feedback code']);if(!dr&&!sv(x['Teacher feedback']).trim()&&!sv(x['Feedback saved'])){const d=draftFor(code);if(d&&(sv(d['Teacher feedback']).trim()||sv(d['Part feedback']).trim())){src=d;carried=true;}}
+ F={claim:sv(src['Claim is clear']),evidence:sv(src['Evidence fits']),reasoning:sv(src['Reasoning connects'])};PF=pfParse(src['Part feedback']);const done=sv(x['Parts done']),gl=goalFor(x)||{},opts=goalsOf(sv(x.Student));
  const known=['_row','Received','Student','Class or period','Subject','Set / question','Attempt','Final choice','Tell (Claim)','Find (Evidence)','Show (Reasoning)','Test (Evaluation)','Full CER paragraph','Scratch work','Next time I will','Confidence (1-4)','Feedback code','Teacher feedback','Claim is clear','Evidence fits','Reasoning connects','Feedback saved','Google Doc','Parts done'];
  const more=Object.keys(x).filter(k=>!k.startsWith('_')&&!known.includes(k)&&sv(x[k]).trim());
- $('#main').innerHTML='<h2>'+esc(sv(x.Student)||'(no name)')+(sv(x['Class or period'])?' ('+esc(x['Class or period'])+')':'')+'</h2><div class="meta">'+esc(sv(x.Subject))+' &middot; '+esc(sv(x.Received))+(+x.Attempt>1?' &middot; try '+esc(x.Attempt):'')+(code?' &middot; feedback code <span class="code">'+esc(code.slice(0,3)+'-'+code.slice(3))+'</span>':' &middot; no feedback code')+(sv(x['Google Doc']).startsWith('http')?' &middot; <a href="'+esc(x['Google Doc'])+'">Google Doc</a>':'')+'</div>'+
+ $('#main').innerHTML='<h2>'+esc(sv(x.Student)||'(no name)')+(sv(x['Class or period'])?' ('+esc(x['Class or period'])+')':'')+'</h2><div class="meta">'+esc(sv(x.Subject))+' &middot; '+esc(sv(x.Received))+(+x.Attempt>1?' &middot; try '+esc(x.Attempt):'')+(dr?' &middot; draft code <span class="code">'+esc(sv(x['Draft code']).slice(0,3)+'-'+sv(x['Draft code']).slice(3))+'</span>':code?' &middot; feedback code <span class="code">'+esc(code.slice(0,3)+'-'+code.slice(3))+'</span>':' &middot; no feedback code')+(sv(x['Google Doc']).startsWith('http')?' &middot; <a href="'+esc(x['Google Doc'])+'">Google Doc</a>':'')+'</div>'+
  '<div class="q"><b>Question / set:</b> '+esc(sv(x['Set / question']))+(sv(x['Final choice'])?'<br><b>Final choice:</b> '+esc(x['Final choice']):'')+'</div>'+
- (done?'<div class="pdone'+(/Not done yet/.test(done)?' miss':'')+'"><b>Parts done (completion):</b> '+esc(done)+'</div>':'')+'<div class="grid">'+part('pc','Tell (Claim)',x['Tell (Claim)'])+part('pe','Find (Evidence)',x['Find (Evidence)'])+part('pr','Show (Reasoning)',x['Show (Reasoning)'])+part('pt','Test (Evaluation)',x['Test (Evaluation)'])+'</div>'+
- '<details><summary>Full paragraph and more</summary><p>'+esc(sv(x['Full CER paragraph']))+'</p>'+(sv(x['Scratch work'])?'<p><b>Scratch work:</b> '+esc(x['Scratch work'])+'</p>':'')+more.map(k=>'<p><b>'+esc(k)+':</b> '+esc(x[k])+'</p>').join('')+(sv(x['Next time I will'])?'<p><b>Next time I will:</b> '+esc(x['Next time I will'])+'</p>':'')+(sv(x['Confidence (1-4)'])?'<p><b>How sure (1-4):</b> '+esc(x['Confidence (1-4)'])+'</p>':'')+'</details>'+
+ (done?'<div class="pdone'+(/Not done yet/.test(done)?' miss':'')+'"><b>Parts done (completion):</b> '+esc(done)+'</div>':'')+(dr?'<div class="draftnote"><b>Still working</b> (live, saved '+esc(sv(x['Last saved']))+'). Your feedback shows on the student\'s screen within about a minute, and stays with their work when they turn it in. <button type="button" class="btn" id="backLive">Back to Live view</button></div>':'')+(carried?'<div class="draftnote">This starts with the feedback you gave while they were working. Press <b>Save feedback</b> to keep it with this turned-in work.</div>':'')+partsHtml(x)+
  '<div class="checks">'+ck('claim','Claim is clear','c')+ck('evidence','Evidence fits','e')+ck('reasoning','Reasoning connects','r')+'</div>'+
- '<details class="goal"'+(gl.Goal||gl['Work sample']?' open':'')+'><summary>&#127919; Goal progress and work sample (optional)</summary><label>Goal <input class="t" id="gGoal" list="gList" maxlength="300" placeholder="Example: Writing: CER paragraph with a claim, 2 pieces of evidence and reasoning" style="width:100%"></label><datalist id="gList">'+opts.map(o=>'<option value="'+esc(o)+'">').join('')+'</datalist>'+
+ (dr?'':'<details class="goal"'+(gl.Goal||gl['Work sample']?' open':'')+'>')+(dr?'':'<summary>&#127919; Goal progress and work sample (optional)</summary><label>Goal <input class="t" id="gGoal" list="gList" maxlength="300" placeholder="Example: Writing: CER paragraph with a claim, 2 pieces of evidence and reasoning" style="width:100%"></label><datalist id="gList">'+opts.map(o=>'<option value="'+esc(o)+'">').join('')+'</datalist>'+
  '<div class="row">Score <input class="t num" id="gScore" type="number" min="0" step="any"> out of <input class="t num" id="gOut" type="number" min="1" step="any"><button type="button" class="chip gq" id="gCer">Use the 3 checks</button><button type="button" class="chip gq" id="gR4">Rubric out of 4</button><button type="button" class="chip gq" id="gPct">Percent (out of 100)</button></div>'+
- '<label class="row"><input type="checkbox" id="gStar"> &#11088; Save as a work sample</label><label>Note (for you, not the student) <input class="t" id="gNote" maxlength="500" style="width:100%"></label><small>Saved in the Goal Progress tab when you save feedback.</small></details>'+
- '<div><b>Feedback for the student</b> <small>(they see it when they type their code on the CER Practice page)</small></div><div class="chips">'+QUICK.map((q,i)=>'<button type="button" class="chip '+q[0]+'" data-q="'+i+'">'+esc(q[1])+'</button>').join('')+'</div>'+
- '<textarea id="fb" maxlength="3000" aria-label="Feedback for the student"></textarea><div class="row"><button class="btn p" id="save">Save feedback</button><button class="btn" id="saveNext">Save and go to next</button><span class="msg" id="msg">'+(sv(x['Feedback saved'])?'Feedback saved '+esc(x['Feedback saved']):'')+'</span></div>';
- $('#fb').value=sv(x['Teacher feedback']);
+ '<label class="row"><input type="checkbox" id="gStar"> &#11088; Save as a work sample</label><label>Note (for you, not the student) <input class="t" id="gNote" maxlength="500" style="width:100%"></label><small>Saved in the Goal Progress tab when you save feedback.</small></details>')+
+ '<div><b>Feedback on the whole thing</b> <small>(press &#128172; on any part above to comment on just that part; the student sees both)</small></div><div class="chips">'+QUICK.map((q,i)=>'<button type="button" class="chip '+q[0]+'" data-q="'+i+'">'+esc(q[1])+'</button>').join('')+'</div>'+
+ '<textarea id="fb" maxlength="3000" aria-label="Feedback for the student"></textarea><div class="row"><button class="btn p" id="save">Save feedback</button>'+(dr?'':'<button class="btn" id="saveNext">Save and go to next</button>')+'<span class="msg" id="msg">'+(sv(x['Feedback saved'])?'Feedback saved '+esc(x['Feedback saved']):'')+'</span></div>';
+ $('#fb').value=fbGeneral(src['Teacher feedback']);
+ $$('.pfb').forEach(b=>b.onclick=()=>{const t=$('.pcom[data-i="'+b.dataset.i+'"]');t.hidden=false;t.focus();});
+ $$('.pcom').forEach(t=>t.oninput=()=>{const l=PL[+t.dataset.i].label;PF[l]=t.value;const b=$('.pfb[data-i="'+t.dataset.i+'"]');b.classList.toggle('has',!!t.value.trim());});
+ if($('#backLive'))$('#backLive').onclick=()=>show('live');
+ if(dr){$('#save').onclick=saveDraftFb;$$('.ck button').forEach(b=>b.setAttribute('aria-pressed',String(F[b.dataset.k]===b.dataset.v)));$$('.ck button').forEach(b=>b.onclick=()=>{F[b.dataset.k]=F[b.dataset.k]===b.dataset.v?'':b.dataset.v;$$('.ck button[data-k='+b.dataset.k+']').forEach(o=>o.setAttribute('aria-pressed',String(F[o.dataset.k]===o.dataset.v)));});$$('.chips .chip').forEach(b=>b.onclick=()=>{const t=$('#fb');t.value=(t.value.trim()?t.value.trim()+' ':'')+QUICK[+b.dataset.q][1];t.focus();});list();return;}
  $('#gGoal').value=sv(gl.Goal)||opts.slice(-1)[0]||'';$('#gScore').value=sv(gl.Score);$('#gOut').value=sv(gl['Out of']);$('#gStar').checked=sv(gl['Work sample'])==='Yes';$('#gNote').value=sv(gl.Note);
  $('#gCer').onclick=()=>{$('#gScore').value=['claim','evidence','reasoning'].filter(k=>F[k]==='Yes').length;$('#gOut').value=3;};$('#gR4').onclick=()=>{$('#gOut').value=4;$('#gScore').focus();};$('#gPct').onclick=()=>{$('#gOut').value=100;$('#gScore').focus();};
  $$('.ck button').forEach(b=>b.onclick=()=>{F[b.dataset.k]=F[b.dataset.k]===b.dataset.v?'':b.dataset.v;$$('.ck button[data-k='+b.dataset.k+']').forEach(o=>o.setAttribute('aria-pressed',String(F[o.dataset.k]===o.dataset.v)));});
  $$('.chips .chip').forEach(b=>b.onclick=()=>{const t=$('#fb');t.value=(t.value.trim()?t.value.trim()+' ':'')+QUICK[+b.dataset.q][1];t.focus();});
  $('#save').onclick=()=>save(false);$('#saveNext').onclick=()=>save(true);list();}
 async function save(next){const x=CUR;$('#msg').textContent='Saving...';
- const vals={'Teacher feedback':$('#fb').value,'Claim is clear':F.claim||'','Evidence fits':F.evidence||'','Reasoning connects':F.reasoning||'','Feedback saved':{date:Date.now()}};
+ const vals={'Teacher feedback':fbFull($('#fb').value,PF),'Part feedback':pfText(PF),'Claim is clear':F.claim||'','Evidence fits':F.evidence||'','Reasoning connects':F.reasoning||'','Feedback saved':{date:Date.now()}};
  const goal=$('#gGoal').value.trim(),star=$('#gStar').checked,score=$('#gScore').value,out=$('#gOut').value,note=$('#gNote').value;
  try{const r=await api('set',{sheet:WORK_TAB,row:x._row,values:vals});
-  Object.assign(x,{'Teacher feedback':vals['Teacher feedback'],'Claim is clear':vals['Claim is clear'],'Evidence fits':vals['Evidence fits'],'Reasoning connects':vals['Reasoning connects'],'Feedback saved':r.saved});
+  Object.assign(x,{'Part feedback':vals['Part feedback'],'Teacher feedback':vals['Teacher feedback'],'Claim is clear':vals['Claim is clear'],'Evidence fits':vals['Evidence fits'],'Reasoning connects':vals['Reasoning connects'],'Feedback saved':r.saved});
   if(goal||star){const pct=score!==''&&+out>0?Math.round(+score/+out*100):'';const gv={'Date':{date:Date.now()},'Student':sv(x.Student),'Class or period':sv(x['Class or period']),'Goal':goal||'(no goal named)','Score':score===''?'':+score,'Out of':out===''?'':+out,'Percent':pct,'Work sample':star?'Yes':'','Set / question':sv(x['Set / question']),'Google Doc':sv(x['Google Doc']),'Note':note,'Student Work row':x._row};
    const old=G.find(g=>+g['Student Work row']===x._row&&sv(g.Goal)===gv.Goal);
    if(old){await api('set',{sheet:GOAL_TAB,row:old._row,values:gv});Object.assign(old,gv,{Date:r.saved});}else{const a=await api('append',{sheet:GOAL_TAB,values:gv});G.push(Object.assign({},gv,{_row:a.row,Date:r.saved,_t_Date:Date.now()}));}}
   if(next){const L=shown().filter(y=>y._row!==x._row);if(L.length)open1(L[0]);else pickFirst();}else{open1(x);$('#msg').textContent='Feedback saved '+r.saved;}
+ }catch(e){$('#msg').textContent='Not saved: '+e.message;}}
+async function saveDraftFb(){const x=CUR;$('#msg').textContent='Saving...';
+ const vals={'Teacher feedback':fbFull($('#fb').value,PF),'Part feedback':pfText(PF),'Claim is clear':F.claim||'','Evidence fits':F.evidence||'','Reasoning connects':F.reasoning||'','Feedback saved':{date:Date.now()}};
+ try{const r=await api('set',{sheet:DRAFT_TAB,row:x._row,values:vals});
+  /* A copy in Student Work under the draft code lets the student's page show this feedback while they write. Give feedback and Docs skip these rows. */
+  const dk=sv(x['Draft code']),mv=Object.assign({'Received':{date:Date.now()},'Student':sv(x.Student),'Class or period':sv(x['Class or period']),'Subject':sv(x.Subject),'Set / question':sv(x['Set / question']),'Tell (Claim)':sv(x['Tell (Claim)']),'Find (Evidence)':sv(x['Find (Evidence)']),'Show (Reasoning)':sv(x['Show (Reasoning)']),'Test (Evaluation)':sv(x['Test (Evaluation)']),'Feedback code':dk,'Live feedback':'Yes'},vals);
+  const m=WALL.find(y=>sv(y['Live feedback'])==='Yes'&&sv(y['Feedback code'])===dk);
+  if(m){await api('set',{sheet:WORK_TAB,row:m._row,values:mv});}else{const a=await api('append',{sheet:WORK_TAB,values:mv});WALL.push(Object.assign({},mv,{_row:a.row}));}
+  Object.assign(x,{'Teacher feedback':vals['Teacher feedback'],'Part feedback':vals['Part feedback'],'Claim is clear':vals['Claim is clear'],'Evidence fits':vals['Evidence fits'],'Reasoning connects':vals['Reasoning connects'],'Feedback saved':r.saved});
+  $('#msg').textContent='Feedback saved '+r.saved+'. The student sees it within about a minute.';
  }catch(e){$('#msg').textContent='Not saved: '+e.message;}}
 $('#fShow').onchange=pickFirst;$('#fClass').onchange=pickFirst;$('#fFind').oninput=list;
 
@@ -171,7 +208,7 @@ $('#mk').onclick=async()=>{const st=$('#st').value;if(!st)return;$('#gmsg').text
 
 /* ---------- docs for older work ---------- */
 $('#odGo').onclick=async()=>{const m=$('#odMsg');m.textContent='Looking...';
- try{const rows=table(await api('rows',{sheet:WORK_TAB,limit:2000})).filter(x=>!sv(x['Google Doc']).trim()&&($('#odTest').checked||!sv(x.Student).startsWith('TEST')));let made=0;const todo=rows.slice(0,40);
+ try{const rows=table(await api('rows',{sheet:WORK_TAB,limit:2000})).filter(x=>sv(x['Live feedback'])!=='Yes'&&!sv(x['Google Doc']).trim()&&($('#odTest').checked||!sv(x.Student).startsWith('TEST')));let made=0;const todo=rows.slice(0,40);
   for(const x of todo){m.textContent='Making Doc '+(made+1)+' of '+todo.length+'...';
    const B=[{k:'p',text:''},{k:'h1',text:sv(x['Set / question']).slice(0,200)||'CER Practice'},{k:'p',text:[x.Student,x['Class or period'],x.Subject,x.Received].map(sv).filter(Boolean).join(' · ')}];
    const notes=[['I notice',''],['In common',''],['Corner A','Corner A: '],['Corner B','Corner B: '],['Corner C','Corner C: '],['Corner D','Corner D: '],['Final choice','My choice: ']].map(k=>sv(x[k[0]]).trim()?k[1]+sv(x[k[0]]):'').filter(Boolean).join('\n');

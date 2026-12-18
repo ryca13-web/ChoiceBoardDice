@@ -929,7 +929,7 @@ const CONFIG = {
   // Paste your Apps Script web app URL (ends in /exec) between the quotes to turn on "Send my work".
   // Leave empty to use Copy / Print only. If this page is served by the Apps Script itself, sending works automatically.
   submitUrl: "",
-  version: "wodb-cer-59",
+  version: "wodb-cer-60",
   // Your own picture sets. Put the image files in an "images" folder next to this page (same GitHub repo), then list them here.
   // Use small files (about 800 px wide, JPG, PNG or WebP). Use only pictures you made or have the right to use. Do not use photos of students.
   // Four-picture set:  {id:'my1', subj:'pics', title:'Fall leaves', cards:[{img:'images/oak.jpg',label:'oak'},{img:'images/maple.jpg',label:'maple'},{img:'images/pine.jpg',label:'pine'},{img:'images/birch.jpg',label:'birch'}]}
@@ -1815,7 +1815,11 @@ async function copyLink(noSample,packOnly){
 }
 /* Short student link: the assignment's settings are kept in the teacher's Sheet (Live Drafts tab, Status "Assignment link")
    under a 6-character code, so the link only carries that code and the script id. Needs script version 4. */
-const SHORT_MEMO={};
+const SHORT_MEMO={}; let TLINK_SENT='';
+/* The teacher's script link is kept in their own Sheet (Live Drafts, Draft code TEACHR, Status "Teacher link"),
+   so the SAI Hub and the teacher tools can open this page already connected. Teacher pages only, never student links. */
+function saveTeacherLink(){ if(LOCK||!SEND_URL||TLINK_SENT===SEND_URL) return; TLINK_SENT=SEND_URL;
+  fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({draft:1,dk:'TEACHR',cols:[['Student','(teacher link)'],['Set / question',SEND_URL]],status:'Teacher link'})}).catch(()=>{ TLINK_SENT=''; }); }
 async function copyShort(){ const m=$('#linkMsg'); m.hidden=false;
   if(!SEND_URL){ m.className='msg bad small'; m.textContent='A short link needs your Sheet connected. Paste your Sheet link in step 1 first.'; return; }
   m.className='msg info small'; m.textContent='Making a short link...';
@@ -1840,7 +1844,7 @@ function tMsg(cls,t){ const m=$('#tSendMsg'); m.hidden=false; m.className='msg s
 $('#tSendSave').onclick=()=>{
   const v=$('#tSend').value.trim();
   if(!SEND_RE.test(v)){ tMsg('bad','That does not look like the right link. It must start with https://script.google.com/ and end with /exec. In Apps Script, use Deploy, then Manage deployments, and copy the Web app URL.'); return; }
-  SEND_URL=v; try{ history.replaceState(null,'','#send='+encodeURIComponent(v)); }catch(e){} renderCER(); tMsg('ok','Sending is on for this page. Press "Send a test row", then look in your Sheet for a tab called Student Work. Then copy the student link below.');
+  SEND_URL=v; try{ history.replaceState(null,'','#send='+encodeURIComponent(v)); }catch(e){} renderCER(); saveTeacherLink(); tMsg('ok','Sending is on for this page. Press "Send a test row", then look in your Sheet for a tab called Student Work. Then copy the student link below.');
 };
 $('#tKeep').onclick=async()=>{
   if(!SEND_URL){ tMsg('bad','Paste your link and press "Use this link" first.'); return; }
@@ -3461,7 +3465,7 @@ function renderReview(d){
   (h.get('mix')||'').split(',').forEach(k=>{ if(MIX_PARTS.some(x=>x[0]===k)) MIX.add(k); });
   const lv=h.get('level'); if(LEVELS[lv]){ LEVEL=lv; $('#level').value=lv; }
   BANK_OFF=h.get('bank')==='0'; if(BANK_OFF){ $('#bankBox').hidden=true; $('#tNoBank').checked=true; }
-  const su=(h.get('send')||sendLong(h.get('s')||'')).trim(); if(SEND_RE.test(su)){ SEND_URL=su; if(h.get('lock')!=='1'){ $('#tSend').value=su; tMsg('ok','Your Google Sheet is connected (from your saved teacher page link). Pick a set, then copy the student link.'); } }
+  const su=(h.get('send')||sendLong(h.get('s')||'')).trim(); if(SEND_RE.test(su)){ SEND_URL=su; if(h.get('lock')!=='1'){ $('#tSend').value=su; setTimeout(saveTeacherLink,1500); tMsg('ok','Your Google Sheet is connected (from your saved teacher page link). Pick a set, then copy the student link.'); } }
   const sup=h.get('support'); if(['frames','starters','none'].includes(sup)) $('#support').value=sup;
   let start=SETS.find(s=>s.id===h.get('set'))||SETS.find(s=>s.subj==='math');
   if(h.get('hd')){ HEAD=String(h.get('hd')).slice(0,80); applyHead(); }

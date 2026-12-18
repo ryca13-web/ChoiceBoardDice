@@ -46,12 +46,13 @@ table{border-collapse:collapse;width:100%;margin-top:4px}td,th{border:1px solid 
 textarea.pcom[hidden]{display:none}textarea.pcom{display:block;min-height:54px;border:0;border-top:2px dashed var(--ink);border-radius:0;background:#fffbe6}
 .lvgo{border:2px solid var(--ink);background:#4b1d7c;color:#fff;border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;font-weight:bold;cursor:pointer;justify-self:start}
 .draftnote{background:#fff4d6;border:2px solid #e0a400;border-radius:10px;padding:6px 10px}
+a.btn{color:inherit;text-decoration:none;display:inline-block}.as{border:3px solid var(--ink);border-radius:14px;padding:8px 12px;margin-top:8px;display:grid;gap:4px;background:#fff}.as.hid{opacity:.55}.as h3{margin:0;font-size:15px}.as .row .btn{padding:4px 10px;font-size:13px}
 .pill{display:inline-block;border-radius:999px;padding:0 8px;font-size:12px;font-weight:bold;background:#ffd21f}.pill.ok{background:var(--e);color:#fff}
 </style></head><body>
-<nav id="nav"><button data-v="home">&#127968; Tools</button><button data-v="live">&#128308; Live view</button><button data-v="feedback">&#9997;&#65039; Give feedback</button><button data-v="goals">&#127919; Goal progress and work samples</button><button data-v="olddocs">&#128196; Docs for older work</button></nav>
+<nav id="nav"><button data-v="home">&#127968; Tools</button><button data-v="live">&#128308; Live view</button><button data-v="feedback">&#9997;&#65039; Give feedback</button><button data-v="assign">&#128279; My assignments</button><button data-v="goals">&#127919; Goal progress and work samples</button><button data-v="olddocs">&#128196; Docs for older work</button></nav>
 <section class="view" id="v-home"><div class="pad"><h2>CER Practice teacher tools</h2><p>These tools load from the CER Practice page each time, so they are always the newest. They read and write only this spreadsheet.</p>
 <div class="tiles"><button class="tile" data-go="live"><b>&#128308; Live view</b>See what each student is writing right now. Updates by itself about every 15 seconds.</button><button class="tile" data-go="feedback"><b>&#9997;&#65039; Give feedback</b>Read each student's CER, check Claim, Evidence and Reasoning, write feedback, log goal progress and star work samples.</button>
-<button class="tile" data-go="goals"><b>&#127919; Goal progress and work samples</b>See each student's goal scores over time and make a Google Doc of their work samples.</button>
+<button class="tile" data-go="assign"><b>&#128279; My assignments</b>Every short student link you made, newest first. Copy one again, open it as a student, or open it to change and make a new link.</button><button class="tile" data-go="goals"><b>&#127919; Goal progress and work samples</b>See each student's goal scores over time and make a Google Doc of their work samples.</button>
 <button class="tile" data-go="olddocs"><b>&#128196; Docs for older work</b>Make color-coded Google Docs for work that came in before Docs were turned on.</button></div><div class="row" style="margin-top:14px"><button class="btn" id="chkDocs">&#129658; Check Google Docs</button><span id="chkMsg" class="msg"></span></div>
 <p class="meta" id="info"></p></div></section>
 <section class="view" id="v-live"><div class="pad"><div class="row"><h2>&#128308; Live view</h2>
@@ -65,6 +66,7 @@ textarea.pcom[hidden]{display:none}textarea.pcom{display:block;min-height:54px;b
 <select id="fClass" aria-label="Class"><option value="">All classes</option></select>
 <input id="fFind" placeholder="Find a name or set" aria-label="Find a name or set"></div><div id="items"></div></div>
 <div class="main" id="main"><div class="empty">Loading student work...</div></div></div></section>
+<section class="view" id="v-assign"><div class="pad"><div class="row"><h2>&#128279; My assignments</h2><input class="t" id="asFind" placeholder="Find an assignment" aria-label="Find an assignment"><label><input type="checkbox" id="asHidden"> Show hidden</label><span id="asMsg" class="meta"></span></div><p class="meta">Each time you press <b>Copy short student link</b> on the CER Practice page, the assignment is saved here. Hiding one only takes it off this list: its link still works for students.</p><input class="t" id="asCopyBox" aria-label="Link to copy" style="width:100%;display:none" readonly><div id="asOut"><div class="empty">Loading...</div></div></div></section>
 <section class="view" id="v-goals"><div class="pad"><div class="row"><b>Student</b><select id="st"></select><button class="btn p" id="mk">Make work samples Doc</button><span id="gmsg" class="msg"></span></div><div id="gout"><div class="empty">Loading...</div></div></div></section>
 <section class="view" id="v-olddocs"><div class="pad"><h2>Docs for older work</h2><p>Makes a color-coded Google Doc for each row in Student Work that has no Doc yet (up to 40 at a time), in the folder "CER Practice - Student Docs".</p><div class="row"><label style="font-weight:600"><input type="checkbox" id="odTest"> Include TEST rows</label> <button class="btn p" id="odGo">Make the Docs</button><span id="odMsg" class="msg"></span></div></div></section>
 <script>
@@ -85,7 +87,7 @@ const sv=v=>String(v==null?'':v);
 const DRAFT_TAB='Live Drafts'; let LV_T=null, LV_ROWS=[]; const LV_OPEN=new Set();
 const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<60?s+' sec ago':s<3600?Math.round(s/60)+' min ago':new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});};
 async function loadLive(){ const o=$('#lvOut'), m=$('#lvMsg');
-  try{ const res=await api('rows',{sheet:DRAFT_TAB,limit:400}); const R=table(res).filter(x=>sv(x.Status)!=='Assignment link');
+  try{ const res=await api('rows',{sheet:DRAFT_TAB,limit:400}); const R=table(res).filter(x=>!/^Assignment link/.test(sv(x.Status)));
     if(!R.length){ o.innerHTML='<div class="empty">No live work yet. When students write on a student link, their work shows up here. (Your script must be version 4 or newer.)</div>'; m.textContent=''; return; }
     const cl=$('#lvClass'), cur=cl.value, classes=[...new Set(R.map(x=>sv(x['Class or period']).trim()).filter(Boolean))].sort();
     cl.innerHTML='<option value="">All classes</option>'+classes.map(c=>'<option'+(c===cur?' selected':'')+'>'+esc(c)+'</option>').join('');
@@ -104,8 +106,32 @@ async function loadLive(){ const o=$('#lvOut'), m=$('#lvMsg');
   }catch(e){ m.textContent='Could not update: '+(e&&e.message||e); } }
 function liveTimer(on){ clearInterval(LV_T); LV_T=null; if(on&&$('#lvAuto').checked) LV_T=setInterval(()=>{ if(!document.hidden) loadLive(); },15000); }
 $('#lvNow').onclick=loadLive; $('#lvClass').onchange=loadLive; $('#lvWhen').onchange=loadLive; $('#lvAuto').onchange=()=>liveTimer(true);
-function show(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));if(v==='feedback'&&!W)loadWork();if(v==='goals')loadGoals();if(v==='live'){loadLive();liveTimer(true);}else liveTimer(false);}
+function show(v){if(v==='assign')loadAssign();$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));if(v==='feedback'&&!W)loadWork();if(v==='goals')loadGoals();if(v==='live'){loadLive();liveTimer(true);}else liveTimer(false);}
 $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));$$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+/* ---------- My assignments: short links saved in Live Drafts (Status "Assignment link") ---------- */
+const PAGE_URL=/github\.io/.test(location.host)?location.href.split('#')[0].replace(/[^\/]*$/,'cer-practice.html'):'https://ryca13-web.github.io/ChoiceBoardDice/cer-practice.html';
+const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0));};
+async function unpackT(t){try{const k=t[0],by=b64d(t.slice(1));return JSON.parse(k==='z'?await new Response(new Blob([by]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():new TextDecoder().decode(by));}catch(e){return null;}}
+const LEVEL_NAMES={k2:'TK-2',35:'3-5',68:'6-8',912:'9-12'};
+let AS=[];
+async function loadAssign(){const o=$('#asOut');
+ try{const R=table(await api('rows',{sheet:DRAFT_TAB,limit:2000})).filter(x=>/^Assignment link/.test(sv(x.Status)));
+  AS=[];for(const x of R){const w=sv(x['Saved work']);const full=w.startsWith('w:')?await unpackT(w.slice(2)):null;if(typeof full!=='string')continue;const h=new URLSearchParams(full),code=sv(x['Draft code']);
+   AS.push({x:x,code:code,full:full,h:h,t:x['_t_Last saved']||Date.parse(x['Last saved'])||0,hidden:/hidden/.test(sv(x.Status)),short:PAGE_URL+'#a='+code+(h.get('s')?'&s='+h.get('s'):''),edit:PAGE_URL+'#'+full.replace(/(^|&)lock=1(?=&|$)/,'')});}
+  AS.sort((a,b)=>b.t-a.t);drawAssign();}catch(e){o.innerHTML='<div class="empty">Could not load: '+esc(e.message)+'</div>';}}
+function drawAssign(){const f=$('#asFind').value.trim().toLowerCase(),sh=$('#asHidden').checked;
+ const L=AS.filter(a=>(sh||!a.hidden)&&(!f||(sv(a.x['Set / question'])+' '+(a.h.get('topic')||'')).toLowerCase().includes(f)));
+ $('#asMsg').textContent=L.length+' assignment'+(L.length===1?'':'s');
+ $('#asOut').innerHTML=L.length?L.map(a=>{const i=AS.indexOf(a),h=a.h,bits=[h.get('topic'),h.get('level')?'Grade level '+(LEVEL_NAMES[h.get('level')]||h.get('level')):'',h.get('sample')==='0'?'sample answer hidden':'',h.get('peer')==='1'?'peer feedback on':'',h.get('art')?'has your text or problems':''].filter(Boolean);
+  return '<div class="as'+(a.hidden?' hid':'')+'"><h3>'+esc(sv(a.x['Set / question'])||h.get('set')||'Assignment')+'</h3><div class="meta">Made '+esc(sv(a.x['Last saved']))+(bits.length?' &middot; '+esc(bits.join(' · ')):'')+' &middot; code <span class="code">'+esc(a.code.slice(0,3)+'-'+a.code.slice(3))+'</span></div>'+
+  '<div class="row"><button class="btn p" data-a="copy" data-i="'+i+'">Copy short link</button><a class="btn" href="'+esc(a.short)+'" target="_blank">Open as a student</a><a class="btn" href="'+esc(a.edit)+'" target="_blank">Open to change it</a><button class="btn" data-a="hide" data-i="'+i+'">'+(a.hidden?'Show again':'Hide')+'</button><span class="msg" id="asm'+i+'"></span></div></div>';}).join(''):'<div class="empty">No assignments yet. On the CER Practice page, pick an assignment, then press <b>Copy short student link</b> under For teachers.</div>';
+ $$('#asOut [data-a=copy]').forEach(b=>b.onclick=async()=>{const a=AS[+b.dataset.i],m=$('#asm'+b.dataset.i);let ok=false;try{await navigator.clipboard.writeText(a.short);ok=true;}catch(e){}
+  if(!ok){const box=$('#asCopyBox');box.style.display='block';box.value=a.short;box.select();try{ok=document.execCommand('copy');}catch(e){}}
+  m.textContent=ok?'Copied!':'Press Ctrl+C to copy the link in the box above.';});
+ $$('#asOut [data-a=hide]').forEach(b=>b.onclick=async()=>{const a=AS[+b.dataset.i];const st=a.hidden?'Assignment link':'Assignment link (hidden)';
+  try{await api('set',{sheet:DRAFT_TAB,row:a.x._row,values:{'Status':st}});a.hidden=!a.hidden;a.x.Status=st;drawAssign();}catch(e){$('#asm'+b.dataset.i).textContent='Not saved: '+e.message;}});}
+$('#asFind').oninput=drawAssign;$('#asHidden').onchange=drawAssign;
 
 /* ---------- give feedback ---------- */
 let W=null,WALL=[],DR=[],CUR=null,F={},G=[],PF={},PL=[];
@@ -222,5 +248,5 @@ $('#chkDocs').onclick=async()=>{const m=$('#chkMsg');m.textContent='Checking...'
   m.innerHTML='Docs work. <a href="'+esc(d.url)+'" target="_blank">Open the test Doc</a>. Script version '+esc(String(i.version))+'. Doc columns: '+esc(dh.map(x=>'"'+x[0]+'" (col '+(x[1]+1)+')').join(', ')||'none');}
  catch(e){m.textContent='Not working: '+(e&&e.message||e);}};
 api('info').then(i=>{$('#info').textContent='Script version '+i.version+' · '+i.name;}).catch(()=>{});
-show(/^(home|live|feedback|goals|olddocs)$/.test(VIEW)?VIEW:'home');
+show(/^(home|live|feedback|assign|goals|olddocs)$/.test(VIEW)?VIEW:'home');
 </script></body></html>

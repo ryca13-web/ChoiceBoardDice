@@ -54,7 +54,7 @@ a.btn{color:inherit;text-decoration:none;display:inline-block}.as{border:3px sol
 <div class="tiles"><button class="tile" data-go="live"><b>&#128308; Live view</b>See what each student is writing right now. Updates by itself about every 15 seconds.</button><button class="tile" data-go="feedback"><b>&#9997;&#65039; Give feedback</b>Read each student's CER, check Claim, Evidence and Reasoning, write feedback, log goal progress and star work samples.</button>
 <button class="tile" data-go="assign"><b>&#128279; My assignments</b>Every short student link you made, newest first. Copy one again, open it as a student, or open it to change and make a new link.</button><button class="tile" data-go="goals"><b>&#127919; Goal progress and work samples</b>See each student's goal scores over time and make a Google Doc of their work samples.</button>
 <button class="tile" data-go="olddocs"><b>&#128196; Docs for older work</b>Make color-coded Google Docs for work that came in before Docs were turned on.</button></div><div class="row" style="margin-top:14px"><button class="btn" id="chkDocs">&#129658; Check Google Docs</button><span id="chkMsg" class="msg"></span></div>
-<p class="meta" id="info"></p></div></section>
+<p class="meta" id="info"></p><p id="tlink" class="row"></p></div></section>
 <section class="view" id="v-live"><div class="pad"><div class="row"><h2>&#128308; Live view</h2>
 <select id="lvClass" aria-label="Class"><option value="">All classes</option></select>
 <select id="lvWhen" aria-label="Time"><option value="60">Last hour</option><option value="720" selected>Today</option><option value="0">All</option></select>
@@ -87,7 +87,7 @@ const sv=v=>String(v==null?'':v);
 const DRAFT_TAB='Live Drafts'; let LV_T=null, LV_ROWS=[]; const LV_OPEN=new Set();
 const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<60?s+' sec ago':s<3600?Math.round(s/60)+' min ago':new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});};
 async function loadLive(){ const o=$('#lvOut'), m=$('#lvMsg');
-  try{ const res=await api('rows',{sheet:DRAFT_TAB,limit:400}); const R=table(res).filter(x=>!/^Assignment link/.test(sv(x.Status)));
+  try{ const res=await api('rows',{sheet:DRAFT_TAB,limit:400}); const R=table(res).filter(x=>!/^(Assignment link|Teacher link)/.test(sv(x.Status)));
     if(!R.length){ o.innerHTML='<div class="empty">No live work yet. When students write on a student link, their work shows up here. (Your script must be version 4 or newer.)</div>'; m.textContent=''; return; }
     const cl=$('#lvClass'), cur=cl.value, classes=[...new Set(R.map(x=>sv(x['Class or period']).trim()).filter(Boolean))].sort();
     cl.innerHTML='<option value="">All classes</option>'+classes.map(c=>'<option'+(c===cur?' selected':'')+'>'+esc(c)+'</option>').join('');
@@ -247,6 +247,7 @@ $('#chkDocs').onclick=async()=>{const m=$('#chkMsg');m.textContent='Checking...'
   const d=await api('doc',{name:'CER Practice - setup check',folder:'CER Practice - Student Docs',blocks:[{k:'p',text:''},{k:'h1',text:'CER Practice setup check'},{k:'p',text:'If you can open this, Google Docs work. You can delete this Doc.'}]});
   m.innerHTML='Docs work. <a href="'+esc(d.url)+'" target="_blank">Open the test Doc</a>. Script version '+esc(String(i.version))+'. Doc columns: '+esc(dh.map(x=>'"'+x[0]+'" (col '+(x[1]+1)+')').join(', ')||'none');}
  catch(e){m.textContent='Not working: '+(e&&e.message||e);}};
+api('rows',{sheet:DRAFT_TAB,limit:2000}).then(res=>{const r=table(res).filter(x=>sv(x.Status)==='Teacher link').pop();const u=r&&sv(r['Set / question']);if(u&&/^https:\/\/script\.google\.com\/.+\/exec$/.test(u))$('#tlink').innerHTML='<a class="btn p" target="_blank" href="'+esc(PAGE_URL+'#send='+encodeURIComponent(u))+'">&#9997;&#65039; Open my CER Practice teacher page (already connected)</a>';}).catch(()=>{});
 api('info').then(i=>{$('#info').textContent='Script version '+i.version+' · '+i.name;}).catch(()=>{});
 show(/^(home|live|feedback|assign|goals|olddocs)$/.test(VIEW)?VIEW:'home');
 </script></body></html>

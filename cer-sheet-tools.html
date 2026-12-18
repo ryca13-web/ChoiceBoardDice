@@ -85,7 +85,7 @@ const sv=v=>String(v==null?'':v);
 const DRAFT_TAB='Live Drafts'; let LV_T=null, LV_ROWS=[]; const LV_OPEN=new Set();
 const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<60?s+' sec ago':s<3600?Math.round(s/60)+' min ago':new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});};
 async function loadLive(){ const o=$('#lvOut'), m=$('#lvMsg');
-  try{ const res=await api('rows',{sheet:DRAFT_TAB,limit:400}); const R=table(res);
+  try{ const res=await api('rows',{sheet:DRAFT_TAB,limit:400}); const R=table(res).filter(x=>sv(x.Status)!=='Assignment link');
     if(!R.length){ o.innerHTML='<div class="empty">No live work yet. When students write on a student link, their work shows up here. (Your script must be version 4 or newer.)</div>'; m.textContent=''; return; }
     const cl=$('#lvClass'), cur=cl.value, classes=[...new Set(R.map(x=>sv(x['Class or period']).trim()).filter(Boolean))].sort();
     cl.innerHTML='<option value="">All classes</option>'+classes.map(c=>'<option'+(c===cur?' selected':'')+'>'+esc(c)+'</option>').join('');
